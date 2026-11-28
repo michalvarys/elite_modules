@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_product_order" model="ir.ui.view">
+        <field name="name">res.config.settings.form.elite.product.order</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//block[@id='product_and_category_block']" position="inside">
+                <setting id="elite_product_favorites_first" string="Oblíbené produkty první"
+                         help="Produkty s hvězdičkou se v pokladně ukážou před ostatními.">
+                    <field name="pos_product_favorites_first"/>
+                </setting>
+                <setting id="elite_product_order" string="Řazení produktů"
+                         help="Podle názvu, nebo podle prodejnosti: nejprodávanější v této pokladně první.">
+                    <field name="pos_product_order" widget="radio"/>
+                    <div invisible="pos_product_order != 'sales'" class="mt-2">
+                        <span class="me-2">Prodejnost za posledních</span>
+                        <field name="pos_product_sales_days" class="oe_inline" style="width: 4rem;"/>
+                        <span class="ms-1">dní</span>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
