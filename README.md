@@ -13,7 +13,8 @@ elite_modules/
 ├── elite_common/          společné moduly všech poboček
 │   ├── elite_pos_l10n_cs/    Úplný český překlad pokladny
 │   ├── elite_pos_mobile/     Kategorie pokladny na mobilu
-│   └── elite_pos_payment_color/  Barvy a rozložení tlačítek plateb v pokladně
+│   ├── elite_pos_payment_color/  Barvy a rozložení tlačítek plateb v pokladně
+│   └── elite_pos_product_order/  Oblíbené první a řazení produktů podle prodejnosti
 ├── elite_vet/             klinika Elite Vet
 │   ├── elite_vet_calendar/   Rozpis služeb lékařů
 │   ├── elite_vet_reservation/   Rezervační kalendář (nahrazuje WinVet)
@@ -157,6 +158,12 @@ Platební metodě jde nastavit barvu tlačítka na obrazovce platby (písmo bíl
 čitelnosti) a v nastavení pokladny zvolit, zda se tlačítka plateb rozloží po celé výšce panelu,
 nebo jsou seřazená za sebou. Instaluje se ručně. Detaily v
 [elite_common/elite_pos_payment_color/README.md](elite_common/elite_pos_payment_color/README.md).
+
+### `elite_pos_product_order` — Řazení produktů v pokladně
+
+V nastavení pokladny „Oblíbené produkty první“ (produkty s hvězdičkou na začátku) a „Řazení
+produktů“ podle názvu, nebo podle prodejnosti v dané pokladně za posledních N dní. Instaluje se
+ručně. Detaily v [elite_common/elite_pos_product_order/README.md](elite_common/elite_pos_product_order/README.md).
 
 ## elite_restaurace — restaurace IMI, Jack Grill Bar a Staroslovanská kuchyně Loket
 
