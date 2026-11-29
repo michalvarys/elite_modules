@@ -1,5 +1,5 @@
 """Draws the floor plan backgrounds static/img/floor_<key>.png of a restaurant module from its floors.json:
-coloured sections with their names and free labels. Tables are not drawn; the till draws them.
+coloured sections with their names and free labels (floors with sections only). Tables are not drawn; the till draws them.
 
 usage: python3 elite_common/elite_restaurant_pos/scripts/gen_floors.py <restaurant module dir>"""
 import json
@@ -21,6 +21,8 @@ with open(os.path.join(MODULE_DIR, "floors.json"), encoding="utf-8") as f:
     layout = json.load(f)
 os.makedirs(os.path.join(MODULE_DIR, "static", "img"), exist_ok=True)
 for floor in layout["floors"]:
+    if not floor.get("sections"):
+        continue  # a floor without sections has only its background colour
     image = Image.new("RGB", tuple(floor["size"]), floor["background"])
     draw = ImageDraw.Draw(image)
     for section in floor["sections"]:

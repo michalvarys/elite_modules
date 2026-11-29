@@ -1,0 +1,383 @@
+{
+ "_comment": "Patra pokladny podle rKeeperu (fotky z 29. 11. 2026). box = [x, y, šířka, výška] v pixelech plánu, seats = počet míst. Patra bez sekcí mají jen barvu pozadí. rKeeper značí zahrádku Z21–Z32; v Odoo jsou čísla stolů jen čísla, proto 21–32 na patře Zahrada.",
+ "table_color": "#2C3E50",
+ "floors": [
+  {
+   "key": "jack",
+   "name": "Jack Grill Bar",
+   "background": "#A9D2F0",
+   "tables": [
+    {
+     "number": 1,
+     "box": [
+      60,
+      60,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 2,
+     "box": [
+      205,
+      60,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 3,
+     "box": [
+      350,
+      60,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 4,
+     "box": [
+      495,
+      60,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 5,
+     "box": [
+      640,
+      60,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 6,
+     "box": [
+      785,
+      60,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 7,
+     "box": [
+      930,
+      60,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 8,
+     "box": [
+      60,
+      200,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 9,
+     "box": [
+      205,
+      200,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 10,
+     "box": [
+      350,
+      200,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 11,
+     "box": [
+      495,
+      200,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 12,
+     "box": [
+      640,
+      200,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 13,
+     "box": [
+      785,
+      200,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 14,
+     "box": [
+      930,
+      200,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 90,
+     "box": [
+      175,
+      360,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "round"
+    },
+    {
+     "number": 91,
+     "box": [
+      295,
+      360,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "round"
+    },
+    {
+     "number": 92,
+     "box": [
+      415,
+      360,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "round"
+    },
+    {
+     "number": 93,
+     "box": [
+      535,
+      360,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "round"
+    },
+    {
+     "number": 94,
+     "box": [
+      655,
+      360,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "round"
+    },
+    {
+     "number": 95,
+     "box": [
+      775,
+      360,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "round"
+    },
+    {
+     "number": 96,
+     "box": [
+      895,
+      360,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "round"
+    }
+   ]
+  },
+  {
+   "key": "zahrada",
+   "name": "Zahrada",
+   "background": "#BDE5A4",
+   "tables": [
+    {
+     "number": 21,
+     "box": [
+      60,
+      90,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 22,
+     "box": [
+      240,
+      90,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 23,
+     "box": [
+      420,
+      90,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 24,
+     "box": [
+      600,
+      90,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 25,
+     "box": [
+      780,
+      90,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 26,
+     "box": [
+      960,
+      90,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 27,
+     "box": [
+      60,
+      300,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 28,
+     "box": [
+      240,
+      300,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 29,
+     "box": [
+      420,
+      300,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 30,
+     "box": [
+      600,
+      300,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 31,
+     "box": [
+      780,
+      300,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    },
+    {
+     "number": 32,
+     "box": [
+      960,
+      300,
+      90,
+      90
+     ],
+     "seats": 4,
+     "shape": "square"
+    }
+   ]
+  }
+ ]
+}
