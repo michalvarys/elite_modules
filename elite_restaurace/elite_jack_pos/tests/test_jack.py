@@ -29,3 +29,16 @@ class TestJackPos(RestaurantPosCase):
         self.assertFalse(restaurant.floor_background_image)
         self.assertTrue(restaurant.background_color)
         self.assertEqual(restaurant.table_ids.filtered(lambda t: t.table_number == 90).shape, "round")
+
+    def test_steak_options(self):
+        for code in ("rump", "striploin", "rib_eye", "tenderloin", "flank", "t_bone"):
+            steak = self.product(code)
+            lines = steak.attribute_line_ids
+            self.assertEqual(lines.attribute_id.mapped("name"), ["Propečení", "Omáčka ke steaku"])
+            self.assertEqual(len(steak.product_variant_ids), 1)
+            values = lines.product_template_value_ids
+            self.assertFalse(any(values.mapped("price_extra")))
+        sauces = self.product("rump").attribute_line_ids.filtered(lambda l: l.attribute_id.name == "Omáčka ke steaku")
+        self.assertEqual(sauces.value_ids[:1].name, "Bez omáčky")
+        self.assertIn("Pepřová", sauces.value_ids.mapped("name"))
+        self.assertFalse(self.product("kureci_steak").attribute_line_ids)
