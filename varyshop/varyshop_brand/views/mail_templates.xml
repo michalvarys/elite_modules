@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <!-- E-mail layouts: "Powered by Varyshop". Links in other e-mail templates are replaced when the
-         e-mail is sent (models/mail_mail.py). -->
+         e-mail is sent (models/mail_mail.py). The link may already point to varyshop.eu in databases
+         that ran on the varyshop/website fork, which wrote the brand into the standard views. -->
     <template id="mail_notification_layout" inherit_id="mail.mail_notification_layout" name="Varyshop: e-mail layout">
-        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
+        <xpath expr="//a[contains(@href, 'odoo.com') or contains(@href, 'varyshop.eu')]" position="replace">
             <a target="_blank" href="https://www.varyshop.eu?utm_source=db&amp;utm_medium=email"
                t-att-style="'color: ' + (company.email_secondary_color or '#6ea8fe') + ';'">Varyshop</a>
         </xpath>
     </template>
     <template id="mail_notification_light" inherit_id="mail.mail_notification_light" name="Varyshop: light e-mail layout">
-        <xpath expr="//a[contains(@href, 'odoo.com')]" position="replace">
+        <xpath expr="//a[contains(@href, 'odoo.com') or contains(@href, 'varyshop.eu')]" position="replace">
             <a target="_blank" href="https://www.varyshop.eu?utm_source=db&amp;utm_medium=email"
                t-att-style="'color: ' + (company.email_secondary_color or '#6ea8fe') + ';'">Varyshop</a>
         </xpath>

@@ -106,3 +106,17 @@ class TestBrandWeb(HttpCase):
         html = self.url_open("/odoo/offline").text
         self.assertIn("Varyshop will load", html)
         self.assertNotIn("Odoo logo", html)
+
+
+@tagged("post_install", "-at_install")
+class TestForkViews(TransactionCase):
+    """Databases that ran on the varyshop/website fork have the brand written into standard views."""
+
+    def test_mail_layouts_with_fork_link(self):
+        for xmlid in ("mail.mail_notification_layout", "mail.mail_notification_light"):
+            parent = self.env.ref(xmlid)
+            parent.arch_db = parent.arch_db.replace("https://www.odoo.com", "https://www.varyshop.eu")
+            self.assertNotIn("odoo.com", parent.arch_db)
+            combined = parent._get_combined_arch()
+            self.assertEqual(len(combined.xpath("//a[contains(@href, 'varyshop.eu')]")), 1, xmlid)
+            self.assertFalse(combined.xpath("//a[contains(@href, 'odoo.com')]"), xmlid)
