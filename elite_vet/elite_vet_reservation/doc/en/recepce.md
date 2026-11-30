@@ -646,10 +646,17 @@ dragged, change it in the form.
 The block is cancelled in all rooms where it was created together. To cancel it in just one room,
 untick that room in the **Ordinace** (Room) field and save.
 
-The copies of a repeated block are separate – each is cancelled on its own. You find them all in
-**Rezervace** (Reservations): switch off the default filters **Jen rezervace** (Reservations only)
-and **Od dneška** (From today) and switch on **Jen blokace** (Blocks only). Website-only blocks have
-their own filter, **Blokace jen pro web** (Website-only blocks).
+The copies of a repeated block are separate – each is cancelled on its own. To delete several blocks
+at once, use the list **Rezervace → Blokace** (Reservations → Blocks):
+
+1. The list shows blocks from today on. The filters **Minulé** (Past), **Úplné** (Full) and **Jen web**
+   (Website only) narrow it down; you can group by room, reason, day or month and search by the
+   reason (e.g. "oběd").
+2. Tick the blocks (the tick box in the header selects all on the page).
+3. **Akce → Smazat** (Actions → Delete) and confirm.
+
+A deleted block is gone for good (it does not stay in the history) and the time is free. Reception
+and higher roles can delete.
 
 ### A reservation over a taken time
 

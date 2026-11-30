@@ -587,9 +587,15 @@ nejde, změňte ji ve formuláři.
 Blokace se zruší ve všech ordinacích, kde byla založená společně. Chcete-li ji zrušit jen v jedné,
 odškrtněte tu ordinaci v poli **Ordinace** a uložte.
 
-Kopie opakované blokace jsou samostatné – každá se ruší zvlášť. Všechny najdete v **Rezervace**:
-vypněte výchozí filtry **Jen rezervace** a **Od dneška** a zapněte **Jen blokace** (blokace jen pro
-web má vlastní filtr **Blokace jen pro web**).
+Kopie opakované blokace jsou samostatné – každá se ruší zvlášť. Víc blokací najednou smažete v seznamu
+**Rezervace → Blokace**:
+
+1. Seznam ukazuje blokace od dneška. Filtry **Minulé**, **Úplné** a **Jen web** zúží výběr, seskupit
+   jde podle ordinace, důvodu, dne nebo měsíce. Hledat jde i podle důvodu (např. „oběd“).
+2. Zaškrtněte blokace (zaškrtávátkem v záhlaví všechny na stránce).
+3. **Akce → Smazat** a potvrďte.
+
+Smazaná blokace zmizí úplně (nezůstává v historii) a čas se uvolní. Mazat může Recepce a vyšší role.
 
 ### Rezervace přes obsazený termín
 
