@@ -1,4 +1,6 @@
-from datetime import datetime
+from datetime import timedelta
+
+from odoo import fields
 
 from odoo.tests import tagged
 
@@ -37,8 +39,10 @@ class TestPosSettlement(SaleCase):
 
     def test_fefo_takes_earliest_lot_first(self):
         product = self.product("FEFO vakcína")
-        early = self.lot(product, "E", datetime(2026, 11, 30, 12, 0), 2)
-        late = self.lot(product, "L", datetime(2027, 5, 31, 12, 0), 5)
+        # relative expiry: a fixed date became an expired lot once it passed (30. 11. 2026)
+        now = fields.Datetime.now()
+        early = self.lot(product, "E", now + timedelta(days=30), 2)
+        late = self.lot(product, "L", now + timedelta(days=180), 5)
         pos_order = self.settle(self.quotation(product, 3))
         picking = pos_order.picking_ids
         self.assertEqual(picking.state, "done")
