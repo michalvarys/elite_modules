@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Request 30. 11.: blocks as a list, to select several and delete them at once
+         (Akce → Smazat). Rights as on the board: _check_block_rights (Recepce and up). -->
+    <record id="view_block_list" model="ir.ui.view">
+        <field name="name">elite.vet.reservation.block.list</field>
+        <field name="model">elite.vet.reservation</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <list string="Blokace" default_order="start" decoration-muted="state == 'cancelled'"
+                  decoration-info="block_scope == 'web'">
+                <field name="start" string="Od"/>
+                <field name="stop" string="Do"/>
+                <field name="room_id" optional="show"/>
+                <field name="block_reason"/>
+                <field name="block_scope" widget="badge" decoration-info="block_scope == 'web'"/>
+                <field name="note" optional="hide"/>
+                <field name="create_uid" string="Založil(a)" optional="hide"/>
+                <field name="state" column_invisible="1"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_block_search" model="ir.ui.view">
+        <field name="name">elite.vet.reservation.block.search</field>
+        <field name="model">elite.vet.reservation</field>
+        <field name="priority">90</field>
+        <field name="arch" type="xml">
+            <search string="Blokace">
+                <field name="block_reason"/>
+                <field name="room_id"/>
+                <field name="start" string="Datum"/>
+                <filter name="from_today" string="Od dneška"
+                        domain="[('stop', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <filter name="past" string="Minulé"
+                        domain="[('stop', '&lt;', context_today().strftime('%Y-%m-%d'))]"/>
+                <separator/>
+                <filter name="scope_full" string="Úplné" domain="[('block_scope', '=', 'full')]"/>
+                <filter name="scope_web" string="Jen web" domain="[('block_scope', '=', 'web')]"/>
+                <separator/>
+                <filter name="active_blocks" string="Platné" domain="[('state', '!=', 'cancelled')]"/>
+                <group expand="0" string="Seskupit podle">
+                    <filter name="group_room" string="Ordinace" context="{'group_by': 'room_id'}"/>
+                    <filter name="group_reason" string="Důvod" context="{'group_by': 'block_reason'}"/>
+                    <filter name="group_day" string="Den" context="{'group_by': 'start:day'}"/>
+                    <filter name="group_month" string="Měsíc" context="{'group_by': 'start:month'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_block_list" model="ir.actions.act_window">
+        <field name="name">Blokace</field>
+        <field name="res_model">elite.vet.reservation</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('kind', '=', 'block')]</field>
+        <field name="context">{'default_kind': 'block', 'default_state': 'confirmed',
+                               'search_default_from_today': 1, 'search_default_active_blocks': 1}</field>
+        <field name="search_view_id" ref="view_block_search"/>
+        <field name="view_ids" eval="[(5, 0, 0),
+            (0, 0, {'view_mode': 'list', 'view_id': ref('view_block_list')}),
+            (0, 0, {'view_mode': 'form', 'view_id': ref('view_reservation_form')})]"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Žádné blokace</p>
+            <p>Blokace zakládáte v Kalendáři. Tady je můžete označit a smazat najednou (Akce → Smazat).</p>
+        </field>
+    </record>
+</odoo>

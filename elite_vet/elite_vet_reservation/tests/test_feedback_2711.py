@@ -98,3 +98,33 @@ class TestNoShowFromStart(ReservationCase):
         self.assertFalse(r.exists())
         # the unsent confirmation goes with the record; nothing new is queued
         self.assertFalse(self.env["mail.mail"].search([("id", "not in", before)]))
+
+
+@tagged("post_install", "-at_install")
+class TestBlockList(ReservationCase):
+    """Request 30. 11.: Rezervace → Blokace, a list to select blocks and delete them at once."""
+
+    def test_block_list_select_and_delete(self):
+        from odoo.exceptions import AccessError
+        R = self.env["elite.vet.reservation"]
+        reception = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "T3011 recepce", "login": "t3011_reception",
+            "groups_id": [(6, 0, [self.env.ref("base.group_user").id,
+                                  self.env.ref("elite_vet_reservation.group_reservation_reception").id])]})
+        plain = self.env["res.users"].with_context(no_reset_password=True).create({
+            "name": "T3011 bez práv", "login": "t3011_plain",
+            "groups_id": [(6, 0, [self.env.ref("base.group_user").id])]})
+        blocks = R.create([{"kind": "block", "state": "confirmed", "block_reason": "Školení %d" % h,
+                            "room_id": self.room1.id, "start": self.dt(WED, h), "stop": self.dt(WED, h, 30)}
+                           for h in (12, 13, 14)])
+        action = self.env.ref("elite_vet_reservation.action_block_list")
+        views = R.with_user(reception).get_views([(v.view_id.id, v.view_mode) for v in action.view_ids]
+                                                  + [(action.search_view_id.id, "search")])
+        self.assertIn("block_reason", views["views"]["list"]["arch"])
+        listed = R.with_user(reception).search(eval(action.domain))
+        self.assertTrue(blocks <= listed)
+        self.assertFalse(listed.filtered(lambda r: r.kind != "block"))
+        with self.assertRaises(AccessError):
+            blocks[:2].with_user(plain).unlink()
+        blocks[:2].with_user(reception).unlink()
+        self.assertEqual(blocks.exists(), blocks[2])

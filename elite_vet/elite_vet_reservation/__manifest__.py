@@ -30,6 +30,7 @@ bezi vlastni rezervacni pruvodce misto iframu WinVet, podle nastaveni
         "views/pet_views.xml",
         "views/reservation_views.xml",
         "views/history_views.xml",
+        "views/block_views.xml",
         "views/no_show_views.xml",
         "views/partner_views.xml",
         "views/setting_views.xml",
