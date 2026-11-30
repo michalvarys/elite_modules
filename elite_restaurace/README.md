@@ -18,6 +18,12 @@ Z21–Z32); Odoo čísluje stoly jen čísly, předpony R a Z proto nejsou.
 se stoly 11–16 (14 a 16 po 10 místech, 15 pro 8). Počet míst u stolů v 1. patře je odhad (4). Kód je ve společném
 modulu [`elite_common/elite_restaurant_pos`](../elite_common/elite_restaurant_pos/README.md).
 
+**Steaky v Jack Grill Bar** (Rump, Striploin, Rib eye, Tenderloin, Flank, T-bone): po kliknutí pokladna nabídne
+**propečení** (Rare, Medium rare, Medium, Medium well, Well done) a **omáčku zdarma** (Bez omáčky, Barbecue, Pepřová,
+Chimichurri, Lišková, Holandská, Guacamole, Bylinkové máslo). Volby cenu nemění a vypíšou se u položky
+v objednávce, např. „Rib eye steak (Pepřová, Medium)“. Předvybrané je Rare a Bez omáčky. Omáčky jako samostatné položky za 49–69 Kč zůstávají pro přídavek navíc.
+Nastavení je v `elite_jack_pos/data/steak_options.xml`; v Odoo jde měnit v Prodej → Produkty → Atributy.
+
 ## Nasazení
 
 1. Do `addons_path` na serveru přidat `/mnt/modules/elite_restaurace` (v repu už je

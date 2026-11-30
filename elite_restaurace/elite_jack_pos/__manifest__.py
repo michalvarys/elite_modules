@@ -20,6 +20,7 @@ modul elite_restaurant_pos. Popis je v README.md.
     "data": [
         "data/product_category_data.xml",
         "data/product_data.xml",
+        "data/steak_options.xml",
         "data/setup.xml",
     ],
     "installable": True,

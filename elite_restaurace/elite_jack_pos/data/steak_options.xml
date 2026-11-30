@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Konfigurátor hovězích steaků: propečení a jedna omáčka zdarma (nebo bez omáčky).
+             Volby nemění cenu ani nevytvářejí varianty (no_variant); pokladna je nabídne po kliknutí na steak. -->
+        <record id="attribute_propeceni" model="product.attribute">
+            <field name="name">Propečení</field>
+            <field name="display_type">pills</field>
+            <field name="create_variant">no_variant</field>
+            <field name="sequence">1</field>
+        </record>
+        <record id="propeceni_rare" model="product.attribute.value">
+            <field name="name">Rare</field>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="sequence">0</field>
+        </record>
+        <record id="propeceni_medium_rare" model="product.attribute.value">
+            <field name="name">Medium rare</field>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="sequence">1</field>
+        </record>
+        <record id="propeceni_medium" model="product.attribute.value">
+            <field name="name">Medium</field>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="sequence">2</field>
+        </record>
+        <record id="propeceni_medium_well" model="product.attribute.value">
+            <field name="name">Medium well</field>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="sequence">3</field>
+        </record>
+        <record id="propeceni_well_done" model="product.attribute.value">
+            <field name="name">Well done</field>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="sequence">4</field>
+        </record>
+        <record id="attribute_omacka" model="product.attribute">
+            <field name="name">Omáčka ke steaku</field>
+            <field name="display_type">radio</field>
+            <field name="create_variant">no_variant</field>
+            <field name="sequence">2</field>
+        </record>
+        <record id="omacka_bez" model="product.attribute.value">
+            <field name="name">Bez omáčky</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">0</field>
+        </record>
+        <record id="omacka_bbq" model="product.attribute.value">
+            <field name="name">Barbecue</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">1</field>
+        </record>
+        <record id="omacka_peprova" model="product.attribute.value">
+            <field name="name">Pepřová</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">2</field>
+        </record>
+        <record id="omacka_chimichurri" model="product.attribute.value">
+            <field name="name">Chimichurri</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">3</field>
+        </record>
+        <record id="omacka_liskova" model="product.attribute.value">
+            <field name="name">Lišková</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">4</field>
+        </record>
+        <record id="omacka_holandska" model="product.attribute.value">
+            <field name="name">Holandská</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">5</field>
+        </record>
+        <record id="omacka_guacamole" model="product.attribute.value">
+            <field name="name">Guacamole</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">6</field>
+        </record>
+        <record id="omacka_bylinkove_maslo" model="product.attribute.value">
+            <field name="name">Bylinkové máslo</field>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="sequence">7</field>
+        </record>
+        <record id="line_rump_propeceni" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rump"/>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="value_ids" eval="[(6, 0, [ref('propeceni_rare'), ref('propeceni_medium_rare'), ref('propeceni_medium'), ref('propeceni_medium_well'), ref('propeceni_well_done')])]"/>
+        </record>
+        <record id="line_rump_omacka" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rump"/>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="value_ids" eval="[(6, 0, [ref('omacka_bez'), ref('omacka_bbq'), ref('omacka_peprova'), ref('omacka_chimichurri'), ref('omacka_liskova'), ref('omacka_holandska'), ref('omacka_guacamole'), ref('omacka_bylinkove_maslo')])]"/>
+        </record>
+        <record id="line_striploin_propeceni" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_striploin"/>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="value_ids" eval="[(6, 0, [ref('propeceni_rare'), ref('propeceni_medium_rare'), ref('propeceni_medium'), ref('propeceni_medium_well'), ref('propeceni_well_done')])]"/>
+        </record>
+        <record id="line_striploin_omacka" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_striploin"/>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="value_ids" eval="[(6, 0, [ref('omacka_bez'), ref('omacka_bbq'), ref('omacka_peprova'), ref('omacka_chimichurri'), ref('omacka_liskova'), ref('omacka_holandska'), ref('omacka_guacamole'), ref('omacka_bylinkove_maslo')])]"/>
+        </record>
+        <record id="line_rib_eye_propeceni" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rib_eye"/>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="value_ids" eval="[(6, 0, [ref('propeceni_rare'), ref('propeceni_medium_rare'), ref('propeceni_medium'), ref('propeceni_medium_well'), ref('propeceni_well_done')])]"/>
+        </record>
+        <record id="line_rib_eye_omacka" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rib_eye"/>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="value_ids" eval="[(6, 0, [ref('omacka_bez'), ref('omacka_bbq'), ref('omacka_peprova'), ref('omacka_chimichurri'), ref('omacka_liskova'), ref('omacka_holandska'), ref('omacka_guacamole'), ref('omacka_bylinkove_maslo')])]"/>
+        </record>
+        <record id="line_tenderloin_propeceni" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_tenderloin"/>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="value_ids" eval="[(6, 0, [ref('propeceni_rare'), ref('propeceni_medium_rare'), ref('propeceni_medium'), ref('propeceni_medium_well'), ref('propeceni_well_done')])]"/>
+        </record>
+        <record id="line_tenderloin_omacka" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_tenderloin"/>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="value_ids" eval="[(6, 0, [ref('omacka_bez'), ref('omacka_bbq'), ref('omacka_peprova'), ref('omacka_chimichurri'), ref('omacka_liskova'), ref('omacka_holandska'), ref('omacka_guacamole'), ref('omacka_bylinkove_maslo')])]"/>
+        </record>
+        <record id="line_flank_propeceni" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_flank"/>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="value_ids" eval="[(6, 0, [ref('propeceni_rare'), ref('propeceni_medium_rare'), ref('propeceni_medium'), ref('propeceni_medium_well'), ref('propeceni_well_done')])]"/>
+        </record>
+        <record id="line_flank_omacka" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_flank"/>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="value_ids" eval="[(6, 0, [ref('omacka_bez'), ref('omacka_bbq'), ref('omacka_peprova'), ref('omacka_chimichurri'), ref('omacka_liskova'), ref('omacka_holandska'), ref('omacka_guacamole'), ref('omacka_bylinkove_maslo')])]"/>
+        </record>
+        <record id="line_t_bone_propeceni" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_t_bone"/>
+            <field name="attribute_id" ref="attribute_propeceni"/>
+            <field name="value_ids" eval="[(6, 0, [ref('propeceni_rare'), ref('propeceni_medium_rare'), ref('propeceni_medium'), ref('propeceni_medium_well'), ref('propeceni_well_done')])]"/>
+        </record>
+        <record id="line_t_bone_omacka" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_t_bone"/>
+            <field name="attribute_id" ref="attribute_omacka"/>
+            <field name="value_ids" eval="[(6, 0, [ref('omacka_bez'), ref('omacka_bbq'), ref('omacka_peprova'), ref('omacka_chimichurri'), ref('omacka_liskova'), ref('omacka_holandska'), ref('omacka_guacamole'), ref('omacka_bylinkove_maslo')])]"/>
+        </record>
+    </data>
+</odoo>
