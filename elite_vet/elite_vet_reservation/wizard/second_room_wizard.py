@@ -75,6 +75,14 @@ class SecondRoomWizard(models.TransientModel):
         self.ensure_one()
         if not self.room_id:
             raise UserError(_("Vyberte druhou ordinaci."))
+        # Request 30. 11.: a taken room / busy doctor without the tick answered with the raw
+        # overlap error of the copy; say what to do instead (the wizard stays open).
+        if self.overlap_warning and not (self.overlap_can_override and self.allow_overlap):
+            if not self.overlap_can_override:
+                raise UserError(_("%s Přes blokaci rezervace uložit nejde – vyberte jinou ordinaci.")
+                                % self.overlap_warning)
+            raise UserError(_("%s Pokud ji chcete přidat přesto, zaškrtněte „Přesto uložit přes tuto "
+                              "rezervaci“ a klikněte znovu na Přidat.") % self.overlap_warning)
         self.reservation_id.add_second_room(self.room_id, self.doctor_id, allow_overlap=self.allow_overlap)
         return {
             "type": "ir.actions.client", "tag": "display_notification",

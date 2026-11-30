@@ -53,8 +53,10 @@ class TestSecondRoom(ReservationCase):
             {"reservation_id": r.id, "room_id": self.room2.id, "doctor_id": self.dr_b.id})
         self.assertIn(taken.name, w.overlap_warning)
         self.assertTrue(w.overlap_can_override)
-        with self.assertRaises(ValidationError):
+        # request 30. 11.: a clear message instead of the copy's overlap error
+        with self.assertRaisesRegex(UserError, "Přesto uložit"):
             w.action_add()
+        self.assertFalse(r.linked_reservation_id)
         w.allow_overlap = True
         w.action_add()
         d = r.linked_reservation_id
@@ -69,7 +71,7 @@ class TestSecondRoom(ReservationCase):
             {"reservation_id": r.id, "room_id": self.room2.id, "allow_overlap": True})
         self.assertTrue(w.overlap_warning)
         self.assertFalse(w.overlap_can_override)
-        with self.assertRaises(ValidationError):
+        with self.assertRaisesRegex(UserError, "Přes blokaci"):
             w.action_add()
 
     def test_not_twice_nor_same_room(self):
@@ -130,6 +132,20 @@ class TestSecondRoom(ReservationCase):
         ev = {e["id"]: e for e in self.R.board_data(fields.Date.to_string(self.day))["events"]}
         self.assertEqual(ev[r.id]["linked"], "Ordinace 2 · " + self.dr_b.name)
         self.assertEqual(ev[r.linked_reservation_id.id]["linked"], "Ordinace 1 · " + self.dr_a.name)
+
+    def test_wizard_busy_doctor_needs_the_tick(self):
+        """Request 30. 11.: the second doctor has a reservation elsewhere; without the tick the
+        wizard says what to do, with it the copy is added."""
+        other = self.reservation(start=self.dt(self.day, 9, 0), room_id=self.surgery.id, doctor_id=self.dr_b.id)
+        r = self.main_reservation()
+        w = self.env["elite.vet.reservation.second.room.wizard"].with_user(self.reception).create(
+            {"reservation_id": r.id, "room_id": self.room2.id, "doctor_id": self.dr_b.id})
+        self.assertIn(other.name, w.overlap_warning)
+        with self.assertRaisesRegex(UserError, "Přesto uložit"):
+            w.action_add()
+        w.allow_overlap = True
+        w.action_add()
+        self.assertEqual(r.linked_reservation_id.doctor_id, self.dr_b)
 
     def test_wizard_prefills_doctor_on_duty(self):
         r = self.main_reservation()
