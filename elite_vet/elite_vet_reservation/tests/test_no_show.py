@@ -75,12 +75,14 @@ class TestNoShow(ReservationCase):
     def test_not_before_the_day_of_the_reservation(self):
         r = self.reservation(start=self.dt(self.today + timedelta(days=2), 9, 0), partner_id=self.client.id)
         self.assertTrue(r.is_future_day)
-        with self.assertRaisesRegex(UserError, "teprve v budoucnu"):
+        with self.assertRaisesRegex(UserError, "ještě nezačala"):
             r.action_no_show()
         self.assertEqual(r.state, "confirmed")
 
     def test_no_show_frees_the_time_for_the_web(self):
-        r = self.reservation(start=self.dt(self.today, 23, 0), partner_id=self.client.id)
+        # request 28. 11.: only after the start, so a reservation that began half an hour ago
+        start = fields.Datetime.now().replace(second=0, microsecond=0) - timedelta(minutes=30)
+        r = self.reservation(start=start, partner_id=self.client.id)
         self.assertFalse(r.is_future_day)
         busy = self.env["elite.vet.reservation"]._busy_domain([r.room_id.id], r.start, r.stop, scope="web")
         self.assertIn(r, self.env["elite.vet.reservation"].search(busy))

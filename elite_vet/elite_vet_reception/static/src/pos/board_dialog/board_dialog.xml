@@ -16,6 +16,18 @@
                           t-att-title="state.data.holiday.label + ' – recepce v tento den objednává normálně.'" t-esc="state.data.holiday.label"/>
                     <span t-if="state.data and state.data.day_note and !(state.data.holiday and state.data.holiday.web_closed)" class="o_ev_board_day_note"
                           t-att-title="state.data.day_note + ' – recepce v tento den objednává normálně.'" t-esc="state.data.day_note"/>
+                    <!-- Request 27. 11.: reception's notes to the whole day; click = edit. -->
+                    <t t-if="state.data">
+                        <button t-foreach="state.data.day_notes or []" t-as="n" t-key="n.id" type="button"
+                                class="o_ev_board_day_note o_ev_board_reception_note" t-att-title="n.text"
+                                t-on-click="() => this.openDayNote(n)">
+                            <i class="fa fa-sticky-note-o me-1" aria-hidden="true"/><t t-esc="n.text"/>
+                        </button>
+                        <button type="button" class="btn btn-light o_ev_board_add_day_note" t-on-click="() => this.openDayNote()"
+                                title="Přidat poznámku k tomuto dni (pro celý kalendář)">
+                            <i class="fa fa-plus me-1" aria-hidden="true"/>Poznámka ke dni
+                        </button>
+                    </t>
                     <i t-if="state.loading or state.moving" class="fa fa-circle-o-notch fa-spin text-muted"/>
                     <span class="flex-grow-1"/>
                     <span class="o_ev_board_hint d-none d-lg-inline">Klik na rezervaci = detail · klik do volného místa = Objednat · rezervaci lze přetáhnout</span>
@@ -98,6 +110,7 @@
                                 <t t-else="">
                                     <div class="o_ev_board_ev_line">
                                         <!-- Task 24: source first (WEB / creator's initials / WinVet) -->
+                                        <span t-if="e.state === 'no_show'" class="o_ev_board_no_show_tag" title="Klient nedorazil – čas je volný">nedorazil</span>
                                         <span t-if="isWinvet(e)" class="o_ev_board_src o_ev_board_src_winvet" title="Z WinVetu – jen pro čtení">WinVet</span>
                                         <span t-elif="isWeb(e)" class="o_ev_board_src o_ev_board_src_web" t-att-title="originTitle(e)">WEB</span>
                                         <span t-elif="isReservation(e)" class="o_ev_board_src o_ev_board_src_clinic" t-att-title="originTitle(e)"
@@ -176,7 +189,12 @@
                 </div>
                 <div t-if="state.confirmCancel" class="alert alert-warning mt-3 mb-0 o_ev_board_confirm">
                     <div class="mb-2" t-esc="cancelQuestion"/>
-                    <label t-if="detail.cancel_sends_email" class="d-block mb-2 o_ev_board_cancel_message">
+                    <label t-if="detail.cancel_sends_email" class="d-flex align-items-center gap-2 mb-2 fw-semibold o_ev_board_cancel_notify">
+                        <input type="checkbox" class="form-check-input mt-0" t-att-checked="state.cancelNotify" t-on-change="onCancelNotify"/>
+                        <span>Poslat klientovi e-mail o zrušení</span>
+                    </label>
+                    <div t-if="detail.cancel_sends_email and !state.cancelNotify" class="text-muted small mb-2">Klient e-mail nedostane – v historii rezervace zůstane poznámka.</div>
+                    <label t-if="detail.cancel_sends_email and state.cancelNotify" class="d-block mb-2 o_ev_board_cancel_message">
                         <span class="fw-semibold">Zpráva klientovi (nepovinné)</span>
                         <textarea class="form-control mt-1 o_ev_board_cancel_text" rows="3" t-att-value="state.cancelMessage"
                                   t-on-input="onCancelMessage" placeholder="Např. důvod zrušení nebo nabídka jiného termínu"/>

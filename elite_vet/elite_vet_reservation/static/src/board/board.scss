@@ -22,6 +22,11 @@
 .evb-event { position: absolute; left: 4px; right: 4px; border-radius: 6px; padding: 2px 6px; color: #fff; font-size: 12px; overflow: hidden; cursor: pointer; box-shadow: 0 1px 2px rgba(0,0,0,.15); z-index: 1; }
 .evb-event.evb-block { background: repeating-linear-gradient(135deg, #94a3b8 0 6px, #64748b 6px 12px) !important; left: 0; right: 0; border-radius: 0; }
 .evb-event.evb-muted { opacity: .55; }
+// Request 28. 11.: Nedorazil stays visible but faint and struck through; the time is free again,
+// so a new reservation in the same slot sits on top of it.
+.evb-event.evb-no-show { opacity: .45; z-index: 0; box-shadow: none; }
+.evb-event.evb-no-show .evb-ev-text, .evb-event.evb-no-show .evb-ev-proc { text-decoration: line-through; }
+.evb-no-show-tag { flex-shrink: 0; margin-right: 4px; padding: 0 4px; border-radius: 3px; font-size: 10px; font-weight: 600; background: #fef3c7; color: #92400e; }
 .evb-symbol { display: inline-block; flex-shrink: 0; min-width: 16px; margin-left: 4px; text-align: center; padding: 0 3px; border-radius: 3px; background: rgba(15,23,42,.08); font-weight: 700; }
 .evb-web { float: right; }
 
@@ -78,6 +83,10 @@
 }
 
 .evb-holiday-note { border-color: #fca5a5; background: #fef2f2; color: #b91c1c; max-width: 70ch; }
+// Request 27. 11.: reception's note to the day (blue, clickable).
+.evb-reception-note { border-color: #93c5fd; background: #eff6ff; color: #1e40af; max-width: 48ch; }
+.evb-reception-note.evb-editable { cursor: pointer; }
+.evb-reception-note.evb-editable:hover { background: #dbeafe; }
 .evb-weekday-holiday:not(.evb-weekday-selected) {
     background: #fef2f2;
     &:not(.evb-weekday-today) { border-color: #fca5a5; }

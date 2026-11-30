@@ -1,6 +1,6 @@
 from datetime import date, timedelta
 
-from odoo.exceptions import ValidationError
+from odoo.exceptions import UserError, ValidationError
 from odoo.tests import tagged
 
 from .common import ReservationCase
@@ -41,19 +41,22 @@ class TestBoard(ReservationCase):
         self.assertLessEqual(d["axis"]["from"], 480)
         self.assertGreaterEqual(d["axis"]["to"], 1170)
 
-    def test_no_show_and_cancelled_leave_the_board(self):
-        """The slot looks free again; the reservation stays in the history."""
+    def test_no_show_stays_cancelled_leaves_the_board(self):
+        """Request 28. 11.: Nedorazil stays on the board (struck through) so the calendar shows
+        which visits did not happen; a cancelled one leaves. Both free the time."""
         def on_board(res):
-            return res.id in [e["id"] for e in self.R.board_data("2026-10-14")["events"]]
+            return {e["id"]: e for e in self.R.board_data("2026-10-14")["events"]}.get(res.id)
 
         cancelled = self.reservation(start=self.dt(WED, 10, 0))
         self.assertTrue(on_board(self.r) and on_board(cancelled))
         self.r.action_no_show()
         cancelled.action_cancel()
-        self.assertFalse(on_board(self.r) or on_board(cancelled))
-        self.assertEqual(self.r.state, "no_show")
+        self.assertEqual(on_board(self.r)["state"], "no_show")
+        self.assertFalse(on_board(cancelled))
         # the same time can be booked again
         self.assertTrue(self.reservation(start=self.dt(WED, 9, 0)))
+        with self.assertRaises(UserError):
+            self.R.board_move(self.r.id, "2026-10-14", 660, self.room2.id)
 
     def test_board_move(self):
         self.R.board_move(self.r.id, "2026-10-14", 660, self.room2.id)

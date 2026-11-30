@@ -1,5 +1,6 @@
 from datetime import timedelta
 
+from odoo import fields
 from odoo.exceptions import AccessError, UserError
 from odoo.tests import tagged
 
@@ -207,6 +208,32 @@ class TestBoard(ReceptionCase):
         mail = self.env["mail.mail"].search([("model", "=", "elite.vet.reservation"), ("res_id", "=", res.id)], order="id")
         self.assertIn("lékařka onemocněla", mail[-1:].body_html)
 
+    def test_cancel_without_email(self):
+        """Request 27. 11.: the e-mail can be switched off; the chatter says so."""
+        res = self.board_res(10, 30, pet=self.new_pet("Potichu"), contact_email="potichu@example.invalid")
+        before = self.mails_of(res)   # the confirmation sent when it was made
+        result = self.api(self.reception).cancel_reservation(res.id, "nepošle se", False)
+        self.assertEqual(result, {"reservation_id": res.id, "state": "cancelled", "email_sent": False})
+        self.assertEqual(self.mails_of(res), before)
+        self.assertFalse(res.cancel_message)
+        self.assertTrue(any("nebyl o zrušení informován" in (m.body or "") for m in res.message_ids))
+
+    def test_day_note_from_the_board(self):
+        """Request 27. 11.: reception's note to the whole day; empty text deletes it."""
+        api = self.api(self.reception)
+        day = str(clinic_today())
+        note_id = api.save_day_note(day, "  Odpoledne porada  ")["id"]
+        self.assertEqual(self.env["elite.vet.reservation"].board_data(day)["day_notes"],
+                         [{"id": note_id, "text": "Odpoledne porada"}])
+        api.save_day_note(day, "Porada v 15:00", note_id)
+        self.assertEqual(self.env["elite.vet.room.note"].browse(note_id).text, "Porada v 15:00")
+        self.assertEqual(api.save_day_note(day, "", note_id), {"id": False})
+        self.assertFalse(self.env["elite.vet.room.note"].browse(note_id).exists())
+        self.assertEqual(api.save_day_note(day, "   "), {"id": False}, "nothing to save")
+        room_note = self.env["elite.vet.room.note"].create({"date": day, "text": "Jen ordinace", "room_id": self.room.id})
+        with self.assertRaises(UserError, msg="a room note is not a day note"):
+            api.save_day_note(day, "jinak", room_note.id)
+
     def test_cancel_refused_after_check_in(self):
         res = self.board_res(9, 0, pet=self.new_pet("Už přijatý"))
         api = self.api(self.reception)
@@ -238,7 +265,10 @@ class TestBoard(ReceptionCase):
     def test_no_show_from_the_till_board(self):
         owner = self.env["res.partner"].create({"name": "Nedorazil T23", "phone": "+420 777 333 444"})
         pet = self.new_pet("Ztracený T23", owner=owner)
-        res = self.board_res(9, 0, pet=pet, contact_email="nedorazil@example.invalid")
+        # request 28. 11.: only once it has started (independent of the hour the test runs at)
+        now = fields.Datetime.now().replace(second=0, microsecond=0)
+        res = self.board_res(9, 0, pet=pet, contact_email="nedorazil@example.invalid",
+                             start=now - timedelta(minutes=10), stop=now + timedelta(minutes=10))
         api = self.api(self.reception)
         self.assertTrue(api.board_reservation(res.id)["can_no_show"])
         self.assertEqual(api.owner_data(owner.id)["no_shows"]["count"], 0)
@@ -268,6 +298,13 @@ class TestBoard(ReceptionCase):
         self.assertFalse(api.board_reservation(future.id)["can_no_show"])
         with self.assertRaises(UserError):
             api.no_show_reservation(future.id)
+        # not before the start, even on the same day
+        now = fields.Datetime.now().replace(second=0, microsecond=0)
+        later = self.board_res(9, 0, pet=self.new_pet("Pozdější T23"),
+                               start=now + timedelta(minutes=30), stop=now + timedelta(minutes=50))
+        self.assertFalse(api.board_reservation(later.id)["can_no_show"])
+        with self.assertRaises(UserError):
+            api.no_show_reservation(later.id)
         received = self.board_res(9, 30, pet=self.new_pet("Přijatý T23"))
         api.check_in(received.id)
         self.assertFalse(api.board_reservation(received.id)["can_no_show"])

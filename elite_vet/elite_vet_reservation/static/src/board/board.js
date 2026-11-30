@@ -188,6 +188,7 @@ export class ReservationBoard extends Component {
         if (e.kind === "block") return e.time_label + "\n" + e.name;
         if (this.isWinvet(e)) return this.winvetTitle(e);
         const lines = [e.time_label + " · " + this.eventLabel(e)];
+        if (e.state === "no_show") lines.push(_t("Nedorazil – čas je volný"));
         if (e.cancel_requested) lines.push(_t("Klient žádá o zrušení"));
         if (e.procedure) lines.push(_t("Úkon: %s", e.procedure));
         if (e.doctor) lines.push(_t("Lékařka: %s", e.doctor));
@@ -319,7 +320,7 @@ export class ReservationBoard extends Component {
     // Without the right blocks cannot be dragged and open read-only; clicks into the column
     // (also through web-only blocks) still book as before.
     get canEditBlocks() { return Boolean(this.state.data && this.state.data.can_edit_blocks); }
-    isDraggable(e) { return !this.isWinvet(e) && (e.kind !== "block" || this.canEditBlocks); }
+    isDraggable(e) { return !this.isWinvet(e) && e.state !== "no_show" && (e.kind !== "block" || this.canEditBlocks); }
     openEvent(e) {
         if (this.isWinvet(e)) {
             // read-only form of the WinVet entry (no actions)
@@ -355,16 +356,19 @@ export class ReservationBoard extends Component {
         ev.stopPropagation();
         this.editShift(d);
     }
-    // ---------- room notes: same right as blocks ----------
+    // ---------- notes to a room / to the whole day (request 27. 11.): same right as blocks ----------
     openNoteForm(resId, context = {}) {
         this.action.doAction({
-            type: "ir.actions.act_window", name: resId ? _t("Poznámka k ordinaci") : _t("Nová poznámka k ordinaci"),
+            type: "ir.actions.act_window", name: resId ? _t("Poznámka ke dni") : _t("Nová poznámka ke dni"),
             res_model: "elite.vet.room.note", res_id: resId || false,
             views: [[false, "form"]], target: "new", context,
         }, { onClose: () => this.load(true) });
     }
     addNote(room) {
         this.openNoteForm(false, { default_date: this.state.date, default_room_id: room.id });
+    }
+    addDayNote() {
+        this.openNoteForm(false, { default_date: this.state.date, default_room_id: false });
     }
     editNote(n) {
         if (this.canEditBlocks) this.openNoteForm(n.id);
@@ -612,12 +616,12 @@ export class ReservationBoard extends Component {
     confirmCancelRequest(item) {
         this.dialog.add(CancelDialog, {
             title: _t("Potvrdit zrušení"),
-            question: _t("Zrušit rezervaci %(name)s (%(date)s) podle žádosti klienta?", { name: item.name, date: item.date_label }) +
-                (item.email ? " " + _t("Klientovi odejde e-mail o zrušení.") : ""),
+            question: _t("Zrušit rezervaci %(name)s (%(date)s) podle žádosti klienta?", { name: item.name, date: item.date_label }),
             confirmLabel: _t("Potvrdit zrušení"),
             mailTo: item.email || false,
-            onConfirm: async (message) => {
-                await this.orm.call("elite.vet.reservation", "action_confirm_cancel_request", [[item.id], message]);
+            onConfirm: async (message, notify) => {
+                await this.orm.call("elite.vet.reservation", "action_confirm_cancel_request", [[item.id], message],
+                    { context: { ev_no_cancel_mail: !notify } });
                 await this.load(true);
             },
         });
@@ -639,12 +643,12 @@ export class ReservationBoard extends Component {
         this.leaveWaiting();
         this.dialog.add(CancelDialog, {
             title: _t("Odmítnout žádost"),
-            question: _t("Odmítnout rezervaci %(name)s (%(date)s)?", { name: item.name, date: item.date_label }) +
-                (item.email ? " " + _t("Klientovi odejde e-mail o zrušení.") : ""),
+            question: _t("Odmítnout rezervaci %(name)s (%(date)s)?", { name: item.name, date: item.date_label }),
             confirmLabel: _t("Odmítnout"),
             mailTo: item.email || false,
-            onConfirm: async (message) => {
-                await this.orm.call("elite.vet.reservation", "action_cancel", [[item.id], "clinic", message]);
+            onConfirm: async (message, notify) => {
+                await this.orm.call("elite.vet.reservation", "action_cancel", [[item.id], "clinic", message],
+                    { context: { ev_no_cancel_mail: !notify } });
                 await this.load(true);
             },
         });

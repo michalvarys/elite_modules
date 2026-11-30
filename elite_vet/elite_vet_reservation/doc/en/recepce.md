@@ -74,7 +74,8 @@ stays WEB in both columns).
 | **WEB** on the left | A reservation from the website – see the legend above. Right after it come the doctor's initials. |
 | 🔗 | A joint procedure of two doctors – the reservation is also in another room (hover to see where). |
 | Abbreviation on a see-through background (e.g. **GC**) | The doctor's initials – on the left by her coloured stripe, after the WEB tag, if any. Hover to see the full name. |
-| Paler card | **Proběhla** (Completed). A reservation marked **Nedorazil** (No-show) is not in the calendar (just like a cancelled one), so that the time shows as free. It stays in Historie rezervací. |
+| Paler card | **Proběhla** (Completed). |
+| Very pale, struck-through card with the **nedorazil** (no-show) tag | The client did not come. The card stays in the calendar so you can see which reservations did not happen, but the time is free and another client can be booked into it. It cannot be moved. A cancelled reservation leaves the calendar. |
 | Red outline and the tag **ZRUŠIT?** (Cancel?) | The client asks to cancel, reception decides (see "Cancellation requests from the client"). |
 | Cards side by side | Reservations that overlap in the room (see "A reservation over a taken time"). |
 | Tags in the column header | Who is on duty in the room and from when to when, e.g. "MVDr. Georgiana Chihaia 8:15–14:00", in the doctor's colour. |
@@ -485,8 +486,8 @@ The reservation form has these buttons at the top:
 | **Potvrdit** (Confirm) | Waiting from the website | Confirms (a room must be filled in) and sends the confirmation. |
 | **Poslat potvrzení** (Send confirmation) | Confirmed, with an e-mail | Sends the confirmation e-mail again. |
 | **Proběhla** (Completed) | Confirmed | Marks the visit as completed (the card turns pale). |
-| **Nedorazil** (No-show) | Confirmed, from its day on | Marks that the client did not come: the card leaves the calendar and the time is free. No e-mail goes out. The client and the animal then have it in their "Nedorazil" count (chapter 7). |
-| **Zrušit** (Cancel) | Waiting or confirmed | Cancels the reservation and frees the time. If the reservation has an e-mail, a window "Zrušit rezervaci" (Cancel the reservation) opens: the client gets a cancellation e-mail and you can add a message to it (optional, e.g. a reason or the offer of another time). Confirm with **Zrušit rezervaci**, **Zpět** (Back) changes nothing. Without an e-mail it only asks. |
+| **Nedorazil** (No-show) | Confirmed, from its start on | Marks that the client did not come: the card stays in the calendar, pale and struck through, and the time is free. No e-mail goes out. The client and the animal then have it in their "Nedorazil" count (chapter 7). |
+| **Zrušit** (Cancel) | Waiting or confirmed | Cancels the reservation and frees the time. If the reservation has an e-mail, a window "Zrušit rezervaci" (Cancel the reservation) opens: the client gets a cancellation e-mail and you can add a message to it (optional, e.g. a reason or the offer of another time). Unticking **Poslat klientovi e-mail o zrušení** (Send the client a cancellation e-mail) cancels silently (e.g. when it was agreed by phone); the reservation's history gets the note "Klient nebyl o zrušení informován." (The client was not told about the cancellation.) Confirm with **Zrušit rezervaci**, **Zpět** (Back) changes nothing. Without an e-mail it only asks. The same tick box is in **Odmítnout** (Reject), **Potvrdit zrušení** (Confirm the cancellation) and when cancelling in the till's calendar. |
 | **Potvrdit zrušení** (Confirm the cancellation), **Ponechat rezervaci** (Keep the reservation) | The client asks to cancel | See "Cancellation requests from the client" (chapter 2). |
 | **Přidat druhou ordinaci** (Add a second room) | Confirmed, with no second room | See "A procedure for two doctors" (chapter 4). |
 | **Spárovat klienta** (Match the client) | Reservation without a client | Finds or creates the client and pet from the details filled in on the reservation. Do not use it without a name, phone and e-mail, or a client named "Klient" will be created. |
@@ -554,15 +555,20 @@ can be restored in the past too, because it is marked after the appointment. A c
 restored with the main reservation: a cancelled copy stays cancelled (add the second room again if
 needed), a Nedorazil copy comes back with it.
 
-### A room note for the day
+### A note for a room or for the day
 
 The **+ poznámka** (+ note) button in a room's header writes a note for the selected day. It shows in
 yellow above the shifts, in the Kalendář and at the till. Clients do not see it, nor does the website.
 
 A note can repeat like a block (daily, weekly, monthly, yearly). Click a note to edit or delete it. For a
 repeated note an edit applies to that day only; **Smazat i další opakování** (Delete further
-repetitions too) removes this day and all later ones. Reception and higher roles add and change notes;
-at the till they are read-only.
+repetitions too) removes this day and all later ones. Reception and higher roles add and change notes.
+
+**A note for the day** (for the whole calendar, not one room): the **+ poznámka ke dni** (+ day note) button
+next to the day's title, at the till **+ Poznámka ke dni** in the calendar's top bar. It shows in blue next
+to the date. Click it to edit it; at the till, clearing the text deletes it. In the Kalendář it is the same
+form as a room note with the **Ordinace** (Room) field left empty ("Celý den", whole day), and it can repeat.
+At the till, room notes are read-only.
 
 ---
 

@@ -17,6 +17,17 @@
                       class="evb-day-note"
                       t-att-title="dayNoteTitle(state.data.day_note)"
                       t-esc="state.data.day_note"/>
+                <!-- Request 27. 11.: reception's notes to the whole day; click = edit, + = a new one. -->
+                <t t-if="!state.loading and state.data">
+                    <button t-foreach="state.data.day_notes or []" t-as="n" t-key="n.id" type="button"
+                            class="evb-day-note evb-reception-note" t-att-class="{'evb-editable': canEditBlocks}"
+                            t-att-title="n.text" t-on-click="() => this.editNote(n)">
+                        <i class="fa fa-sticky-note-o me-1" aria-hidden="true"/><t t-esc="n.text"/>
+                    </button>
+                    <button t-if="canEditBlocks" type="button" class="btn btn-link btn-sm px-1 evb-add-day-note"
+                            title="Přidat poznámku k tomuto dni (pro celý kalendář), může se opakovat"
+                            t-on-click="addDayNote">+ poznámka ke dni</button>
+                </t>
                 <div class="evb-week" role="group" aria-label="Dny v týdnu">
                     <button t-foreach="weekDays" t-as="d" t-key="d.iso" type="button" class="evb-weekday"
                             t-att-class="{'evb-weekday-selected': d.selected, 'evb-weekday-today': d.today, 'evb-weekday-holiday': d.holiday}"
@@ -192,7 +203,7 @@
                                       t-on-click.stop="() => this.openEvent(e)">jen web · <t t-esc="e.name"/></span>
                             </div>
                             <div t-foreach="otherEventsFor(room)" t-as="e" t-key="e.id" class="evb-event"
-                                 t-att-class="{'evb-block': e.kind === 'block', 'evb-winvet': isWinvet(e), 'evb-res': e.kind === 'reservation', 'evb-cancel-requested': e.cancel_requested, 'evb-from-web': isWeb(e), 'evb-muted': e.state === 'done', 'evb-short': isShort(e)}"
+                                 t-att-class="{'evb-block': e.kind === 'block', 'evb-winvet': isWinvet(e), 'evb-res': e.kind === 'reservation', 'evb-cancel-requested': e.cancel_requested, 'evb-from-web': isWeb(e), 'evb-muted': e.state === 'done', 'evb-no-show': e.state === 'no_show', 'evb-short': isShort(e)}"
                                  t-att-style="eventStyle(room, e)"
                                  t-att-title="eventTitle(e)"
                                  t-att-draggable="isDraggable(e) ? 'true' : 'false'" t-on-dragstart="(ev) => this.onDragStart(ev, e, 'event')" t-on-dragend="onDragEnd"
@@ -201,6 +212,7 @@
                                     <!-- Task 24: where it comes from first (WEB / WinVet; who booked it is in the tooltip),
                                          then the doctor initials next to her stripe, procedure abbreviation on the right. -->
                                     <span t-if="e.cancel_requested" class="evb-src evb-src-cancel" title="Klient žádá o zrušení">ZRUŠIT?</span>
+                                    <span t-if="e.state === 'no_show'" class="evb-no-show-tag" title="Klient nedorazil – čas je volný">nedorazil</span>
                                     <span t-if="isWinvet(e)" class="evb-src evb-src-winvet" title="Z WinVetu – jen pro čtení">WinVet</span>
                                     <span t-elif="isWeb(e)" class="evb-src evb-src-web" t-att-title="originTitle(e)">WEB</span>
                                     <span t-if="e.doctor_initials" class="evb-initials" t-att-title="e.doctor" t-esc="e.doctor_initials"/>

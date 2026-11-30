@@ -1,4 +1,5 @@
-"""Note of a room for one day, shown above the doctors' shifts on the boards."""
+"""Note of a room for one day, shown above the doctors' shifts on the boards. Without a room
+(request 27. 11.) it is a note of the whole day, shown next to the day on the boards."""
 import uuid
 
 from odoo import _, api, fields, models
@@ -13,11 +14,13 @@ class VetRoomNote(models.Model):
     """One row = one day; a repeated note = materialized copies sharing `series_uid` (as blocks)."""
 
     _name = "elite.vet.room.note"
-    _description = "Poznámka k ordinaci na den"
+    _description = "Poznámka ke dni"
     _order = "date, id"
     _rec_name = "text"
 
-    room_id = fields.Many2one("elite.vet.room", string="Ordinace", required=True, ondelete="cascade", index=True)
+    # Empty = a note of the whole day (request 27. 11.: reception's notes to the day).
+    room_id = fields.Many2one("elite.vet.room", string="Ordinace", ondelete="cascade", index=True,
+                              help="Prázdné = poznámka k celému dni (ukáže se u data v kalendáři).")
     date = fields.Date(string="Den", required=True, index=True, default=fields.Date.context_today)
     text = fields.Char(string="Poznámka", required=True)
     series_uid = fields.Char(string="Série", readonly=True, copy=False, index=True)

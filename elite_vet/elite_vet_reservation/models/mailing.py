@@ -122,7 +122,14 @@ class VetReservationMailing(models.Model):
 
     def action_cancel(self, reason="clinic", message=None):
         res = super().action_cancel(reason, message)
-        self.filtered(lambda r: r.kind == "reservation")._send_template("mail_cancelled")
+        cancelled = self.filtered(lambda r: r.kind == "reservation")
+        if self.env.context.get("ev_no_cancel_mail"):
+            # Request 27. 11.: "Poslat klientovi e-mail o zrušení" unticked - a silent cancel,
+            # the chatter says so (the second-room copy tells through its main).
+            for rec in cancelled.filtered(lambda r: not r.is_second_room and r.contact_email):
+                rec._message_log(body=_("Klient nebyl o zrušení informován."))
+        else:
+            cancelled._send_template("mail_cancelled")
         if reason == "client" and not self.env.context.get("ev_no_clinic_notify"):
             notify = self._clinic_notify_email()
             if notify:
