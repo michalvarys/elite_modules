@@ -27,7 +27,7 @@ export class BoardEventDialog extends Component {
         this.orm = useService("orm");
         this.notification = useService("notification");
         this.dialog = useService("dialog");
-        this.state = useState({ detail: null, busy: false, confirmCancel: false, confirmNoShow: false, cancelMessage: "" });
+        this.state = useState({ detail: null, busy: false, confirmCancel: false, confirmNoShow: false, cancelMessage: "", cancelNotify: true });
         onWillStart(() => this.load());
     }
 
@@ -66,7 +66,7 @@ export class BoardEventDialog extends Component {
 
     get cancelQuestion() {
         return this.detail.cancel_sends_email
-            ? "Opravdu zrušit? Klientovi odejde e-mail o zrušení."
+            ? "Opravdu zrušit?"
             : "Opravdu zrušit tuto rezervaci?";
     }
 
@@ -130,7 +130,12 @@ export class BoardEventDialog extends Component {
 
     askCancel() {
         this.state.cancelMessage = "";
+        this.state.cancelNotify = true;
         this.state.confirmCancel = true;
+    }
+
+    onCancelNotify(ev) {
+        this.state.cancelNotify = ev.target.checked;
     }
 
     onCancelMessage(ev) {
@@ -166,10 +171,12 @@ export class BoardEventDialog extends Component {
 
     cancel() {
         return this.run(async () => {
-            // request 1. 11.: the clinic's message goes into the cancellation e-mail
-            const message = this.detail.cancel_sends_email ? this.state.cancelMessage : null;
+            // request 1. 11.: the clinic's message goes into the cancellation e-mail;
+            // request 27. 11.: the e-mail can be switched off
+            const notify = this.detail.cancel_sends_email && this.state.cancelNotify;
+            const message = notify ? this.state.cancelMessage : null;
             const result = await callReception(this.orm, this.notification, "cancel_reservation", [
-                this.detail.reservation_id, message,
+                this.detail.reservation_id, message, notify,
             ]);
             if (result) {
                 const mail = result.email_sent ? " Klient dostane e-mail o zrušení." : "";

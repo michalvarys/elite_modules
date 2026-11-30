@@ -2,7 +2,8 @@
 /**
  * Request 1. 11. (Lucie): cancelling / rejecting a reservation asks first and, when the client gets
  * the cancellation e-mail, lets the clinic write a message (reason, another date…) that goes into it.
- * `onConfirm(message)` calls the server; an error is shown in the dialog, which stays open.
+ * Request 27. 11.: "Poslat klientovi e-mail o zrušení" can be unticked - a silent cancel.
+ * `onConfirm(message, notify)` calls the server; an error is shown in the dialog, which stays open.
  */
 import { Component, useState } from "@odoo/owl";
 import { Dialog } from "@web/core/dialog/dialog";
@@ -21,18 +22,23 @@ export class CancelDialog extends Component {
     };
 
     setup() {
-        this.state = useState({ message: "", busy: false, error: "" });
+        this.state = useState({ message: "", notify: true, busy: false, error: "" });
     }
 
     onMessage(ev) {
         this.state.message = ev.target.value;
     }
 
+    onNotify(ev) {
+        this.state.notify = ev.target.checked;
+    }
+
     async confirm() {
         this.state.busy = true;
         this.state.error = "";
         try {
-            await this.props.onConfirm(this.props.mailTo ? this.state.message : null);
+            const notify = Boolean(this.props.mailTo) && this.state.notify;
+            await this.props.onConfirm(notify ? this.state.message : null, notify);
             this.props.close();
         } catch (error) {
             this.state.error = errorText(error);

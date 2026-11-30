@@ -153,6 +153,8 @@ class VetReservation(models.Model):
         help="Úplná: v tom čase nikdo nic nevytvoří (web ani recepce).\n"
              "Jen web: web v tom čase nenabízí termíny, recepce tam rezervaci vložit smí.")
     is_future_day = fields.Boolean(string="Je v dalších dnech", compute="_compute_is_future_day")
+    # Request 28. 11.: Nedorazil only once the reservation has started.
+    has_started = fields.Boolean(string="Už začala", compute="_compute_is_future_day")
     # The reservation form's yes to a taken time: never stored, create() and write() turn it into
     # the context key ev_allow_overlap.
     allow_overlap = fields.Boolean(string="Přesto uložit", store=False)
@@ -330,8 +332,10 @@ class VetReservation(models.Model):
     @api.depends("start")
     def _compute_is_future_day(self):
         today = pytz.utc.localize(fields.Datetime.now()).astimezone(TZ).date()
+        now = fields.Datetime.now()
         for rec in self:
             rec.is_future_day = bool(rec.start) and pytz.utc.localize(rec.start).astimezone(TZ).date() > today
+            rec.has_started = bool(rec.start) and rec.start <= now
 
     # ---------- overlaps ----------
     @api.model
@@ -801,8 +805,10 @@ class VetReservation(models.Model):
         self.write({"state": "done"})
 
     def action_no_show(self):
-        if any(self.mapped("is_future_day")):
-            raise UserError(_("Rezervace je teprve v budoucnu – jako nedorazil ji jde označit nejdřív v její den."))
+        # request 28. 11.: not before the reservation starts (it stays on the board, struck through)
+        now = fields.Datetime.now()
+        if any(rec.start and rec.start > now for rec in self):
+            raise UserError(_("Rezervace ještě nezačala – jako nedorazil ji jde označit až od jejího začátku."))
         self.write({"state": "no_show", "cancel_reason": "no_show"})
 
     def action_reschedule(self, start, room_id=None, doctor_id=None, stop=None):
@@ -865,7 +871,9 @@ class VetReservation(models.Model):
         events = []
         for r in self.search([("start", "<", stop), ("stop", ">", start),
                               "|", "&", ("kind", "=", "block"), ("state", "not in", INACTIVE_STATES),
-                              ("state", "in", BUSY_STATES)]):
+                              ("state", "in", BUSY_STATES + ("no_show",))]):
+            # Request 28. 11.: Nedorazil stays on the board, struck through; it does not occupy the
+            # time (BUSY_STATES), so the slot can be booked again.
             ev_start, ev_end = A.utc_to_local_minutes(r.start, day), A.utc_to_local_minutes(r.stop, day)
             events.append({
                 "id": r.id, "name": r.name, "kind": r.kind, "state": r.state,
@@ -933,6 +941,8 @@ class VetReservation(models.Model):
                 "rooms": rooms_out, "events": events, "waiting": waiting, "cancel_requests": cancel_requests,
                 # Weekend / public holiday when the website does not book (label only; reception still books).
                 "day_note": A.web_day_note(day) or "",
+                # Request 27. 11.: reception's notes to the whole day (room notes without a room).
+                "day_notes": [{"id": n.id, "text": n.text} for n in room_notes if not n.room_id],
                 # Public holiday of the day (always, also when the website books): badge in the day header.
                 "holiday": self._board_holiday(day, s),
                 # {"YYYY-MM-DD": name} of the holidays of the shown week (Mon-Sun): the weekday chips.
@@ -1111,6 +1121,8 @@ class VetReservation(models.Model):
         force=True: the on-duty / room rule (DoctorRuleError) is overridden.
         force_overlap=True: so is a collision with a reservation (OverlapRuleError), not with a block."""
         rec = self.browse(res_id).with_context(ev_allow_overlap=bool(force_overlap))
+        if rec.state in INACTIVE_STATES:
+            raise UserError(_("Zrušenou rezervaci ani rezervaci, kam klient nedorazil, nejde přesunout."))
         if not notify:
             rec = rec.with_context(ev_no_reschedule_mail=True)
         start, stop, duration = self._board_interval(day_str, minute, end_minute)

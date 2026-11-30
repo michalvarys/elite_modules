@@ -13,9 +13,11 @@ import { useService } from "@web/core/utils/hooks";
 import { usePos } from "@point_of_sale/app/store/pos_hook";
 import { CardIndexDialog } from "@elite_vet_reception/pos/card_index_dialog/card_index_dialog";
 import { BoardEventDialog } from "@elite_vet_reception/pos/board_dialog/board_event_dialog";
+import { NoteDialog } from "@elite_vet_reception/pos/note_dialog/note_dialog";
 import {
     BOOKING_SCREEN,
     CLINIC_TZ,
+    callReception,
     clinicToday,
     dayLabel,
     errorMessage,
@@ -131,6 +133,32 @@ export class BoardDialog extends Component {
         } finally {
             this.state.loading = false;
         }
+    }
+
+    // ------------------------------------------------------------------ notes to the day (request 27. 11.)
+
+    /** A new note (`note` empty) or an edit of one; an empty text deletes it. */
+    openDayNote(note = null) {
+        const day = this.state.day;
+        this.dialog.add(NoteDialog, {
+            title: note ? `Poznámka ke dni ${dayLabel(day)}` : `Nová poznámka ke dni ${dayLabel(day)}`,
+            label: "Poznámka pro celý kalendář tohoto dne",
+            hint: note ? "Prázdné pole poznámku smaže. Klient ji nikde nevidí." : "Uvidí ji recepce i ordinace, klient nikde.",
+            value: note ? note.text : "",
+            confirmLabel: "Uložit",
+            onConfirm: async (text) => {
+                if (!note && !(text || "").trim()) {
+                    return true;
+                }
+                const result = await callReception(this.orm, this.notification, "save_day_note", [
+                    day, text || "", note ? note.id : false,
+                ]);
+                if (result) {
+                    await this.load();
+                }
+                return Boolean(result);
+            },
+        });
     }
 
     goTo(day) {
@@ -324,6 +352,9 @@ export class BoardDialog extends Component {
             return `${e.time_label}\n${e.name}${this.isWebBlock(e) ? "\nJen web – recepce sem objednat smí." : ""}`;
         }
         const lines = [`${e.time_label} · ${this.eventLabel(e)}`];
+        if (e.state === "no_show") {
+            lines.push("Nedorazil – čas je volný");
+        }
         if (e.procedure) {
             lines.push(`Úkon: ${e.procedure}`);
         }
@@ -348,6 +379,7 @@ export class BoardDialog extends Component {
             o_ev_board_cancel_requested: e.cancel_requested,
             o_ev_board_from_web: this.isWeb(e),
             o_ev_board_muted: e.state === "done",
+            o_ev_board_no_show: e.state === "no_show",
             o_ev_board_short: this.isShort(e),
             o_ev_board_dragging: this.state.drag?.id === e.id,
         };

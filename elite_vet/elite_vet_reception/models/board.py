@@ -7,7 +7,7 @@ with the role check. Moving goes through the board's own `board_move` (same doct
 check on write) and cancelling through `action_cancel` (same e-mail rule as in the backend) - both
 with the caller's own rights, reception edits reservations in the backend the same way.
 """
-from odoo import _, api, models
+from odoo import _, api, fields, models
 from odoo.exceptions import UserError
 
 from odoo.addons.elite_vet_clinic.models.clinical_record import local_date
@@ -49,10 +49,10 @@ class ReceptionBoard(models.AbstractModel):
 
     @api.model
     def _can_no_show(self, reservation, visit, day, today):
-        """Nedorazil only for the main reservation (the copy follows it), confirmed, of today or
-        earlier, and without a visit record."""
+        """Nedorazil only for the main reservation (the copy follows it), confirmed, already
+        started (request 28. 11.) and without a visit record."""
         return (reservation.state == "confirmed" and not reservation.is_second_room and not visit
-                and day <= today)
+                and day <= today and reservation.start <= fields.Datetime.now())
 
     # ------------------------------------------------------------------ API
 
@@ -147,10 +147,10 @@ class ReceptionBoard(models.AbstractModel):
         return self.board_reservation(reservation.id)
 
     @api.model
-    def cancel_reservation(self, reservation_id, message=None):
+    def cancel_reservation(self, reservation_id, message=None, notify=True):
         """Cancel the (main) reservation as the clinic with `action_cancel` - the client gets the
         cancellation e-mail when the reservation has one, as in the backend, with `message`
-        (the clinic's text) in it."""
+        (the clinic's text) in it. notify=False (request 27. 11.): no e-mail, a note in the chatter."""
         check_clinic_writable(self.env)
         self._check_reception()
         main = self._main_reservation(self._board_reservation(reservation_id))
@@ -158,9 +158,30 @@ class ReceptionBoard(models.AbstractModel):
             raise UserError(_("Zrušit jde jen potvrzenou nebo čekající rezervaci."))
         if self._reservation_visit(main):
             raise UserError(_("Klient už je přijatý (návštěva je založená) – rezervaci nejde zrušit."))
-        main.action_cancel("clinic", message)
-        return {"reservation_id": main.id, "state": main.state, "email_sent": bool(main.contact_email)}
+        if not notify:
+            main = main.with_context(ev_no_cancel_mail=True)
+        main.action_cancel("clinic", message if notify else None)
+        return {"reservation_id": main.id, "state": main.state, "email_sent": bool(notify and main.contact_email)}
 
+
+    @api.model
+    def save_day_note(self, day, text, note_id=False):
+        """Request 27. 11.: reception's note to the whole day (a room note without a room) from the
+        board. A new one with `note_id` False, an edit with it; an empty text deletes the note."""
+        check_clinic_writable(self.env)
+        self._check_reception()
+        Note = self.env["elite.vet.room.note"].sudo()
+        text = (text or "").strip()
+        note = Note.browse(self._to_id(note_id) or []).exists()
+        if note_id and (not note or note.room_id):
+            raise UserError(_("Poznámka ke dni nebyla nalezena."))
+        if note and not text:
+            note.unlink()
+        elif note:
+            note.text = text
+        elif text:
+            note = Note.create({"date": day, "text": text, "room_id": False})
+        return {"id": note.exists().id or False}
 
     @api.model
     def no_show_reservation(self, reservation_id):

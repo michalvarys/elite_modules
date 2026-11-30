@@ -62,6 +62,17 @@ $ev-board-line: #e2e8f0;
     color: #b91c1c;
 }
 
+// Request 27. 11.: reception's note to the day (blue, clickable).
+.o_ev_board_reception_note {
+    border-color: #93c5fd;
+    background: #eff6ff;
+    color: #1e40af;
+    max-width: 40ch;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    cursor: pointer;
+}
+
 .o_ev_board_hint {
     font-size: 0.8rem;
     color: $gray-600;
@@ -206,6 +217,16 @@ $ev-board-line: #e2e8f0;
     }
     &.o_ev_board_muted {
         opacity: 0.55;
+    }
+    // Request 28. 11.: Nedorazil stays visible, faint and struck through (the time is free again)
+    &.o_ev_board_no_show {
+        opacity: 0.45;
+        z-index: 0;
+        box-shadow: none;
+        .o_ev_board_ev_text,
+        .o_ev_board_ev_proc {
+            text-decoration: line-through;
+        }
     }
     &.o_ev_board_dragging {
         opacity: 0.4;
@@ -478,4 +499,16 @@ $ev-board-line: #e2e8f0;
     background: #f1f5f9;
     border: 1px solid #cbd5e1;
     border-left: 4px solid #94a3b8;
+}
+
+// Request 28. 11.: small tag on a Nedorazil card
+.o_ev_board_no_show_tag {
+    flex-shrink: 0;
+    margin-right: 4px;
+    padding: 0 4px;
+    border-radius: 3px;
+    font-size: 10px;
+    font-weight: 600;
+    background: #fef3c7;
+    color: #92400e;
 }

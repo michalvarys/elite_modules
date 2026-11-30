@@ -32,3 +32,4 @@ from . import test_overlap
 from . import test_room_note
 from . import test_hidden_on_web
 from . import test_doctor_clash
+from . import test_feedback_2711

@@ -4,11 +4,12 @@
         <field name="name">elite.vet.room.note.form</field>
         <field name="model">elite.vet.room.note</field>
         <field name="arch" type="xml">
-            <form string="Poznámka k ordinaci">
+            <form string="Poznámka ke dni">
                 <sheet>
                     <group>
                         <field name="text" placeholder="Např. dopoledne jen očkování"/>
-                        <field name="room_id" options="{'no_create': true, 'no_open': true}"/>
+                        <field name="room_id" options="{'no_create': true, 'no_open': true}"
+                               placeholder="Celý den (všechny ordinace)"/>
                         <field name="date"/>
                     </group>
                     <div class="text-muted" invisible="not in_series">

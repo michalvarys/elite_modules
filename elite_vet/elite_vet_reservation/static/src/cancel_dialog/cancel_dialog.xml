@@ -4,7 +4,12 @@
     <t t-name="elite_vet_reservation.CancelDialog">
         <Dialog title="props.title" size="'md'" contentClass="'o_ev_cancel_dialog'">
             <p class="o_ev_cancel_question" t-esc="props.question"/>
-            <label t-if="props.mailTo" class="o_ev_cancel_message">
+            <label t-if="props.mailTo" class="o_ev_cancel_notify">
+                <input type="checkbox" class="form-check-input me-1" t-att-checked="state.notify" t-on-change="onNotify"/>
+                <span>Poslat klientovi e-mail o zrušení</span>
+            </label>
+            <div t-if="props.mailTo and !state.notify" class="o_ev_cancel_mail_off">Klient e-mail nedostane – v historii rezervace zůstane poznámka.</div>
+            <label t-if="props.mailTo and state.notify" class="o_ev_cancel_message">
                 <span>Zpráva klientovi (nepovinné)</span>
                 <textarea class="form-control o_ev_cancel_text" rows="4" t-att-value="state.message"
                           t-on-input="onMessage"

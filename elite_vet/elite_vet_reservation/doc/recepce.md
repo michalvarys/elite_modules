@@ -66,7 +66,8 @@ v obou sloupcích).
 | **WEB** vlevo | Rezervace z webu – viz legenda výše. Hned za ním jsou iniciály lékařky. |
 | 🔗 | Společný zákrok dvou lékařek – rezervace je i v jiné ordinaci (najeďte myší, ukáže se kde). |
 | Zkratka na průsvitném podkladu (např. **GC**) | Iniciály lékařky – vlevo u jejího barevného proužku, za případným štítkem WEB. Po najetí myší uvidíte celé jméno. |
-| Bledší karta | Proběhla. Rezervace se stavem **Nedorazil** v kalendáři není (stejně jako zrušená), aby bylo vidět, že je čas volný. Zůstává v Historii rezervací. |
+| Bledší karta | Proběhla. |
+| Hodně bledá, přeškrtnutá karta se štítkem **nedorazil** | Klient nedorazil. Karta v kalendáři zůstává, aby bylo při procházení vidět, která rezervace neproběhla, ale čas je volný a jde do něj objednat jiného klienta. Přesunout ji nejde. Zrušená rezervace z kalendáře zmizí. |
 | Červený obrys a štítek **ZRUŠIT?** | Klient žádá o zrušení, rozhoduje recepce (viz „Žádosti o zrušení od klienta“). |
 | Karty vedle sebe | Rezervace, které se v ordinaci překrývají (viz „Rezervace přes obsazený termín“). |
 | Štítky v hlavičce sloupce | Kdo v ordinaci slouží a od kdy do kdy, např. „MVDr. Georgiana Chihaia 8:15–14:00“, v barvě lékařky. |
@@ -445,8 +446,8 @@ Ve formuláři rezervace jsou nahoře tlačítka:
 | **Potvrdit** | Čekající z webu | Potvrdí (musí být vyplněná ordinace), pošle potvrzení. |
 | **Poslat potvrzení** | Potvrzená s e-mailem | Pošle potvrzovací e-mail znovu. |
 | **Proběhla** | Potvrzená | Označí návštěvu jako proběhlou (karta zbledne). |
-| **Nedorazil** | Potvrzená, nejdřív v její den | Označí, že klient nepřišel: karta z kalendáře zmizí a čas se uvolní. E-mail neodchází. Klient i zvíře to pak mají v počtu „Nedorazil“ (kapitola 7). |
-| **Zrušit** | Čekající nebo potvrzená | Zruší rezervaci a uvolní termín. Má-li rezervace e-mail, otevře se okno „Zrušit rezervaci“: klient dostane e-mail o zrušení a můžete do něj připsat zprávu (nepovinné, např. důvod nebo nabídku jiného termínu). Potvrďte **Zrušit rezervaci**, **Zpět** nic nezmění. Bez e-mailu se jen zeptá. |
+| **Nedorazil** | Potvrzená, až od jejího začátku | Označí, že klient nepřišel: karta v kalendáři zůstane bledá a přeškrtnutá a čas se uvolní. E-mail neodchází. Klient i zvíře to pak mají v počtu „Nedorazil“ (kapitola 7). |
+| **Zrušit** | Čekající nebo potvrzená | Zruší rezervaci a uvolní termín. Má-li rezervace e-mail, otevře se okno „Zrušit rezervaci“: klient dostane e-mail o zrušení a můžete do něj připsat zprávu (nepovinné, např. důvod nebo nabídku jiného termínu). Odškrtnutím **Poslat klientovi e-mail o zrušení** se zruší potichu (např. když už je domluveno po telefonu), v historii rezervace zůstane poznámka „Klient nebyl o zrušení informován.“ Potvrďte **Zrušit rezervaci**, **Zpět** nic nezmění. Bez e-mailu se jen zeptá. Stejné zaškrtávátko je u **Odmítnout**, **Potvrdit zrušení** i u zrušení v kalendáři u pokladny. |
 | **Potvrdit zrušení**, **Ponechat rezervaci** | Klient žádá o zrušení | Viz „Žádosti o zrušení od klienta“ (kapitola 2). |
 | **Přidat druhou ordinaci** | Potvrzená bez druhé ordinace | Viz „Zákrok pro dvě lékařky“ (kapitola 4). |
 | **Spárovat klienta** | Rezervace bez klienta | Dohledá nebo založí klienta a mazlíčka podle údajů vyplněných v rezervaci. Bez jména, telefonu a e-mailu ho nepoužívejte, založil by se klient se jménem „Klient“. |
@@ -505,11 +506,17 @@ vrátí s ní.
 
 ---
 
-### Poznámka k ordinaci na den
+### Poznámka k ordinaci nebo ke dni
 
 Tlačítkem **+ poznámka** v hlavičce ordinace zapíšete poznámku k vybranému dni. Zobrazí se žlutě nad službami, v Kalendáři i u pokladny. Klientům ani na webu se neukazuje.
 
-Poznámka se může opakovat stejně jako blokace (denně, týdně, měsíčně, ročně). Klikem na poznámku ji upravíte nebo smažete. U opakované poznámky platí úprava jen pro ten den, **Smazat i další opakování** odstraní tento den a všechny další. Přidávat a měnit poznámky může Recepce a vyšší role, u pokladny jsou jen ke čtení.
+Poznámka se může opakovat stejně jako blokace (denně, týdně, měsíčně, ročně). Klikem na poznámku ji upravíte nebo smažete. U opakované poznámky platí úprava jen pro ten den, **Smazat i další opakování** odstraní tento den a všechny další. Přidávat a měnit poznámky může Recepce a vyšší role.
+
+**Poznámka ke dni** (pro celý kalendář, ne pro jednu ordinaci): tlačítko **+ poznámka ke dni** vedle
+nadpisu dne, u pokladny **+ Poznámka ke dni** v horní liště kalendáře. Zobrazí se modře u data. Klik na ni
+ji upraví, u pokladny ji smažete vymazáním textu. V Kalendáři je to stejný formulář jako u poznámky
+k ordinaci, jen pole **Ordinace** zůstane prázdné („Celý den“), a může se i opakovat.
+U pokladny jsou poznámky k ordinaci jen ke čtení.
 
 ## 6. Blokace (oběd, porada, zavřená ordinace)
 
