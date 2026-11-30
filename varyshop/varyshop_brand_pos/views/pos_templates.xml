@@ -1,10 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
     <template id="index" inherit_id="point_of_sale.index" name="Varyshop: POS page">
+        <!-- Databases from the varyshop/website fork have "VARYSHOP POS" and no icon link in this view,
+             so the icon comes with the title and the last icon link (ours or Odoo's) is repointed. -->
         <xpath expr="//head/title" position="replace">
             <title>Varyshop POS</title>
+            <link rel="icon" href="/varyshop_brand/static/img/favicon.ico" type="image/x-icon"/>
         </xpath>
-        <xpath expr="//head/link[@rel='icon']" position="attributes">
+        <xpath expr="//head/link[@rel='icon'][last()]" position="attributes">
             <attribute name="href">/varyshop_brand/static/img/favicon.ico</attribute>
         </xpath>
     </template>

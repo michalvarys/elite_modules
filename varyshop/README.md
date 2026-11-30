@@ -16,6 +16,11 @@ Varyshop. Odoo samotné se nemění, takže jde používat aktuální Odoo s jeh
 odoo -d <databáze> -i varyshop_brand --stop-after-init
 ```
 
+Databáze, které dřív běžely na forku `varyshop/website`, mají značku Varyshop zapsanou přímo
+ve standardních šablonách. Moduly s tím počítají: patičku e-mailů najdou podle odkazu na
+odoo.com i varyshop.eu a ikonu pokladny přidají, i když ve stránce chybí. Ostatní šablony
+z forku instalaci neblokují. Původní podobu dostanou po upgradu svého modulu (`-u`).
+
 | Modul | Kdy se instaluje | Co změní |
 |---|---|---|
 | `varyshop_brand` | sám s první aplikací (v existující databázi jednou ručně) | titulek okna a favicona, přihlášení („Powered by Varyshop“), ikona a název aplikace na mobilu (PWA), stránka offline, Nastavení → O aplikaci, menu uživatele (Dokumentace a Podpora na varyshop.eu, bez „Můj účet Odoo.com“), titulky dialogů („Varyshop varování“), patička e-mailů, **modrá Varyshop místo fialové Odoo** (horní lišta, tlačítka, odkazy, výběry, pokladna, tlačítka v e-mailech) |
