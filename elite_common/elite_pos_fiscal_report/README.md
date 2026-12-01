@@ -32,7 +32,8 @@ Má-li některý způsob platby pokladny nefiskální alternativu, je nad způso
 
 - **Zapnutý** (výchozí u každé nové objednávky): pokladna nabízí všechny způsoby platby kromě
   nefiskálních alternativ.
-- **Vypnutý** („Nefiskální (interní)“): nabízí jen nefiskální alternativy.
+- **Vypnutý** („Nefiskální (interní)“): nabízí nefiskální alternativy a ostatní nefiskální způsoby
+  platby, které nejsou alternativou (např. účet zákazníka) – ty se nabízejí v obou režimech.
 
 Už zadané platby se při přepnutí převedou na protějšek (Kartou ↔ Kartou interní). Platby odeslané
 do platebního terminálu zůstávají, jak jsou.
