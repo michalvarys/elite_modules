@@ -6,21 +6,21 @@ from odoo.tools.misc import file_open
 
 
 @tagged("post_install", "-at_install")
-class TestRozcestnikData(TransactionCase):
+class TestLandingData(TransactionCase):
 
     def test_default_content(self):
         page = self.env["elite.imi.jack.page"].get_page()
-        self.assertEqual(page, self.env.ref("elite_imi_jack_rozcestnik.page_main"))
+        self.assertEqual(page, self.env.ref("elite_imi_jack_landing.page_main"))
         self.assertTrue(page.partner_active)
-        restaurants = self.env.ref("elite_imi_jack_rozcestnik.restaurant_imi") | \
-            self.env.ref("elite_imi_jack_rozcestnik.restaurant_jack")
+        restaurants = self.env.ref("elite_imi_jack_landing.restaurant_imi") | \
+            self.env.ref("elite_imi_jack_landing.restaurant_jack")
         self.assertEqual(restaurants.mapped("url"), ["https://www.imi-restaurant.cz/en", "https://www.jackgrillbar.cz/en"])
         for rest in restaurants:
             self.assertTrue(rest.photo and rest.logo, rest.name)
-        self.assertTrue(self.env.ref("elite_imi_jack_rozcestnik.banner_trafika").image)
+        self.assertTrue(self.env.ref("elite_imi_jack_landing.banner_trafika").image)
 
     def test_colors_and_links_are_checked(self):
-        banner = self.env.ref("elite_imi_jack_rozcestnik.banner_arena")
+        banner = self.env.ref("elite_imi_jack_landing.banner_arena")
         for values in ({"accent_color": "red"}, {"accent_color": "#12345"}, {"url": "javascript:alert(1)"},
                        {"url": "www.example.com"}, {"url": "https://a.cz/\" onmouseover=\"x"}):
             with self.assertRaises(ValidationError), self.env.cr.savepoint():
@@ -39,7 +39,7 @@ class TestRozcestnikData(TransactionCase):
 
 
 @tagged("post_install", "-at_install")
-class TestRozcestnikPage(HttpCase):
+class TestLandingPage(HttpCase):
 
     @classmethod
     def setUpClass(cls):
@@ -47,52 +47,73 @@ class TestRozcestnikPage(HttpCase):
         langs = ["cs_CZ", "de_DE", "ru_RU"]
         for lang in langs:
             cls.env["res.lang"]._activate_lang(lang)
-        cls.env["ir.module.module"]._load_module_terms(["elite_imi_jack_rozcestnik"], langs, overwrite=True)
+        cls.env["ir.module.module"]._load_module_terms(["elite_imi_jack_landing"], langs, overwrite=True)
+        # Like elite-company.cz after deployment: Czech default, English, German and Russian switched on.
+        Lang = cls.env["res.lang"]
+        cls.env["website"].get_current_website().write({
+            "language_ids": [(6, 0, [Lang._lang_get(code).id for code in ("cs_CZ", "en_US", "de_DE", "ru_RU")])],
+            "default_lang_id": Lang._lang_get("cs_CZ").id,
+        })
 
     def setUp(self):
         super().setUp()
-        self.env["ir.config_parameter"].sudo().set_param("elite_imi_jack_rozcestnik.website", "")
+        self.env["ir.config_parameter"].sudo().set_param("elite_imi_jack_landing.website", "")
         self.page = self.env["elite.imi.jack.page"].get_page()
 
     def _html(self, url="/imi-jack", headers=None):
-        response = self.url_open(url, headers=headers, allow_redirects=False)
-        self.assertEqual(response.status_code, 200)
+        # A Czech visitor without a language picked before (no frontend_lang cookie).
+        self.opener.cookies.set("frontend_lang", None)
+        response = self.url_open(url, headers=headers or {"Accept-Language": "cs-CZ,cs;q=0.9"}, allow_redirects=False)
+        self.assertEqual(response.status_code, 200, (url, response.headers.get("Location")))
         return response.text
+
+    def test_browser_language_picks_version(self):
+        """Odoo's own detection: the first visit follows the browser, then the cookie."""
+        self.opener.cookies.set("frontend_lang", None)
+        response = self.url_open("/imi-jack", headers={"Accept-Language": "de-DE,de;q=0.9"}, allow_redirects=False)
+        self.assertEqual(response.status_code, 303)
+        self.assertTrue(response.headers["Location"].endswith("/de/imi-jack"))
 
     def test_czech_by_default_with_menus_and_languages(self):
         html = self._html()
         self.assertIn('lang="cs-CZ"', html)
         for text in ("Jídelní lístek", 'href="https://www.imi-restaurant.cz/web/content/8377"',
                      'href="https://www.jackgrillbar.cz/web/content/4721"', 'href="https://www.imi-restaurant.cz/"',
-                     "Po–Čt 11–22", 'href="/imi-jack/en"', 'href="/imi-jack/de"', 'href="/imi-jack/ru"',
-                     'hreflang="ru"'):
+                     "Po–Čt 11–22", "js_change_lang", 'href="/en/imi-jack"', 'href="/de/imi-jack"',
+                     'href="/ru/imi-jack"', 'hreflang="ru"'):
             self.assertIn(text, html)
-
-    def test_browser_language_redirects(self):
-        response = self.url_open("/imi-jack", headers={"Accept-Language": "de-DE,de;q=0.9,en;q=0.5"},
-                                 allow_redirects=False)
-        self.assertEqual(response.status_code, 302)
-        self.assertTrue(response.headers["Location"].endswith("/imi-jack/de"))
-        self.assertIn('lang="cs-CZ"', self._html(headers={"Accept-Language": "cs-CZ,cs;q=0.9"}))
-        self.assertIn('lang="cs-CZ"', self._html(headers={"Accept-Language": "pl-PL"}))
 
     def test_language_versions(self):
         expected = {
-            "en": ("en-US", "Menu", "Where performance meets experience.", "https://www.jackgrillbar.cz/en"),
-            "de": ("de-DE", "Speisekarte", "Wo Leistung auf Erlebnis trifft.", "https://www.jackgrillbar.cz/de"),
-            "ru": ("ru-RU", "Меню", "Стейки · Бургеры · Виски-бар", "https://www.jackgrillbar.cz/ru"),
-            "cs": ("cs-CZ", "Jídelní lístek", "Kde výkon potkává zážitek.", "https://www.jackgrillbar.cz/"),
+            "/en/imi-jack": ("en-US", "Menu", "Where performance meets experience.", "https://www.jackgrillbar.cz/en"),
+            "/de/imi-jack": ("de-DE", "Speisekarte", "Wo Leistung auf Erlebnis trifft.", "https://www.jackgrillbar.cz/de"),
+            "/ru/imi-jack": ("ru-RU", "Меню", "Стейки · Бургеры · Виски-бар", "https://www.jackgrillbar.cz/ru"),
+            "/imi-jack": ("cs-CZ", "Jídelní lístek", "Kde výkon potkává zážitek.", "https://www.jackgrillbar.cz/"),
         }
-        for code, texts in expected.items():
-            html = self._html("/imi-jack/%s" % code)
-            self.assertIn('lang="%s"' % texts[0], html, code)
+        for url, texts in expected.items():
+            html = self._html(url)
+            self.assertIn('lang="%s"' % texts[0], html, url)
             for text in texts[1:]:
-                self.assertIn(text, html, code)
-        self.assertEqual(self.url_open("/imi-jack/pl").status_code, 404)
+                self.assertIn(text, html, url)
+            # The switcher on every version leads to the other versions, never to an unknown prefix.
+            self.assertNotIn("/en_US/imi-jack", html, url)
+            for other in ("/en/imi-jack", "/de/imi-jack", "/ru/imi-jack"):
+                self.assertIn('href="%s"' % other, html, url)
+
+    def test_switching_language_the_odoo_way(self):
+        """A click on a language goes through /website/lang/<code>, which sets the cookie and redirects."""
+        self._html("/de/imi-jack")
+        response = self.url_open("/website/lang/ru?r=/ru/imi-jack", allow_redirects=False)
+        self.assertEqual(response.status_code, 303)
+        self.assertTrue(response.headers["Location"].endswith("/ru/imi-jack"))
+        self.assertEqual(self.opener.cookies.get("frontend_lang"), "ru_RU")
+        response = self.url_open("/website/lang/cs_CZ?r=/cs_CZ/imi-jack")
+        self.assertIn('lang="cs-CZ"', response.text)
+        self.assertTrue(response.url.endswith("/imi-jack"))
 
     def test_menu_button_hidden_without_link(self):
-        self.env.ref("elite_imi_jack_rozcestnik.restaurant_imi").with_context(lang="cs_CZ").menu_url = False
-        html = self._html("/imi-jack/cs")
+        self.env.ref("elite_imi_jack_landing.restaurant_imi").with_context(lang="cs_CZ").menu_url = False
+        html = self._html()
         self.assertNotIn("web/content/8377", html)
         self.assertIn("web/content/4721", html)
 
@@ -107,7 +128,7 @@ class TestRozcestnikPage(HttpCase):
         self.assertNotIn('id="top"', html)
 
     def test_partner_logo_and_link(self):
-        with file_open("elite_imi_jack_rozcestnik/static/src/img/arena-logo.png", "rb") as f:
+        with file_open("elite_imi_jack_landing/static/src/img/arena-logo.png", "rb") as f:
             logo = base64.b64encode(f.read())
         self.page.write({"partner_logo": logo, "partner_url": "https://www.coca-cola.com/cz/cs",
                          "partner_name": "Coca-Cola Zero Zero"})
@@ -120,7 +141,7 @@ class TestRozcestnikPage(HttpCase):
                          200)
 
     def test_hidden_banner_and_partner(self):
-        self.env.ref("elite_imi_jack_rozcestnik.banner_trafika").active = False
+        self.env.ref("elite_imi_jack_landing.banner_trafika").active = False
         self.page.partner_active = False
         html = self._html()
         self.assertNotIn("Jak když tě trefí na bradu.", html)
@@ -128,5 +149,5 @@ class TestRozcestnikPage(HttpCase):
         self.assertNotIn('class="o_ij_partner"', html)
 
     def test_other_website_gets_404(self):
-        self.env["ir.config_parameter"].sudo().set_param("elite_imi_jack_rozcestnik.website", "Nějaký jiný web")
+        self.env["ir.config_parameter"].sudo().set_param("elite_imi_jack_landing.website", "Nějaký jiný web")
         self.assertEqual(self.url_open("/imi-jack").status_code, 404)

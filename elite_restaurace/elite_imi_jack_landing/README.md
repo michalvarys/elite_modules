@@ -11,18 +11,20 @@ Stránka **/imi-jack** na elite-company.cz, kterou si host otevře z QR kódu u 
 
 ## Jazyky
 
+Standardní jazyky webu Odoo, stejně jako na imi-restaurant.cz a jackgrillbar.cz:
+
 | Adresa | Jazyk |
 |---|---|
-| /imi-jack | podle jazyka prohlížeče: němčina, angličtina a ruština přesměrují na svou verzi, jinak čeština |
-| /imi-jack/cs, /imi-jack/en, /imi-jack/de, /imi-jack/ru | daná verze |
+| /imi-jack | čeština (výchozí jazyk webu) |
+| /en/imi-jack, /de/imi-jack, /ru/imi-jack | angličtina, němčina, ruština |
 
-Jazykové verze má stránka sama, takže web, na kterém běží (elite-company.cz), **nemusí mít tyto jazyky zapnuté**;
-stačí, že jsou nainstalované v databázi (používají je weby IMI a Jack). Zdrojový jazyk textů je angličtina,
-čeština, němčina a ruština jsou v `i18n/*.po`. Karty restaurací vedou na jazykovou verzi jejich webu
-(`/`, `/en`, `/de`, `/ru`).
+Při první návštěvě Odoo vybere jazyk podle prohlížeče, pak si volbu pamatuje (cookie `frontend_lang`).
+Přepínač v liště je běžný přepínač jazyků Odoo (`js_change_lang`), jen jinak vypadá.
 
-Texty a odkazy bannerů, karet i partnera mají verzi pro každý jazyk: v Odoo se přepíše ta, ve které je přihlášený
-uživatel, ostatní se upraví ikonou jazyka u pole. Obrázky jsou pro všechny jazyky stejné.
+Zdrojový jazyk textů je angličtina, čeština, němčina a ruština jsou v `i18n/*.po`. Karty restaurací vedou na
+jazykovou verzi jejich webu (`/`, `/en`, `/de`, `/ru`). Texty a odkazy bannerů, karet i partnera mají verzi pro
+každý jazyk: v Odoo se přepíše ta, ve které je přihlášený uživatel, ostatní se upraví ikonou jazyka u pole.
+Obrázky jsou pro všechny jazyky stejné.
 
 ## Jak obsah měnit
 
@@ -44,7 +46,7 @@ instalaci; upgrade modulu změny z Odoo nepřepíše.
 ## Na kterém webu
 
 Když databáze obsluhuje víc webů, nastavte v Nastavení → Technické → Systémové parametry
-`elite_imi_jack_rozcestnik.website` = název webu (Web → Nastavení). Na ostatních webech pak /imi-jack vrátí 404.
+`elite_imi_jack_landing.website` = název webu (Web → Nastavení). Na ostatních webech pak /imi-jack vrátí 404.
 Bez parametru je stránka na všech webech databáze.
 
 ## Nasazení
@@ -52,10 +54,13 @@ Bez parametru je stránka na všech webech databáze.
 `elite_restaurace` už je v `addons_path`. Instalace:
 
 ```bash
-docker compose exec odoo odoo -d odoo -i elite_imi_jack_rozcestnik --stop-after-init --no-http
-# čeština, němčina a ruština se načtou samy, pokud jsou v databázi zapnuté; přidané později:
-# Nastavení → Jazyky → Aktualizovat překlady
+docker compose exec odoo odoo -d odoo -i elite_imi_jack_landing --stop-after-init --no-http
 docker compose restart odoo
 ```
 
-Testy: `--test-enable --test-tags /elite_imi_jack_rozcestnik`.
+Pak na webu, kde stránka běží (elite-company.cz), přidat jazyky: **Web → Nastavení → Jazyky webu**:
+angličtina, němčina, ruština (výchozí zůstane čeština). V databázi už jsou zapnuté kvůli webům IMI a Jack, takže se
+jejich překlady načtou při instalaci. Pozor: jazyky platí pro celý web, ostatní stránky elite-company.cz pak půjdou
+otevřít i na /en/…, /de/…, /ru/… (nepřeložené texty zůstanou česky).
+
+Testy: `--test-enable --test-tags /elite_imi_jack_landing`.

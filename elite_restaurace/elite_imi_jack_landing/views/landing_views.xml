@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Bannery -->
+    <!-- Banners -->
     <record id="view_banner_list" model="ir.ui.view">
         <field name="name">elite.imi.jack.banner.list</field>
         <field name="model">elite.imi.jack.banner</field>
@@ -69,7 +69,7 @@
         </field>
     </record>
 
-    <!-- Restaurace -->
+    <!-- Restaurants -->
     <record id="view_restaurant_list" model="ir.ui.view">
         <field name="name">elite.imi.jack.restaurant.list</field>
         <field name="model">elite.imi.jack.restaurant</field>
@@ -121,7 +121,7 @@
         </field>
     </record>
 
-    <!-- Nastavení stránky a partnera -->
+    <!-- Page and partner settings -->
     <record id="view_page_form" model="ir.ui.view">
         <field name="name">elite.imi.jack.page.form</field>
         <field name="model">elite.imi.jack.page</field>

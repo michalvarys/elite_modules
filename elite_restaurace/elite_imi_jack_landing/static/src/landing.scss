@@ -1,4 +1,4 @@
-// Rozcestník IMI & Jack (/imi-jack). Všechno je pod .o_ij, na jiné stránky webu to nesahá.
+// IMI & Jack landing page (/imi-jack). Everything is scoped under .o_ij, other pages are not affected.
 $ij-ink: #0A0A0A;
 $ij-paper: #F6F2E7;
 $ij-muted: #C9C3B8;
@@ -40,7 +40,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
 .o_ij_brand { margin-right: auto; }
 
-// Jídelní lístky v horní liště
+// Restaurant menus in the header
 .o_ij_menus {
     display: flex;
     gap: 8px;
@@ -77,7 +77,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
 .o_ij_menu_name { font-weight: 800; }
 
-// Přepínač jazyků
+// Language switcher
 .o_ij_langs {
     display: flex;
     border: 1px solid #3A3A36;
@@ -116,7 +116,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     flex: 1;
 }
 
-// ---------- Bannery ----------
+// ---------- Banners ----------
 .o_ij_banners {
     position: relative;
     border-radius: 20px;
@@ -300,7 +300,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     }
 }
 
-// ---------- Karty restaurací a partner ----------
+// ---------- Restaurant cards and partner ----------
 .o_ij_cards {
     position: relative;
     display: grid;
@@ -382,7 +382,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     color: var(--ij-on-btn);
 }
 
-// Medailon partnera sedí přesně mezi kartami: pod sebou na mobilu, vedle sebe na širší obrazovce.
+// The partner medallion sits exactly between the cards: stacked on phones, side by side on wider screens.
 .o_ij_partner {
     position: absolute;
     left: 50%;
@@ -457,7 +457,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 @media (max-width: 640px) {
     .o_ij_head { padding: 12px; gap: 10px; }
 
-    // Lístky na samostatný řádek přes celou šířku, jazyky zůstanou vedle názvu.
+    // Menus get their own full-width row, the language switcher stays next to the brand.
     .o_ij_menus {
         order: 3;
         width: 100%;

@@ -1,7 +1,7 @@
 (function () {
     "use strict";
 
-    // Střídání bannerů na /imi-jack: šipky, tečky, posun prstem; pauza pod myší a při fokusu.
+    // Banner rotation on /imi-jack: arrows, dots, swipe; pauses on hover and focus.
     function setup(root) {
         const slides = [...root.querySelectorAll(".o_ij_slide")];
         const dots = [...root.querySelectorAll(".o_ij_dot")];

@@ -116,4 +116,4 @@ class EliteImiJackPage(models.Model):
     @api.model
     def get_page(self):
         """The one settings record; the module creates it and the menu opens it."""
-        return self.env.ref("elite_imi_jack_rozcestnik.page_main", raise_if_not_found=False) or self.search([], limit=1)
+        return self.env.ref("elite_imi_jack_landing.page_main", raise_if_not_found=False) or self.search([], limit=1)

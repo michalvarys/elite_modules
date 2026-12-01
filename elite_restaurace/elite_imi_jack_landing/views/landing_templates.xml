@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <template id="rozcestnik_page" name="Rozcestník IMI &amp; Jack">
+    <template id="landing_page" name="Rozcestník IMI &amp; Jack">
         <t t-call="website.layout">
-            <!-- Stránka má vlastní záhlaví a patičku, ty z webu se nezobrazují. -->
+            <!-- The page has its own header and footer, the website ones are hidden. -->
             <t t-set="no_header" t-value="True"/>
             <t t-set="no_footer" t-value="True"/>
             <t t-set="pageName" t-value="'imi-jack'"/>
@@ -11,9 +11,8 @@
             <t t-set="head">
                 <link rel="preconnect" href="https://fonts.googleapis.com"/>
                 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap"/>
-                <!-- Barlow nemá azbuku; v ruštině ji doplní Roboto Condensed. -->
-                <link t-if="ij_lang == 'ru'" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&amp;display=swap"/>
-                <link t-foreach="ij_langs" t-as="lg" rel="alternate" t-att-hreflang="lg['hreflang']" t-att-href="lg['abs_url']"/>
+                <!-- Barlow has no Cyrillic; Roboto Condensed covers it in Russian. -->
+                <link t-if="request.lang.code == 'ru_RU'" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&amp;display=swap"/>
             </t>
             <div id="wrap" class="o_ij">
                 <header class="o_ij_head">
@@ -28,12 +27,16 @@
                             <span class="o_ij_menu_name" t-out="rest.name"/>
                         </a>
                     </nav>
-                    <nav t-if="len(ij_langs) &gt; 1" class="o_ij_langs" aria-label="Language">
-                        <a t-foreach="ij_langs" t-as="lg" t-att-href="lg['url']" t-att-hreflang="lg['hreflang']"
-                           t-att-lang="lg['hreflang']" t-att-title="lg['name']"
-                           t-attf-class="o_ij_lang #{'is-active' if lg['code'] == ij_lang else ''}"
-                           t-att-aria-current="'true' if lg['code'] == ij_lang else None">
-                            <span t-out="lg['code'].upper()"/>
+                    <!-- Website language selector like portal.language_selector: same links and js_change_lang class,
+                         so Odoo handles the switch (frontend_lang cookie, /website/lang/...). Only the look differs. -->
+                    <nav t-if="len(frontend_languages) &gt; 1" class="o_ij_langs js_language_selector" aria-label="Language">
+                        <a t-foreach="frontend_languages.values()" t-as="lg"
+                           t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, force_default_lang=True)"
+                           t-attf-class="o_ij_lang js_change_lang #{'is-active' if lg.code == request.lang.code else ''}"
+                           t-att-data-url_code="lg.url_code" t-att-hreflang="lg.hreflang" t-att-lang="lg.hreflang"
+                           t-att-title="lg.name.split('/').pop()"
+                           t-att-aria-current="'true' if lg.code == request.lang.code else None">
+                            <span t-out="lg.url_code.split('_')[0].upper()"/>
                         </a>
                     </nav>
                 </header>
@@ -44,7 +47,7 @@
                              t-att-data-interval="ij_page.banner_interval">
                         <div class="o_ij_slides">
                             <t t-foreach="ij_banners" t-as="banner">
-                                <!-- <a> bez href je obyčejný prvek, banner bez odkazu tedy nejde rozkliknout. -->
+                                <!-- An <a> without href is not a link, so a banner without URL is not clickable. -->
                                 <a t-att-href="banner.url or None"
                                    t-attf-class="o_ij_slide #{'is-active' if banner_first else ''} #{'o_ij_slide_text' if banner.has_text else 'o_ij_slide_plain'}"
                                    role="group" aria-roledescription="slide"

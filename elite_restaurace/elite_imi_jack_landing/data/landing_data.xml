@@ -1,8 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Výchozí obsah podle schváleného návrhu. Texty jsou tady anglicky (zdrojový jazyk Odoo),
-         čeština, němčina a ruština jsou v i18n/*.po.
-         noupdate: co správce v Odoo změní, upgrade modulu nepřepíše. -->
+    <!-- Default content from the approved design. Texts are in English (Odoo source language),
+         Czech, German and Russian are in i18n/*.po. noupdate: edits made in Odoo survive module upgrades. -->
     <data noupdate="1">
         <record id="page_main" model="elite.imi.jack.page">
             <field name="name">IMI &amp; JACK</field>
@@ -22,8 +21,8 @@
             <field name="accent_color">#C8E85E</field>
             <field name="button_color">#C8E85E</field>
             <field name="button_text_color">#0A0A0A</field>
-            <field name="photo" type="base64" file="elite_imi_jack_rozcestnik/static/src/img/imi-foto.jpg"/>
-            <field name="logo" type="base64" file="elite_imi_jack_rozcestnik/static/src/img/imi-logo.png"/>
+            <field name="photo" type="base64" file="elite_imi_jack_landing/static/src/img/imi-photo.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/imi-logo.png"/>
         </record>
 
         <record id="restaurant_jack" model="elite.imi.jack.restaurant">
@@ -37,8 +36,8 @@
             <field name="accent_color">#FF7A5C</field>
             <field name="button_color">#CE0900</field>
             <field name="button_text_color">#FFFFFF</field>
-            <field name="photo" type="base64" file="elite_imi_jack_rozcestnik/static/src/img/jack-foto.jpg"/>
-            <field name="logo" type="base64" file="elite_imi_jack_rozcestnik/static/src/img/jack-logo.png"/>
+            <field name="photo" type="base64" file="elite_imi_jack_landing/static/src/img/jack-photo.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/jack-logo.png"/>
         </record>
 
         <record id="banner_arena" model="elite.imi.jack.banner">
@@ -52,7 +51,7 @@
             <field name="background_color">#0B0B0C</field>
             <field name="accent_color">#F4C430</field>
             <field name="button_text_color">#0B0B0C</field>
-            <field name="logo" type="base64" file="elite_imi_jack_rozcestnik/static/src/img/arena-logo.png"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/arena-logo.png"/>
         </record>
 
         <record id="banner_trafika" model="elite.imi.jack.banner">
@@ -66,8 +65,8 @@
             <field name="background_color">#050805</field>
             <field name="accent_color">#9BE22D</field>
             <field name="button_text_color">#0B1405</field>
-            <field name="image" type="base64" file="elite_imi_jack_rozcestnik/static/src/img/trafika-pozadi.jpg"/>
-            <field name="logo" type="base64" file="elite_imi_jack_rozcestnik/static/src/img/trafika-logo.png"/>
+            <field name="image" type="base64" file="elite_imi_jack_landing/static/src/img/trafika-background.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/trafika-logo.png"/>
         </record>
     </data>
 </odoo>
