@@ -1,0 +1,87 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Default content from the approved design. Texts are in English (Odoo source language),
+         Czech, German and Russian are in i18n/*.po. noupdate: edits made in Odoo survive module upgrades. -->
+    <data noupdate="1">
+        <record id="page_main" model="elite.imi.jack.page">
+            <field name="name">IMI &amp; JACK</field>
+            <field name="footer_text">Zeyerova 952/1, Karlovy Vary · open daily</field>
+            <field name="partner_label">Partner</field>
+            <field name="partner_name">Coca-Cola</field>
+        </record>
+
+        <record id="restaurant_imi" model="elite.imi.jack.restaurant">
+            <field name="name">IMI</field>
+            <field name="sequence">10</field>
+            <field name="url">https://www.imi-restaurant.cz/en</field>
+            <field name="menu_url">https://www.imi-restaurant.cz/web/content/8377</field>
+            <field name="tagline">Asia · Sushi · Restaurant</field>
+            <field name="hours">Mon–Thu 11–22 · Fri 11–23 · Sat 12–23 · Sun 12–22</field>
+            <field name="button_label">Visit IMI website</field>
+            <field name="accent_color">#C8E85E</field>
+            <field name="button_color">#C8E85E</field>
+            <field name="button_text_color">#0A0A0A</field>
+            <field name="photo" type="base64" file="elite_imi_jack_landing/static/src/img/imi-photo.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/imi-logo.png"/>
+        </record>
+
+        <record id="restaurant_jack" model="elite.imi.jack.restaurant">
+            <field name="name">JACK</field>
+            <field name="sequence">20</field>
+            <field name="url">https://www.jackgrillbar.cz/en</field>
+            <field name="menu_url">https://www.jackgrillbar.cz/web/content/4721</field>
+            <field name="tagline">Steaks · Burgers · Whiskey bar</field>
+            <field name="hours">Mon–Thu 11–22 · Fri 11–24 · Sat 12–24 · Sun 12–22</field>
+            <field name="button_label">Visit Jack website</field>
+            <field name="accent_color">#FF7A5C</field>
+            <field name="button_color">#CE0900</field>
+            <field name="button_text_color">#FFFFFF</field>
+            <field name="photo" type="base64" file="elite_imi_jack_landing/static/src/img/jack-photo.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/jack-logo.png"/>
+        </record>
+
+        <record id="banner_arena" model="elite.imi.jack.banner">
+            <field name="name">Elite Arena</field>
+            <field name="sequence">10</field>
+            <field name="url">https://www.elite-arena.cz/</field>
+            <field name="eyebrow">Gaming arena in Karlovy Vary</field>
+            <field name="headline">Where performance meets experience.</field>
+            <field name="text">PCs from CZK 75 per hour. PS5. SIM racing. Hybešova 18.</field>
+            <field name="button_label">Book a seat</field>
+            <field name="background_color">#0B0B0C</field>
+            <field name="accent_color">#F4C430</field>
+            <field name="button_text_color">#0B0B0C</field>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/arena-logo.png"/>
+        </record>
+
+        <record id="banner_trafika" model="elite.imi.jack.banner">
+            <field name="name">Elite Trafika</field>
+            <field name="sequence">20</field>
+            <field name="url">https://www.elite-trafika.cz/</field>
+            <field name="eyebrow">Elite Trafika · Hybešova 16</field>
+            <field name="headline">Like a punch to the chin.</field>
+            <field name="text">Personal advice and selection right in the store.</field>
+            <field name="button_label">Come to the store</field>
+            <field name="background_color">#050805</field>
+            <field name="accent_color">#9BE22D</field>
+            <field name="button_text_color">#0B1405</field>
+            <field name="image" type="base64" file="elite_imi_jack_landing/static/src/img/trafika-background.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/trafika-logo.png"/>
+        </record>
+
+        <record id="banner_vet" model="elite.imi.jack.banner">
+            <field name="name">Elite Vet</field>
+            <field name="sequence">30</field>
+            <field name="url">https://www.elite-vet.cz/en/rezervacni-system</field>
+            <field name="eyebrow">Veterinary clinic in Karlovy Vary</field>
+            <field name="headline">Open every day.</field>
+            <field name="text">Mon–Fri 8–20, Sat–Sun 10–18. Dogs, cats and small mammals.</field>
+            <field name="button_label">Book an appointment</field>
+            <field name="background_color">#1A2744</field>
+            <field name="accent_color">#5BA8A0</field>
+            <field name="button_text_color">#0B1F1D</field>
+            <field name="image" type="base64" file="elite_imi_jack_landing/static/src/img/vet-background.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/vet-logo.png"/>
+        </record>
+    </data>
+</odoo>

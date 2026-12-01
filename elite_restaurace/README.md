@@ -9,6 +9,8 @@ Staroslovanská kuchyně je v Lokti.
 | `elite_jack_pos` | Jack Grill Bar, přízemí | „Jackgrillbar s.r.o.“, samostatná firma | lístek z 5. 7. 2026 (= web): 143 položek |
 | `elite_loket_pos` | Staroslovanská kuchyně, Loket | „Přírodní Pivní Lázně s.r.o.“, samostatná firma | `Menu_Staroslovanska_Kuchyne_Loket_2026_web.pdf`: 82 položek |
 
+`elite_imi_jack_landing` je webová stránka /imi-jack (rozcestník IMI & Jack s partnerem Coca-Cola), popis v jeho README.
+
 Každá restaurace má vlastní pokladnu, sklad a řadu účtenek. Stoly jsou rozmístěné podle dosavadní pokladny
 rKeeper (`floors.json` v modulu). **Jack Grill Bar**: patro „Jack Grill Bar“ se stoly 1–14 a kulatými 90–96.
 **IMI**: patro „IMI“ se stoly 1–15 (v rKeeperu R1–R15). Obě mají patro **Zahrada** se stoly 21–32 (v rKeeperu
