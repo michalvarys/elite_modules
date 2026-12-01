@@ -77,15 +77,14 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
 .o_ij_menu_name { font-weight: 800; }
 
-// "Menu" is said once, as the label of both buttons.
+// The word "Menu" is only for screen readers ("Menu IMI"); the pills show the utensils icon.
 .o_ij_menu_word {
-    align-self: center;
-    margin-right: 4px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #A8A29A;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
 }
 
 // Language selector: Odoo's website.language_selector dropdown, restyled
@@ -498,17 +497,6 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
             padding: 0 10px;
         }
 
-        .o_ij_menu_word {
-            flex: none;
-            max-width: 76px;
-            margin-right: 0;
-            font-size: 12px;
-            line-height: 1.2;
-            letter-spacing: 0;
-            text-transform: none;
-        }
-
-        svg { display: none; }
     }
 
     .o_ij_langs .o_ij_lang_btn { padding: 0 10px; }

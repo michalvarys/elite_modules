@@ -6,7 +6,7 @@ Stránka **/imi-jack** na elite-company.cz, kterou si host otevře z QR kódu u 
 - **Pod nimi karty IMI a Jack**, které vedou na imi-restaurant.cz a jackgrillbar.cz.
 - **Mezi kartami medailon partnera** (Coca-Cola): logo a odkaz na stránku, kterou dodá Coca-Cola.
   Na počítači jsou karty vedle sebe, na mobilu pod sebou; medailon je vždy uprostřed mezi nimi.
-- **V horní liště** popisek **Jídelní lístek** s tlačítky **IMI** a **JACK** (PDF lístky z webů restaurací, otevřou se v novém okně)
+- **V horní liště** tlačítka **IMI** a **JACK** s ikonou příboru (PDF lístky z webů restaurací, otevřou se v novém okně)
   a přepínač jazyků **CS · EN · DE · RU**, stejných jako na imi-restaurant.cz a jackgrillbar.cz.
 
 ## Jazyky
