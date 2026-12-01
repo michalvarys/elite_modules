@@ -160,18 +160,19 @@ class TestFiscalReport(TestPoSCommon):
     def test_branch_without_company_id_shows_parent(self):
         parent = self.env["res.company"].create({"name": "Mateřská s.r.o.", "street": "Hlavní 5", "zip": "357 33",
                                                  "city": "Loket", "company_registry": "87654321", "vat": "CZ87654321"})
-        branch = self.env["res.company"].create({"name": "Provozovna Loket", "parent_id": parent.id})
+        branch = self.env["res.company"].create({"name": "Provozovna Loket", "parent_id": parent.id,
+                                                 "street": "Tržní 1", "zip": "357 33", "city": "Loket"})
         self.env.user.company_ids = [(4, parent.id), (4, branch.id)]
         today = fields.Date.context_today(self.config)
         data = self.env["pos.config"]._elite_fiscal_report(branch, today.year, today.month)
         self.assertEqual((data["company"], data["branch"], data["company_registry"], data["vat_number"]),
-                         ("Mateřská s.r.o.", "Provozovna Loket", "87654321", "CZ87654321"))
+                         ("Mateřská s.r.o.", "Provozovna Loket, Tržní 1, 357 33 Loket", "87654321", "CZ87654321"))
         self.assertEqual(data["address"], ["Hlavní 5", "357 33 Loket"])
         wizard = self.env["elite.pos.fiscal.report.wizard"].create({
             "company_id": branch.id, "month": str(today.month), "year": str(today.year)})
         html = self.env["ir.actions.report"]._render_qweb_html(
             "elite_pos_fiscal_report.report_fiscal", wizard.ids)[0].decode()
-        for text in ("Mateřská s.r.o.", "Hlavní 5", "87654321", "Provozovna: Provozovna Loket"):
+        for text in ("Mateřská s.r.o.", "Hlavní 5", "87654321", "Provozovna: Provozovna Loket, Tržní 1, 357 33 Loket"):
             self.assertIn(text, html)
         # a branch with its own company ID heads the report itself
         branch.company_registry = "11223344"
