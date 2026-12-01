@@ -50,18 +50,14 @@ class TestLandingPage(HttpCase):
         for lang in langs + ["en_US"]:
             cls.env["res.lang"]._activate_lang(lang)
         cls.env["ir.module.module"]._load_module_terms(["elite_imi_jack_landing"], langs, overwrite=True)
-        # Like elite-company.cz after deployment: Czech default, English, German and Russian switched on.
-        Lang = cls.env["res.lang"]
-        cls.env["website"].get_current_website().write({
-            "language_ids": [(6, 0, [Lang._lang_get(code).id for code in ("cs_CZ", "en_US", "de_DE", "ru_RU")])],
-            "default_lang_id": Lang._lang_get("cs_CZ").id,
-        })
+        # Requests of the test go to the module's own website, as visitors of imi-jack.elite-company.cz do.
+        cls.website = cls.env.ref("elite_imi_jack_landing.website_imi_jack")
+        cls.website_domain = cls.website.domain
+        cls.website.domain = cls.base_url()
 
     def setUp(self):
         super().setUp()
         self.page = self.env["elite.imi.jack.page"].get_page()
-        self.website = self.env["website"].get_current_website()
-        self.page.website_id = self.website
 
     def _html(self, url="/imi-jack", headers=None):
         # A Czech visitor without a language picked before (no frontend_lang cookie).
@@ -151,13 +147,23 @@ class TestLandingPage(HttpCase):
         self.assertNotIn("o_ij_prev", html)  # one banner left: no arrows
         self.assertNotIn('class="o_ij_partner"', html)
 
-    def test_other_website_gets_404(self):
-        self.page.website_id = self.env["website"].create({"name": "Jiný web"})
-        self.assertEqual(self.url_open("/imi-jack").status_code, 404)
-        self.assertNotIn("/imi-jack", self.url_open("/sitemap.xml").text)
+    def test_own_website(self):
+        self.assertEqual(self.page.website_id, self.website)
+        self.assertEqual(self.website_domain, "https://imi-jack.elite-company.cz")
+        self.assertEqual(self.website.default_lang_id.code, "cs_CZ")
+        self.assertEqual(set(self.website.language_ids.mapped("code")), {"cs_CZ", "en_US", "de_DE", "ru_RU"})
+        # The homepage of the website is the landing page, in every language.
+        self.assertIn("Kde výkon potkává zážitek.", self._html("/"))
+        self.assertIn("Where performance meets experience.", self._html("/en"))
 
-    def test_sitemap_of_own_website(self):
-        self.assertIn("/imi-jack", self.url_open("/sitemap.xml").text)
+    def test_other_website_redirects_to_own_domain(self):
+        # elite-company.cz/imi-jack (from a printed QR code) leads to the page's own website.
+        self.website.domain = "https://imi-jack.elite-company.cz"
+        response = self.url_open("/imi-jack", allow_redirects=False)
+        self.assertEqual(response.status_code, 301)
+        self.assertEqual(response.headers["Location"], "https://imi-jack.elite-company.cz/")
+        self.page.website_id = self.env["website"].create({"name": "Bez domény"})
+        self.assertEqual(self.url_open("/imi-jack").status_code, 404)
 
     def test_empty_website_means_all(self):
         self.page.website_id = False

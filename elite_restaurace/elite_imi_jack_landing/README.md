@@ -1,6 +1,7 @@
 # Rozcestník IMI & Jack
 
-Stránka **/imi-jack** na elite-company.cz, kterou si host otevře z QR kódu u stolu. Dohodnuto s Coca-Colou.
+Vlastní web **IMI & Jack** na **imi-jack.elite-company.cz**: host si ho otevře z QR kódu u stolu a hned vidí rozcestník.
+Dohodnuto s Coca-Colou. Stará adresa elite-company.cz/imi-jack přesměruje (301) sem.
 
 - **Nahoře bannery**, které se samy střídají (šipky, tečky, na mobilu posun prstem; pod myší se zastaví).
 - **Pod nimi karty IMI a Jack**, které vedou na imi-restaurant.cz a jackgrillbar.cz.
@@ -11,12 +12,13 @@ Stránka **/imi-jack** na elite-company.cz, kterou si host otevře z QR kódu u 
 
 ## Jazyky
 
-Standardní jazyky webu Odoo, stejně jako na imi-restaurant.cz a jackgrillbar.cz:
+Standardní jazyky webu Odoo, stejně jako na imi-restaurant.cz a jackgrillbar.cz. Web IMI & Jack má zapnuté jen
+svoje jazyky, elite-company.cz zůstává česky.
 
-| Adresa | Jazyk |
+| Adresa na imi-jack.elite-company.cz | Jazyk |
 |---|---|
-| /imi-jack | čeština (výchozí jazyk webu) |
-| /en/imi-jack, /de/imi-jack, /ru/imi-jack | angličtina, němčina, ruština |
+| / (stejné jako /imi-jack) | čeština (výchozí jazyk webu) |
+| /en, /de, /ru | angličtina, němčina, ruština |
 
 Při první návštěvě Odoo vybere jazyk podle prohlížeče, pak si volbu pamatuje (cookie `frontend_lang`).
 Přepínač v liště je běžný přepínač jazyků Odoo (`js_change_lang`), jen jinak vypadá.
@@ -45,9 +47,10 @@ instalaci; upgrade modulu změny z Odoo nepřepíše.
 
 ## Na kterém webu
 
-Databáze obsluhuje víc webů (elite-company.cz, IMI, Jack). Web stránky se vybírá v **Web → Rozcestník IMI & Jack →
-Partner a stránka → Web**; na ostatních webech /imi-jack vrátí 404 a není v jejich sitemap. Instalace ho nastaví sama
-na web s doménou elite-company.cz (pokud v databázi je). Prázdné pole = stránka je na všech webech.
+Instalace vytvoří web **IMI & Jack** (Web → Konfigurace → Weby): doména `https://imi-jack.elite-company.cz`,
+domovská stránka `/imi-jack`, jazyky čeština (výchozí), angličtina, němčina, ruština. Rozcestník mu patří
+(**Web → Rozcestník IMI & Jack → Partner a stránka → Web**). Na ostatních webech databáze /imi-jack přesměruje na
+doménu tohoto webu; web bez domény vrátí 404. Prázdné pole Web = stránka je na všech webech.
 
 ## Nasazení
 
@@ -58,9 +61,12 @@ docker compose exec odoo odoo -d odoo -i elite_imi_jack_landing --stop-after-ini
 docker compose restart odoo
 ```
 
-Pak na webu, kde stránka běží (elite-company.cz), přidat jazyky: **Web → Nastavení → Jazyky webu**:
-angličtina, němčina, ruština (výchozí zůstane čeština). V databázi už jsou zapnuté kvůli webům IMI a Jack, takže se
-jejich překlady načtou při instalaci. Pozor: jazyky platí pro celý web, ostatní stránky elite-company.cz pak půjdou
-otevřít i na /en/…, /de/…, /ru/… (nepřeložené texty zůstanou česky).
+Mimo Odoo je potřeba subdoménu nasměrovat na stejný server jako elite-company.cz:
+
+1. DNS: záznam `imi-jack.elite-company.cz` (A nebo CNAME) na server s Odoo.
+2. Reverse proxy: přidat host `imi-jack.elite-company.cz` k Odoo a vydat pro něj certifikát.
+3. Pokud má Odoo `dbfilter` podle domény, musí subdoména vybrat stejnou databázi jako elite-company.cz.
+
+Jinou doménu stačí přepsat u webu IMI & Jack, modul ji při upgradu nepřepíše.
 
 Testy: `--test-enable --test-tags /elite_imi_jack_landing`.

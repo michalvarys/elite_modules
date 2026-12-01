@@ -7,7 +7,7 @@
 Rozcestník IMI & Jack
 =====================
 
-Jedna stránka na /imi-jack, kterou si host otevře z QR kódu u stolu: nahoře se střídají bannery,
+Vlastní web IMI & Jack (imi-jack.elite-company.cz) s jednou stránkou /imi-jack, kterou si host otevře z QR kódu u stolu: nahoře se střídají bannery,
 pod nimi vede karta IMI na imi-restaurant.cz a karta Jack na jackgrillbar.cz a mezi kartami je
 medailon partnera s logem a odkazem. V horní liště jsou jídelní lístky obou restaurací
 a přepínač jazyků webu (cs, en, de, ru). Bannery, karty i partnera mění správce webu v Odoo,
@@ -19,6 +19,7 @@ bez zásahu do kódu. Popis je v README.md.
     "depends": ["website"],
     "data": [
         "security/ir.model.access.csv",
+        "data/website_data.xml",
         "data/landing_data.xml",
         "views/landing_views.xml",
         "views/landing_templates.xml",
@@ -29,7 +30,6 @@ bez zásahu do kódu. Popis je v README.md.
             "elite_imi_jack_landing/static/src/landing.js",
         ],
     },
-    "post_init_hook": "post_init_hook",
     "installable": True,
     "application": False,
     "auto_install": False,

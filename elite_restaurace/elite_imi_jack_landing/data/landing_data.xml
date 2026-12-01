@@ -5,6 +5,7 @@
     <data noupdate="1">
         <record id="page_main" model="elite.imi.jack.page">
             <field name="name">IMI &amp; JACK</field>
+            <field name="website_id" ref="website_imi_jack"/>
             <field name="footer_text">Zeyerova 952/1, Karlovy Vary · open daily</field>
             <field name="partner_label">Partner</field>
             <field name="partner_name">Coca-Cola</field>

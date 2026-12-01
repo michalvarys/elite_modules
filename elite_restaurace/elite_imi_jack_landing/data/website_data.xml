@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- The landing page has its own website: its own subdomain and languages, so elite-company.cz keeps only Czech.
+         The website opens the landing page on "/". noupdate: domain and languages edited in Odoo survive upgrades. -->
+    <data noupdate="1">
+        <function model="res.lang" name="_activate_lang" eval="[[], 'cs_CZ']"/>
+        <function model="res.lang" name="_activate_lang" eval="[[], 'en_US']"/>
+        <function model="res.lang" name="_activate_lang" eval="[[], 'de_DE']"/>
+        <function model="res.lang" name="_activate_lang" eval="[[], 'ru_RU']"/>
+
+        <record id="website_imi_jack" model="website">
+            <field name="name">IMI &amp; Jack</field>
+            <field name="domain">https://imi-jack.elite-company.cz</field>
+            <field name="homepage_url">/imi-jack</field>
+            <field name="default_lang_id" ref="base.lang_cs_CZ"/>
+            <field name="language_ids" eval="[(6, 0, [ref('base.lang_cs_CZ'), ref('base.lang_en'), ref('base.lang_de'), ref('base.lang_ru')])]"/>
+        </record>
+    </data>
+</odoo>

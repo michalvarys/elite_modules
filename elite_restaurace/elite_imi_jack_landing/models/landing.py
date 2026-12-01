@@ -93,7 +93,7 @@ class EliteImiJackPage(models.Model):
     name = fields.Char("Nadpis v záhlaví", required=True, default="IMI & JACK")
     website_id = fields.Many2one(
         "website", "Web", ondelete="set null",
-        help="Jen na tomto webu jde /imi-jack otevřít, ostatní weby databáze vrátí 404. Prázdné = všechny weby.")
+        help="Web, kterému rozcestník patří. Z ostatních webů databáze /imi-jack přesměruje na jeho doménu. Prázdné = všechny weby.")
     footer_text = fields.Char("Text v patičce", translate=True)
     banner_interval = fields.Integer("Střídání bannerů (s)", default=5, required=True)
 
