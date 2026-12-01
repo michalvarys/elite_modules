@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_ij_banner_public,elite.imi.jack.banner.public,model_elite_imi_jack_banner,base.group_public,1,0,0,0
+access_ij_banner_portal,elite.imi.jack.banner.portal,model_elite_imi_jack_banner,base.group_portal,1,0,0,0
+access_ij_banner_user,elite.imi.jack.banner.user,model_elite_imi_jack_banner,base.group_user,1,0,0,0
+access_ij_banner_designer,elite.imi.jack.banner.designer,model_elite_imi_jack_banner,website.group_website_designer,1,1,1,1
+access_ij_restaurant_public,elite.imi.jack.restaurant.public,model_elite_imi_jack_restaurant,base.group_public,1,0,0,0
+access_ij_restaurant_portal,elite.imi.jack.restaurant.portal,model_elite_imi_jack_restaurant,base.group_portal,1,0,0,0
+access_ij_restaurant_user,elite.imi.jack.restaurant.user,model_elite_imi_jack_restaurant,base.group_user,1,0,0,0
+access_ij_restaurant_designer,elite.imi.jack.restaurant.designer,model_elite_imi_jack_restaurant,website.group_website_designer,1,1,1,1
+access_ij_page_public,elite.imi.jack.page.public,model_elite_imi_jack_page,base.group_public,1,0,0,0
+access_ij_page_portal,elite.imi.jack.page.portal,model_elite_imi_jack_page,base.group_portal,1,0,0,0
+access_ij_page_user,elite.imi.jack.page.user,model_elite_imi_jack_page,base.group_user,1,0,0,0
+access_ij_page_designer,elite.imi.jack.page.designer,model_elite_imi_jack_page,website.group_website_designer,1,1,0,0

@@ -1,0 +1,107 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="rozcestnik_page" name="Rozcestník IMI &amp; Jack">
+        <t t-call="website.layout">
+            <!-- Stránka má vlastní záhlaví a patičku, ty z webu se nezobrazují. -->
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="pageName" t-value="'imi-jack'"/>
+            <t t-set="additional_title">IMI &amp; Jack Grill Bar · Karlovy Vary</t>
+            <t t-set="meta_description">IMI Asia Sushi Restaurant a Jack Grill Bar v Karlových Varech. Vyberte si restauraci a podívejte se na menu.</t>
+            <t t-set="head">
+                <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap"/>
+            </t>
+            <div id="wrap" class="o_ij">
+                <header class="o_ij_head">
+                    <p class="o_ij_brand" t-out="ij_page.name"/>
+                    <p class="o_ij_note" t-if="ij_page.header_note" t-out="ij_page.header_note"/>
+                </header>
+
+                <main class="o_ij_main">
+                    <section t-if="ij_banners" class="o_ij_banners" aria-roledescription="carousel"
+                             aria-label="Novinky z našich provozoven"
+                             t-att-data-interval="ij_page.banner_interval">
+                        <div class="o_ij_slides">
+                            <t t-foreach="ij_banners" t-as="banner">
+                                <!-- <a> bez href je obyčejný prvek, banner bez odkazu tedy nejde rozkliknout. -->
+                                <a t-att-href="banner.url or None"
+                                   t-attf-class="o_ij_slide #{'is-active' if banner_first else ''} #{'o_ij_slide_text' if banner.has_text else 'o_ij_slide_plain'}"
+                                   role="group" aria-roledescription="slide"
+                                   t-att-aria-label="'%s (%s z %s)' % (banner.name, banner_index + 1, banner_size)"
+                                   t-att-inert="None if banner_first else 'inert'"
+                                   t-attf-style="--ij-bg: #{banner.background_color}; --ij-accent: #{banner.accent_color}; --ij-on-accent: #{banner.button_text_color}">
+                                    <picture t-if="banner.image" class="o_ij_slide_bg">
+                                        <source t-if="banner.image_mobile" media="(max-width: 640px)"
+                                                t-att-srcset="website.image_url(banner, 'image_mobile')"/>
+                                        <img t-att-src="website.image_url(banner, 'image')"
+                                             t-att-alt="'' if banner.has_text else banner.name"
+                                             t-att-loading="None if banner_first else 'lazy'"/>
+                                    </picture>
+                                    <img t-if="banner.logo" class="o_ij_slide_logo"
+                                         t-att-src="website.image_url(banner, 'logo')" t-att-alt="banner.name"/>
+                                    <div t-if="banner.has_text" class="o_ij_slide_copy">
+                                        <p class="o_ij_eyebrow" t-if="banner.eyebrow" t-out="banner.eyebrow"/>
+                                        <p class="o_ij_headline" t-if="banner.headline" t-out="banner.headline"/>
+                                        <p class="o_ij_text" t-if="banner.text" t-out="banner.text"/>
+                                        <span class="o_ij_cta" t-if="banner.button_label" t-out="banner.button_label"/>
+                                    </div>
+                                </a>
+                            </t>
+                        </div>
+                        <t t-if="len(ij_banners) &gt; 1">
+                            <button type="button" class="o_ij_arrow o_ij_prev" aria-label="Předchozí banner">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+                            </button>
+                            <button type="button" class="o_ij_arrow o_ij_next" aria-label="Další banner">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                            </button>
+                            <div class="o_ij_dots">
+                                <button t-foreach="ij_banners" t-as="banner" type="button"
+                                        t-attf-class="o_ij_dot #{'is-active' if banner_first else ''}"
+                                        t-att-data-index="str(banner_index)"
+                                        t-att-aria-label="'Banner %s: %s' % (banner_index + 1, banner.name)"
+                                        t-att-aria-current="'true' if banner_first else None">
+                                    <span/>
+                                </button>
+                            </div>
+                        </t>
+                    </section>
+
+                    <div t-attf-class="o_ij_cards #{'o_ij_cards_partner' if ij_page.partner_active else ''}">
+                        <a t-foreach="ij_restaurants" t-as="rest" class="o_ij_card" t-att-href="rest.url"
+                           t-attf-style="--ij-accent: #{rest.accent_color}; --ij-btn: #{rest.button_color}; --ij-on-btn: #{rest.button_text_color}">
+                            <img t-if="rest.photo" class="o_ij_card_bg" t-att-src="website.image_url(rest, 'photo')"
+                                 alt="" loading="lazy"/>
+                            <div class="o_ij_card_shade"/>
+                            <div class="o_ij_card_copy">
+                                <img t-if="rest.logo" class="o_ij_card_logo" t-att-src="website.image_url(rest, 'logo')"
+                                     t-att-alt="'Logo %s' % rest.name"/>
+                                <p class="o_ij_card_name" t-out="rest.name"/>
+                                <p class="o_ij_card_tagline" t-if="rest.tagline" t-out="rest.tagline"/>
+                                <p class="o_ij_card_hours" t-if="rest.hours" t-out="rest.hours"/>
+                                <span class="o_ij_card_cta" t-if="rest.button_label" t-out="rest.button_label"/>
+                            </div>
+                        </a>
+
+                        <t t-if="ij_page.partner_active">
+                            <a class="o_ij_partner" t-att-href="ij_page.partner_url or None"
+                               t-att-target="'_blank' if ij_page.partner_url else None"
+                               t-att-rel="'sponsored noopener' if ij_page.partner_url else None"
+                               t-attf-style="--ij-partner-bg: #{ij_page.partner_background}; --ij-partner-border: #{ij_page.partner_border}">
+                                <span class="o_ij_partner_label" t-if="ij_page.partner_label" t-out="ij_page.partner_label"/>
+                                <img t-if="ij_page.partner_logo" class="o_ij_partner_logo"
+                                     t-att-src="website.image_url(ij_page, 'partner_logo')" t-att-alt="ij_page.partner_name"/>
+                                <span t-else="" class="o_ij_partner_name" t-out="ij_page.partner_name"/>
+                            </a>
+                        </t>
+                    </div>
+                </main>
+
+                <footer class="o_ij_foot" t-if="ij_page.footer_text">
+                    <p t-out="ij_page.footer_text"/>
+                </footer>
+            </div>
+        </t>
+    </template>
+</odoo>
