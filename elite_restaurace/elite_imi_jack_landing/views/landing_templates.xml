@@ -27,18 +27,15 @@
                             <span class="o_ij_menu_name" t-out="rest.name"/>
                         </a>
                     </nav>
-                    <!-- Website language selector like portal.language_selector: same links and js_change_lang class,
-                         so Odoo handles the switch (frontend_lang cookie, /website/lang/...). Only the look differs. -->
-                    <nav t-if="len(frontend_languages) &gt; 1" class="o_ij_langs js_language_selector" aria-label="Language">
-                        <a t-foreach="frontend_languages.values()" t-as="lg"
-                           t-att-href="url_localized(lang_code=lg.code, prefetch_langs=True, force_default_lang=True)"
-                           t-attf-class="o_ij_lang js_change_lang #{'is-active' if lg.code == request.lang.code else ''}"
-                           t-att-data-url_code="lg.url_code" t-att-hreflang="lg.hreflang" t-att-lang="lg.hreflang"
-                           t-att-title="lg.name.split('/').pop()"
-                           t-att-aria-current="'true' if lg.code == request.lang.code else None">
-                            <span t-out="lg.url_code.split('_')[0].upper()"/>
-                        </a>
-                    </nav>
+                    <!-- Odoo's own website language selector (dropdown, js_change_lang), only restyled. -->
+                    <t t-call="website.language_selector">
+                        <t t-set="codes" t-value="True"/>
+                        <t t-set="no_text" t-value="True"/>
+                        <t t-set="flags" t-value="True"/>
+                        <t t-set="_div_classes" t-value="'o_ij_langs dropdown'"/>
+                        <t t-set="_btn_class" t-value="'o_ij_lang_btn'"/>
+                        <t t-set="_dropdown_menu_class" t-value="'dropdown-menu-end o_ij_lang_menu'"/>
+                    </t>
                 </header>
 
                 <main class="o_ij_main">

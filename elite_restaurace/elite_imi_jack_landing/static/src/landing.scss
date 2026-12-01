@@ -77,30 +77,55 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
 .o_ij_menu_name { font-weight: 800; }
 
-// Language switcher
+// Language selector: Odoo's website.language_selector dropdown, restyled
 .o_ij_langs {
-    display: flex;
-    border: 1px solid #3A3A36;
-    border-radius: 999px;
-    overflow: hidden;
-}
+    flex: none;
 
-.o_ij_lang {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 44px;
-    min-height: 44px;
-    font-size: 13px;
-    font-weight: 600;
-    letter-spacing: 0.08em;
-    color: #A8A29A !important;
+    .o_ij_lang_btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 44px;
+        padding: 0 14px;
+        border: 1px solid #3A3A36 !important;
+        border-radius: 999px;
+        background: transparent;
+        color: $ij-paper;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 0.08em;
 
-    &:hover { color: $ij-paper !important; }
+        &:hover, &.show { border-color: $ij-paper !important; }
+    }
 
-    &.is-active {
-        background: $ij-paper;
-        color: $ij-ink !important;
+    .o_lang_flag {
+        width: 20px;
+        height: auto;
+        border-radius: 2px;
+    }
+
+    .o_ij_lang_menu {
+        min-width: 0;
+        padding: 6px;
+        border: 1px solid #3A3A36;
+        border-radius: 14px;
+        background: #161614;
+
+        .dropdown-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            min-height: 44px;
+            padding: 0 14px;
+            border-radius: 10px;
+            color: $ij-paper;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 0.08em;
+
+            &:hover, &:focus { background: #2A2A26; color: $ij-paper; }
+            &.active { background: $ij-paper; color: $ij-ink; }
+        }
     }
 }
 
@@ -447,55 +472,84 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 @media (max-width: 640px) {
     .o_ij_head { padding: 12px; gap: 10px; }
 
-    // Menus get their own full-width row, the language switcher stays next to the brand.
-    .o_ij_menus {
-        order: 3;
-        width: 100%;
+    // One row: both menus and the language selector; the brand text is left out on phones.
+    .o_ij_head { flex-wrap: nowrap; gap: 8px; }
+    .o_ij_brand { display: none; }
 
+    .o_ij_menus {
+        flex: 1;
+        min-width: 0;
+
+        // Two lines so every language fits: small "Menu" word, restaurant name below.
         .o_ij_menu {
             flex: 1;
+            min-width: 0;
+            flex-direction: column;
             justify-content: center;
-            padding: 0 10px;
-            font-size: 14px;
+            gap: 0;
+            min-height: 48px;
+            padding: 4px 8px;
+            border-radius: 16px;
+            line-height: 1.15;
         }
+
+        .o_ij_menu_word { font-size: 11px; font-weight: 600; }
+        .o_ij_menu_name { font-size: 15px; }
+
+        svg { display: none; }
     }
 
-    .o_ij_lang { min-width: 40px; }
-    .o_ij_main { padding: 12px; gap: 12px; }
-    .o_ij_cards { gap: 12px; }
+    .o_ij_langs .o_ij_lang_btn { padding: 0 10px; }
+    .o_ij_head { padding: 10px; }
+    .o_ij_main { padding: 10px; gap: 10px; }
 
-    // Stacked cards: the medallion sits in a wider gap, so it barely touches the cards and moves nothing inside them.
-    .o_ij_cards_partner { gap: 64px; }
+    // Stacked cards with a normal gap; the medallion only overlays their edges and moves nothing.
+    // The cards are tall enough that it never covers the logo or the button.
+    .o_ij_cards { gap: 10px; }
 
-    .o_ij_slide { height: 400px; }
+    .o_ij_slide { height: 330px; }
 
     .o_ij_slide_text {
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
-        padding: 24px 24px 52px;
-        gap: 18px;
+        padding: 18px 20px 44px;
+        gap: 12px;
 
         .o_ij_slide_bg::after {
             background: linear-gradient(180deg, rgba(5, 5, 5, 0.45) 0%, rgba(5, 5, 5, 0.8) 60%, rgba(5, 5, 5, 0.88) 100%);
         }
     }
 
+    .o_ij_slide_copy { gap: 10px; }
+
     .o_ij_slide_logo {
-        max-width: 60%;
-        max-height: 96px;
+        max-width: 55%;
+        max-height: 56px;
     }
 
-    .o_ij_headline { font-size: 38px; }
+    .o_ij_headline { font-size: 32px; }
+    .o_ij_text { font-size: 15px; }
+    .o_ij_cta, .o_ij_card_cta { padding: 10px 18px; font-size: 15px; }
     .o_ij_arrow { display: none; }
 
-    .o_ij_card, .o_ij_card_copy { min-height: 320px; }
-    .o_ij_card_name { font-size: 48px; }
+    .o_ij_card, .o_ij_card_copy { min-height: 330px; }
+    .o_ij_card_copy { gap: 8px; padding: 20px 16px; }
+    .o_ij_card_logo { width: 64px; height: 64px; }
+    .o_ij_card_name { font-size: 40px; }
+    .o_ij_card_tagline { font-size: 13px; }
+    .o_ij_card_hours { font-size: 14px; }
 
     .o_ij_partner {
-        width: 180px;
-        min-height: 84px;
+        width: 150px;
+        min-height: 60px;
+        padding: 6px 16px;
+        gap: 2px;
     }
+
+    .o_ij_partner_label { font-size: 9px; }
+    .o_ij_partner_name { font-size: 22px; }
+    .o_ij_partner_logo { max-width: 110px; max-height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
