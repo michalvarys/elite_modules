@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="elite_pos_fiscal_report_wizard_form" model="ir.ui.view">
+        <field name="name">elite.pos.fiscal.report.wizard.form</field>
+        <field name="model">elite.pos.fiscal.report.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Měsíční report pro účetní">
+                <group>
+                    <field name="company_id" options="{'no_create': True, 'no_open': True}"
+                           groups="base.group_multi_company"/>
+                    <field name="month"/>
+                    <field name="year"/>
+                    <field name="daily"/>
+                </group>
+                <p class="text-muted">
+                    Fiskální platby firmy ze všech jejích pokladen za vybraný měsíc s rozpisem DPH podle sazeb.
+                    Nefiskální (interní) platby v reportu nejsou. Stejný report jde vytisknout i z pokladny (menu ☰).
+                </p>
+                <footer>
+                    <button name="action_print" type="object" string="Vytisknout PDF" class="btn-primary"
+                            data-hotkey="q"/>
+                    <button string="Zrušit" class="btn-secondary" special="cancel" data-hotkey="x"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_elite_pos_fiscal_report_wizard" model="ir.actions.act_window">
+        <field name="name">Měsíční report pro účetní</field>
+        <field name="res_model">elite.pos.fiscal.report.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <menuitem id="menu_elite_pos_fiscal_report"
+              name="Měsíční report pro účetní"
+              action="action_elite_pos_fiscal_report_wizard"
+              parent="point_of_sale.menu_point_rep"
+              groups="point_of_sale.group_pos_manager"
+              sequence="6"/>
+</odoo>

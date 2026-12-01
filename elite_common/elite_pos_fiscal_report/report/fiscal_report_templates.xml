@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_report_fiscal" model="ir.actions.report">
+        <field name="name">Měsíční report pro účetní</field>
+        <field name="model">elite.pos.fiscal.report.wizard</field>
+        <field name="report_type">qweb-pdf</field>
+        <field name="report_name">elite_pos_fiscal_report.report_fiscal</field>
+        <field name="report_file">elite_pos_fiscal_report.report_fiscal</field>
+        <field name="print_report_name">'Report prodejů %s-%02d' % (int(object.year), int(object.month))</field>
+    </record>
+
+    <!-- Layout, fonts and colours follow the company's document layout (Settings → Document Layout).
+         The Varyshop logo and POS footer line are added to the layout footer in ir_actions_report.py. -->
+    <!-- The report is Czech: it renders in Czech (also the layout labels like IČO, DIČ, Strana)
+         when Czech is installed, whatever the language of the user. -->
+    <template id="report_fiscal">
+        <t t-call="web.html_container">
+            <t t-foreach="reports" t-as="r">
+                <t t-call="elite_pos_fiscal_report.report_fiscal_document" t-lang="report_lang"/>
+            </t>
+        </t>
+    </template>
+
+    <template id="report_fiscal_document">
+            <t t-set="o" t-value="docs[r_index]"/>
+            <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': r['currency']}"/>
+            <t t-call="web.external_layout">
+                <div class="page o_elite_fiscal_report">
+                    <style>
+                        .o_elite_fiscal_report .o_elite_title { overflow: hidden; margin: 8px 0 16px; }
+                        .o_elite_fiscal_report .o_elite_title h2 { margin: 0; }
+                        .o_elite_fiscal_report .o_elite_side { overflow: hidden; }
+                        .o_elite_fiscal_report .o_elite_col { float: left; width: 48%; }
+                        .o_elite_fiscal_report .o_elite_col_right { float: right; }
+                        .o_elite_fiscal_report table.table th, .o_elite_fiscal_report table.table td { padding: 5px 8px; }
+                        .o_elite_fiscal_report h5 { margin: 18px 0 8px; }
+                        .o_elite_fiscal_report .num { text-align: right; white-space: nowrap; }
+                        .o_elite_fiscal_report .o_elite_days { font-size: 0.85em; }
+                        .o_elite_fiscal_report .o_elite_days tr { page-break-inside: avoid; }
+                    </style>
+                    <div class="o_elite_title">
+                        <h2>Report prodejů – <t t-esc="r['month_name']"/></h2>
+                    </div>
+
+                    <h5>Rozpis DPH</h5>
+                    <table class="table table-sm table-borderless o_main_table">
+                        <thead>
+                            <tr>
+                                <th>Sazba DPH</th>
+                                <th class="num">Bez daně</th>
+                                <th class="num">Daň</th>
+                                <th class="num">S daní</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr t-foreach="r['vat']" t-as="v">
+                                <td><t t-esc="'%g' % v['rate']"/> %</td>
+                                <td class="num" t-esc="v['base']" t-options="money"/>
+                                <td class="num" t-esc="v['tax']" t-options="money"/>
+                                <td class="num" t-esc="v['total']" t-options="money"/>
+                            </tr>
+                            <tr t-if="not r['vat']">
+                                <td colspan="4">Žádné prodeje</td>
+                            </tr>
+                            <tr t-if="r['rounding']">
+                                <td>Zaokrouhlení</td>
+                                <td/>
+                                <td/>
+                                <td class="num" t-esc="r['rounding']" t-options="money"/>
+                            </tr>
+                            <tr class="fw-bold">
+                                <td>Celkem</td>
+                                <td class="num" t-esc="r['base']" t-options="money"/>
+                                <td class="num" t-esc="r['tax']" t-options="money"/>
+                                <td class="num" t-esc="r['total']" t-options="money"/>
+                            </tr>
+                        </tbody>
+                    </table>
+                    <p>Počet účtenek: <t t-esc="r['orders']"/></p>
+
+                    <div class="o_elite_side">
+                        <div class="o_elite_col">
+                            <h5>Podle způsobu platby</h5>
+                            <table class="table table-sm table-borderless">
+                                <tr t-foreach="r['payments']" t-as="p">
+                                    <td t-esc="p['name']"/>
+                                    <td class="num" t-esc="p['total']" t-options="money"/>
+                                </tr>
+                            </table>
+                        </div>
+                        <div class="o_elite_col o_elite_col_right">
+                            <h5>Podle pokladny</h5>
+                            <table class="table table-sm table-borderless">
+                                <tr t-foreach="r['tills']" t-as="p">
+                                    <td t-esc="p['name']"/>
+                                    <td class="num" t-esc="p['total']" t-options="money"/>
+                                </tr>
+                            </table>
+                        </div>
+                    </div>
+
+                    <t t-if="r['daily']">
+                        <h5 class="mt-4">Po dnech</h5>
+                        <table class="table table-sm table-borderless o_main_table o_elite_days">
+                            <thead>
+                                <tr>
+                                    <th rowspan="2">Den</th>
+                                    <th rowspan="2" class="num">Účtenek</th>
+                                    <th t-foreach="r['vat']" t-as="v" colspan="2" class="text-center">
+                                        <t t-esc="'%g' % v['rate']"/> %
+                                    </th>
+                                    <th t-if="r['day_rounding']" rowspan="2" class="num">Zaokr.</th>
+                                    <th rowspan="2" class="num">S daní</th>
+                                </tr>
+                                <tr>
+                                    <t t-foreach="r['vat']" t-as="v">
+                                        <th class="num">Bez daně</th>
+                                        <th class="num">Daň</th>
+                                    </t>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr t-foreach="r['days']" t-as="d">
+                                    <td t-esc="d['label']"/>
+                                    <td class="num" t-esc="d['orders']"/>
+                                    <t t-foreach="d['vat']" t-as="v">
+                                        <td class="num" t-esc="v['base']" t-options="money"/>
+                                        <td class="num" t-esc="v['tax']" t-options="money"/>
+                                    </t>
+                                    <td t-if="r['day_rounding']" class="num" t-esc="d['rounding']" t-options="money"/>
+                                    <td class="num" t-esc="d['total']" t-options="money"/>
+                                </tr>
+                                <tr class="fw-bold">
+                                    <td>Celkem</td>
+                                    <td class="num" t-esc="r['orders']"/>
+                                    <t t-foreach="r['vat']" t-as="v">
+                                        <td class="num" t-esc="v['base']" t-options="money"/>
+                                        <td class="num" t-esc="v['tax']" t-options="money"/>
+                                    </t>
+                                    <td t-if="r['day_rounding']" class="num" t-esc="r['rounding']" t-options="money"/>
+                                    <td class="num" t-esc="r['total']" t-options="money"/>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </t>
+                </div>
+            </t>
+    </template>
+</odoo>

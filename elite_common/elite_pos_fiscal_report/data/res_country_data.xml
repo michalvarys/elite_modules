@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="res.country" name="_elite_set_cz_vat_label"/>
+</odoo>
