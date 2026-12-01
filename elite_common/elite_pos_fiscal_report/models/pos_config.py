@@ -57,6 +57,14 @@ class PosConfig(models.Model):
         return data
 
     @api.model
+    def _elite_address(self, company):
+        """Address lines of a company: street, street 2, zip and city."""
+        return [line for line in (
+            company.street, company.street2,
+            " ".join(part for part in (company.zip, company.city) if part),
+        ) if line]
+
+    @api.model
     def _elite_legal_company(self, company):
         """Company whose details head the report: the company itself, or for a branch without its own
         company ID (IČO) the nearest parent company that has one."""
@@ -153,11 +161,8 @@ class PosConfig(models.Model):
         legal = self._elite_legal_company(company)
         return {
             "company": legal.name,
-            "branch": company.name if legal != company else "",
-            "address": [line for line in (
-                legal.street, legal.street2,
-                " ".join(part for part in (legal.zip, legal.city) if part),
-            ) if line],
+            "branch": ", ".join([company.name] + self._elite_address(company)) if legal != company else "",
+            "address": self._elite_address(legal),
             "company_registry": legal.company_registry or "",
             "vat_number": legal.vat or "",
             "year": year,

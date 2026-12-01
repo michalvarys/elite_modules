@@ -54,7 +54,7 @@ nevejde do horního okraje formátu papíru, zmenšete logo nebo zvětšete horn
 
 **Pobočka bez IČO:** když firma pokladny nemá vyplněné IČO a je pobočkou jiné firmy, report (PDF i účtenka)
 uvede údaje nejbližší mateřské firmy s IČO (název, adresa, IČO, DIČ, u PDF i její vzhled dokumentů) a pod
-ně „Provozovna: název pobočky“. Pobočka s vlastním IČO je na reportu sama za sebe.
+ně „Provozovna: název a adresa pobočky“. Pobočka s vlastním IČO je na reportu sama za sebe.
 
 **Kompletní report** (zaškrtávátko v backendu i v pokladně): pod souhrn přidá dny měsíce, ve kterých se
 prodávalo (dny bez prodeje vynechá), s počtem účtenek, rozpisem DPH podle sazeb měsíce a částkou s daní.
