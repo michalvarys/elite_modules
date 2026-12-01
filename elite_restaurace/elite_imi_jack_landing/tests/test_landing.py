@@ -18,6 +18,8 @@ class TestLandingData(TransactionCase):
         for rest in restaurants:
             self.assertTrue(rest.photo and rest.logo, rest.name)
         self.assertTrue(self.env.ref("elite_imi_jack_landing.banner_trafika").image)
+        vet = self.env.ref("elite_imi_jack_landing.banner_vet")
+        self.assertTrue(vet.image and vet.logo)
 
     def test_colors_and_links_are_checked(self):
         banner = self.env.ref("elite_imi_jack_landing.banner_arena")
@@ -45,7 +47,7 @@ class TestLandingPage(HttpCase):
     def setUpClass(cls):
         super().setUpClass()
         langs = ["cs_CZ", "de_DE", "ru_RU"]
-        for lang in langs:
+        for lang in langs + ["en_US"]:
             cls.env["res.lang"]._activate_lang(lang)
         cls.env["ir.module.module"]._load_module_terms(["elite_imi_jack_landing"], langs, overwrite=True)
         # Like elite-company.cz after deployment: Czech default, English, German and Russian switched on.
@@ -77,7 +79,7 @@ class TestLandingPage(HttpCase):
     def test_czech_by_default_with_menus_and_languages(self):
         html = self._html()
         self.assertIn('lang="cs-CZ"', html)
-        for text in ("Jídelní lístek", 'href="https://www.imi-restaurant.cz/web/content/8377"',
+        for text in ("Otevřeno každý den.", 'href="https://www.elite-vet.cz/rezervacni-system"', "Jídelní lístek", 'href="https://www.imi-restaurant.cz/web/content/8377"',
                      'href="https://www.jackgrillbar.cz/web/content/4721"', 'href="https://www.imi-restaurant.cz/"',
                      "Po–Čt 11–22", "js_change_lang", 'href="/en/imi-jack"', 'href="/de/imi-jack"',
                      'href="/ru/imi-jack"', 'hreflang="ru"'):
@@ -141,7 +143,7 @@ class TestLandingPage(HttpCase):
                          200)
 
     def test_hidden_banner_and_partner(self):
-        self.env.ref("elite_imi_jack_landing.banner_trafika").active = False
+        (self.env.ref("elite_imi_jack_landing.banner_trafika") | self.env.ref("elite_imi_jack_landing.banner_vet")).active = False
         self.page.partner_active = False
         html = self._html()
         self.assertNotIn("Jak když tě trefí na bradu.", html)

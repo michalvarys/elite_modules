@@ -19,11 +19,11 @@
                     <p class="o_ij_brand" t-out="ij_page.name"/>
                     <t t-set="ij_menus" t-value="ij_restaurants.filtered('menu_url')"/>
                     <nav t-if="ij_menus" class="o_ij_menus" aria-label="Menus">
+                        <span class="o_ij_menu_word">Menu</span>
                         <a t-foreach="ij_menus" t-as="rest" class="o_ij_menu" t-att-href="rest.menu_url"
                            target="_blank" rel="noopener"
                            t-attf-style="--ij-btn: #{rest.button_color}; --ij-on-btn: #{rest.button_text_color}">
                             <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>
-                            <span class="o_ij_menu_word">Menu</span>
                             <span class="o_ij_menu_name" t-out="rest.name"/>
                         </a>
                     </nav>

@@ -77,6 +77,17 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
 .o_ij_menu_name { font-weight: 800; }
 
+// "Menu" is said once, as the label of both buttons.
+.o_ij_menu_word {
+    align-self: center;
+    margin-right: 4px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #A8A29A;
+}
+
 // Language selector: Odoo's website.language_selector dropdown, restyled
 .o_ij_langs {
     flex: none;
@@ -480,21 +491,22 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
         flex: 1;
         min-width: 0;
 
-        // Two lines so every language fits: small "Menu" word, restaurant name below.
         .o_ij_menu {
             flex: 1;
             min-width: 0;
-            flex-direction: column;
             justify-content: center;
-            gap: 0;
-            min-height: 48px;
-            padding: 4px 8px;
-            border-radius: 16px;
-            line-height: 1.15;
+            padding: 0 10px;
         }
 
-        .o_ij_menu_word { font-size: 11px; font-weight: 600; }
-        .o_ij_menu_name { font-size: 15px; }
+        .o_ij_menu_word {
+            flex: none;
+            max-width: 76px;
+            margin-right: 0;
+            font-size: 12px;
+            line-height: 1.2;
+            letter-spacing: 0;
+            text-transform: none;
+        }
 
         svg { display: none; }
     }

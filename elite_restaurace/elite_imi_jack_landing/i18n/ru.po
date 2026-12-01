@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-01 14:59+0000\n"
-"PO-Revision-Date: 2026-12-01 14:59+0000\n"
+"POT-Creation-Date: 2026-12-01 15:32+0000\n"
+"PO-Revision-Date: 2026-12-01 15:32+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -32,6 +32,11 @@ msgid "Book a seat"
 msgstr "Забронировать место"
 
 #. module: elite_imi_jack_landing
+#: model:elite.imi.jack.banner,button_label:elite_imi_jack_landing.banner_vet
+msgid "Book an appointment"
+msgstr "Записаться на приём"
+
+#. module: elite_imi_jack_landing
 #: model:elite.imi.jack.banner,button_label:elite_imi_jack_landing.banner_trafika
 msgid "Come to the store"
 msgstr "Заходи в магазин"
@@ -54,11 +59,6 @@ msgid ""
 msgstr "IMI Asia Sushi Restaurant и Jack Grill Bar в Карловых Варах. Выберите ресторан и посмотрите меню."
 
 #. module: elite_imi_jack_landing
-#: model_terms:ir.ui.view,arch_db:elite_imi_jack_landing.landing_page
-msgid "Language"
-msgstr "Язык"
-
-#. module: elite_imi_jack_landing
 #: model:elite.imi.jack.banner,headline:elite_imi_jack_landing.banner_trafika
 msgid "Like a punch to the chin."
 msgstr "Как удар в подбородок."
@@ -67,6 +67,11 @@ msgstr "Как удар в подбородок."
 #: model_terms:ir.ui.view,arch_db:elite_imi_jack_landing.landing_page
 msgid "Menus"
 msgstr "Меню ресторанов"
+
+#. module: elite_imi_jack_landing
+#: model:elite.imi.jack.banner,text:elite_imi_jack_landing.banner_vet
+msgid "Mon–Fri 8–20, Sat–Sun 10–18. Dogs, cats and small mammals."
+msgstr "Пн–Пт 8–20, Сб–Вс 10–18. Собаки, кошки и мелкие животные."
 
 #. module: elite_imi_jack_landing
 #: model:elite.imi.jack.restaurant,hours:elite_imi_jack_landing.restaurant_imi
@@ -87,6 +92,11 @@ msgstr "Новости наших заведений"
 #: model_terms:ir.ui.view,arch_db:elite_imi_jack_landing.landing_page
 msgid "Next banner"
 msgstr "Следующий баннер"
+
+#. module: elite_imi_jack_landing
+#: model:elite.imi.jack.banner,headline:elite_imi_jack_landing.banner_vet
+msgid "Open every day."
+msgstr "Открыто каждый день."
 
 #. module: elite_imi_jack_landing
 #: model:elite.imi.jack.banner,text:elite_imi_jack_landing.banner_arena
@@ -114,6 +124,11 @@ msgid "Steaks · Burgers · Whiskey bar"
 msgstr "Стейки · Бургеры · Виски-бар"
 
 #. module: elite_imi_jack_landing
+#: model:elite.imi.jack.banner,eyebrow:elite_imi_jack_landing.banner_vet
+msgid "Veterinary clinic in Karlovy Vary"
+msgstr "Ветеринарная клиника в Карловых Варах"
+
+#. module: elite_imi_jack_landing
 #: model:elite.imi.jack.restaurant,button_label:elite_imi_jack_landing.restaurant_imi
 msgid "Visit IMI website"
 msgstr "Сайт IMI"
@@ -137,6 +152,11 @@ msgstr "Zeyerova 952/1, Карловы Вары · открыто ежеднев
 #: model_terms:ir.ui.view,arch_db:elite_imi_jack_landing.landing_page
 msgid "carousel"
 msgstr "карусель"
+
+#. module: elite_imi_jack_landing
+#: model:elite.imi.jack.banner,url:elite_imi_jack_landing.banner_vet
+msgid "https://www.elite-vet.cz/en/rezervacni-system"
+msgstr "https://www.elite-vet.cz/ru/rezervacni-system"
 
 #. module: elite_imi_jack_landing
 #: model:elite.imi.jack.restaurant,url:elite_imi_jack_landing.restaurant_imi

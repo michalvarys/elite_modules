@@ -6,7 +6,7 @@ Stránka **/imi-jack** na elite-company.cz, kterou si host otevře z QR kódu u 
 - **Pod nimi karty IMI a Jack**, které vedou na imi-restaurant.cz a jackgrillbar.cz.
 - **Mezi kartami medailon partnera** (Coca-Cola): logo a odkaz na stránku, kterou dodá Coca-Cola.
   Na počítači jsou karty vedle sebe, na mobilu pod sebou; medailon je vždy uprostřed mezi nimi.
-- **V horní liště** tlačítka **Jídelní lístek IMI / JACK** (PDF lístky z webů restaurací, otevřou se v novém okně)
+- **V horní liště** popisek **Jídelní lístek** s tlačítky **IMI** a **JACK** (PDF lístky z webů restaurací, otevřou se v novém okně)
   a přepínač jazyků **CS · EN · DE · RU**, stejných jako na imi-restaurant.cz a jackgrillbar.cz.
 
 ## Jazyky
@@ -40,7 +40,7 @@ Web → Rozcestník IMI & Jack (vidí správce webu, skupina *Website / Restrict
 Barvy se zadávají ve tvaru `#RRGGBB`, odkazy musí začínat `https://` (nebo `/` pro stránku tohoto webu).
 Odkaz partnera se otevírá v novém okně a má `rel="sponsored"`.
 
-Výchozí obsah (bannery Elite Arena a Elite Trafika, karty, texty ve čtyřech jazycích) je z odsouhlaseného návrhu a nahraje se jen při
+Výchozí obsah (bannery Elite Arena, Elite Trafika a Elite Vet, karty, texty ve čtyřech jazycích) je z odsouhlaseného návrhu a nahraje se jen při
 instalaci; upgrade modulu změny z Odoo nepřepíše.
 
 ## Na kterém webu

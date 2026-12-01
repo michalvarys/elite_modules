@@ -68,5 +68,20 @@
             <field name="image" type="base64" file="elite_imi_jack_landing/static/src/img/trafika-background.jpg"/>
             <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/trafika-logo.png"/>
         </record>
+
+        <record id="banner_vet" model="elite.imi.jack.banner">
+            <field name="name">Elite Vet</field>
+            <field name="sequence">30</field>
+            <field name="url">https://www.elite-vet.cz/en/rezervacni-system</field>
+            <field name="eyebrow">Veterinary clinic in Karlovy Vary</field>
+            <field name="headline">Open every day.</field>
+            <field name="text">Mon–Fri 8–20, Sat–Sun 10–18. Dogs, cats and small mammals.</field>
+            <field name="button_label">Book an appointment</field>
+            <field name="background_color">#1A2744</field>
+            <field name="accent_color">#5BA8A0</field>
+            <field name="button_text_color">#0B1F1D</field>
+            <field name="image" type="base64" file="elite_imi_jack_landing/static/src/img/vet-background.jpg"/>
+            <field name="logo" type="base64" file="elite_imi_jack_landing/static/src/img/vet-logo.png"/>
+        </record>
     </data>
 </odoo>
