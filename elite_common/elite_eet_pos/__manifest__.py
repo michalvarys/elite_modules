@@ -1,6 +1,6 @@
 {
     "name": "Elite - EET 2.0 pro pokladnu",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Sales/Point of Sale",
     "summary": "Tržby z pokladny Odoo do EET 2.0 při zaplacení, nastavení EET pro každou pokladnu.",
     "description": """
@@ -23,6 +23,9 @@ v README.md.
         "views/res_config_settings_views.xml",
         "views/menus.xml",
     ],
+    "assets": {
+        "point_of_sale._assets_pos": ["elite_eet_pos/static/src/offline_guard.js"],
+    },
     "installable": True,
     "application": False,
 }
