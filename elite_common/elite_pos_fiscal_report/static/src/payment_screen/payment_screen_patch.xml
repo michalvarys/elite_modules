@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="point_of_sale.PaymentScreenMethods" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('paymentmethods')]" position="before">
+            <div t-if="eliteHasNonfiscal" class="elite-fiscal-switch form-check form-switch d-flex align-items-center gap-3 mb-2 p-2 ps-2">
+                <input id="elite_fiscal_switch" type="checkbox" role="switch" class="form-check-input ms-0 mt-0"
+                       t-att-checked="eliteFiscal.on" t-on-change="eliteToggleFiscal"/>
+                <label for="elite_fiscal_switch" class="form-check-label">
+                    <t t-if="eliteFiscal.on">Fiskální</t>
+                    <t t-else="">Nefiskální (interní)</t>
+                </label>
+            </div>
+        </xpath>
+        <xpath expr="//t[@t-foreach='payment_methods_from_config']" position="attributes">
+            <attribute name="t-foreach">elitePaymentMethods</attribute>
+        </xpath>
+    </t>
+
+</templates>

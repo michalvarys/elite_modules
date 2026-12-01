@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="pos_payment_method_view_form_eet_fiscal" model="ir.ui.view">
+        <field name="name">pos.payment.method.form.eet.fiscal</field>
+        <field name="model">pos.payment.method</field>
+        <field name="inherit_id" ref="elite_pos_fiscal_report.pos_payment_method_view_form_fiscal"/>
+        <field name="arch" type="xml">
+            <field name="fiscal_report" position="attributes">
+                <attribute name="readonly">eet_register</attribute>
+            </field>
+            <field name="nonfiscal_method_id" position="attributes">
+                <attribute name="context">{'default_fiscal_report': False, 'default_eet_register': False, 'default_company_id': company_id}</attribute>
+            </field>
+        </field>
+    </record>
+</odoo>

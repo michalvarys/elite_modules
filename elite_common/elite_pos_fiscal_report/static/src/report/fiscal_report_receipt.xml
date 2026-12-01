@@ -1,0 +1,124 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="elite_pos_fiscal_report.FiscalReportReceipt">
+        <div class="elite-fiscal-report pos-receipt">
+            <t t-set="d" t-value="props.data"/>
+            <div class="elite-fiscal-report__header">
+                <div class="elite-fiscal-report__title">Report prodejů</div>
+                <div class="elite-fiscal-report__month" t-esc="d.month_name"/>
+                <div class="elite-fiscal-report__company" t-esc="d.company"/>
+                <div t-foreach="d.address" t-as="line" t-key="line_index" t-esc="line"/>
+                <div t-if="d.company_registry">IČO: <t t-esc="d.company_registry"/></div>
+                <div t-if="d.vat_number">DIČ: <t t-esc="d.vat_number"/></div>
+            </div>
+            <hr/>
+
+            <div class="elite-fiscal-report__section">
+                <div class="elite-fiscal-report__section-title">Rozpis DPH</div>
+                <t t-foreach="d.vat" t-as="v" t-key="v_index">
+                    <div class="elite-fiscal-report__row elite-fiscal-report__row--strong">
+                        <span>Sazba <t t-esc="rate(v.rate)"/></span>
+                    </div>
+                    <div class="elite-fiscal-report__row">
+                        <span>Bez daně</span><span t-esc="money(v.base)"/>
+                    </div>
+                    <div class="elite-fiscal-report__row">
+                        <span>Daň</span><span t-esc="money(v.tax)"/>
+                    </div>
+                    <div class="elite-fiscal-report__row">
+                        <span>S daní</span><span t-esc="money(v.total)"/>
+                    </div>
+                </t>
+                <div t-if="!d.vat.length" class="elite-fiscal-report__row">
+                    <span>Žádné fiskální platby</span>
+                </div>
+            </div>
+
+            <div class="elite-fiscal-report__section">
+                <div class="elite-fiscal-report__section-title">Celkem</div>
+                <div class="elite-fiscal-report__row">
+                    <span>Bez daně</span><span t-esc="money(d.base)"/>
+                </div>
+                <div class="elite-fiscal-report__row">
+                    <span>Daň</span><span t-esc="money(d.tax)"/>
+                </div>
+                <div t-if="d.rounding" class="elite-fiscal-report__row">
+                    <span>Zaokrouhlení</span><span t-esc="money(d.rounding)"/>
+                </div>
+                <div class="elite-fiscal-report__row elite-fiscal-report__row--total">
+                    <span>Celkem s daní</span><span t-esc="money(d.total)"/>
+                </div>
+                <div class="elite-fiscal-report__row elite-fiscal-report__row--sub">
+                    <span>Počet účtenek</span><span t-esc="d.orders"/>
+                </div>
+            </div>
+
+            <div t-if="d.payments.length" class="elite-fiscal-report__section">
+                <div class="elite-fiscal-report__section-title">Podle způsobu platby</div>
+                <div t-foreach="d.payments" t-as="p" t-key="p_index" class="elite-fiscal-report__row">
+                    <span t-esc="p.name"/><span t-esc="money(p.total)"/>
+                </div>
+            </div>
+
+            <div t-if="d.tills.length > 1" class="elite-fiscal-report__section">
+                <div class="elite-fiscal-report__section-title">Podle pokladny</div>
+                <div t-foreach="d.tills" t-as="p" t-key="p_index" class="elite-fiscal-report__row">
+                    <span t-esc="p.name"/><span t-esc="money(p.total)"/>
+                </div>
+            </div>
+
+            <div t-if="d.daily" class="elite-fiscal-report__section">
+                <div class="elite-fiscal-report__section-title">Po dnech</div>
+                <t t-foreach="d.days" t-as="day" t-key="day.date">
+                    <div class="elite-fiscal-report__row elite-fiscal-report__row--strong">
+                        <span><t t-esc="day.label"/> (<t t-esc="day.orders"/>)</span>
+                        <span t-esc="money(day.total)"/>
+                    </div>
+                    <t t-foreach="day.vat" t-as="v" t-key="v_index">
+                        <div t-if="v.total" class="elite-fiscal-report__row elite-fiscal-report__row--sub">
+                            <span><t t-esc="rate(v.rate)"/>: <t t-esc="money(v.base)"/> + <t t-esc="money(v.tax)"/></span>
+                        </div>
+                    </t>
+                </t>
+            </div>
+
+            <hr/>
+            <div class="elite-fiscal-report__footer" t-esc="d.footer"/>
+
+        </div>
+    </t>
+
+    <t t-name="elite_pos_fiscal_report.FiscalReportDialog">
+        <Dialog title="'Měsíční report pro účetní'" size="'md'">
+            <label class="form-label" for="elite_fiscal_month">Měsíc</label>
+            <select id="elite_fiscal_month" class="form-select form-select-lg" t-model="state.month">
+                <option t-foreach="months" t-as="m" t-key="m.value" t-att-value="m.value" t-esc="m.label"/>
+            </select>
+            <label class="d-flex align-items-center gap-2 mt-3">
+                <input type="checkbox" class="form-check-input mt-0" t-model="state.daily"/>
+                <span>Kompletní report (po dnech)</span>
+            </label>
+            <p class="text-muted mt-3 mb-0">
+                Fiskální platby celé firmy <t t-esc="pos.company.name"/> za vybraný měsíc s rozpisem DPH podle sazeb.
+                Nefiskální (interní) platby v reportu nejsou.
+            </p>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-att-disabled="state.busy" t-on-click="print">
+                    <t t-if="state.busy">Tisknu…</t>
+                    <t t-else="">Vytisknout</t>
+                </button>
+                <button class="btn btn-secondary btn-lg" t-on-click="props.close">Zavřít</button>
+            </t>
+        </Dialog>
+    </t>
+
+    <t t-name="point_of_sale.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[@onSelected='() => pos.closePos()']" position="before">
+            <DropdownItem onSelected="() => this.openEliteFiscalReport()">
+                Měsíční report pro účetní
+            </DropdownItem>
+        </xpath>
+    </t>
+
+</templates>
