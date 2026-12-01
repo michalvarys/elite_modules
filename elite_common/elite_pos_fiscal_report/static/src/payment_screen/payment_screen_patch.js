@@ -27,12 +27,19 @@ patch(PaymentScreen.prototype, {
         return this.eliteAlternativeIds.size > 0;
     },
 
-    /** Fiscal: every method except the non-fiscal alternatives. Non-fiscal: only the alternatives. */
+    /**
+     * Fiscal: every method except the non-fiscal alternatives.
+     * Non-fiscal: the alternatives and the other non-fiscal methods (e.g. customer account),
+     * which are offered in both modes.
+     */
     get elitePaymentMethods() {
         const alternatives = this.eliteAlternativeIds;
-        return this.payment_methods_from_config.filter(
-            (method) => alternatives.has(method.id) !== this.eliteFiscal.on
-        );
+        return this.payment_methods_from_config.filter((method) => {
+            if (alternatives.has(method.id)) {
+                return !this.eliteFiscal.on;
+            }
+            return this.eliteFiscal.on || !method.fiscal_report;
+        });
     },
 
     eliteCounterpart(method) {
