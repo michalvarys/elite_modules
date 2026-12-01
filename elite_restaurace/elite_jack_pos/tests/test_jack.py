@@ -3,15 +3,18 @@ from odoo.tests import tagged
 from odoo.addons.elite_restaurant_pos.tests.common import RestaurantPosCase
 
 
+NOTES = ["Bez cibule", "Bez slaniny", "Bez sýra", "Bez omáčky", "Pálivé", "Nepálivé"]
+
+
 @tagged("post_install", "-at_install")
 class TestJackPos(RestaurantPosCase):
     MODULE = "elite_jack_pos"
     COMPANY = "Jackgrillbar s.r.o."
     PARENT = False
-    PRODUCTS = 143
+    PRODUCTS = 152
     FOOD, ALCOHOL, SOFT = "rib_eye", "jd_no7", "red_bull"
     SETUP = {"module": MODULE, "company": COMPANY, "parent": PARENT, "pos_name": "Jack Grill Bar", "code": "JACK",
-             "floors": True}
+             "floors": True, "notes": NOTES}
     TABLES = 33
 
     def test_menu_item(self):
@@ -42,3 +45,22 @@ class TestJackPos(RestaurantPosCase):
         self.assertEqual(sauces.value_ids[:1].name, "Bez omáčky")
         self.assertIn("Pepřová", sauces.value_ids.mapped("name"))
         self.assertFalse(self.product("kureci_steak").attribute_line_ids)
+
+    def test_extras(self):
+        extras = self.env.ref("%s.pos_category_extra" % self.MODULE)
+        self.assertIn(extras, self.config.iface_available_categ_ids)
+        self.assertEqual(self.product("extra_cheddar").pos_categ_ids, extras)
+        self.assertEqual(self.product("extra_couvert").list_price, 100.0)
+        self.assertEqual(self.product("extra_couvert").taxes_id, self.tax(12.0))
+        self.assertEqual(self.product("extra_iqos").taxes_id, self.tax(21.0))
+
+    def test_notes(self):
+        self.assertEqual(self.config.note_ids.sorted("sequence").mapped("name"), NOTES)
+        # what the staff removes stays removed on a module update
+        removed = self.config.note_ids.filtered(lambda n: n.name == "Pálivé")
+        self.config.note_ids = [(3, removed.id)]
+        self.config.iface_available_categ_ids = [(3, self.env.ref("%s.pos_category_extra" % self.MODULE).id)]
+        self.setup.ensure_setup(self.SETUP)
+        self.assertNotIn(removed, self.config.note_ids)
+        self.assertEqual(len(self.config.note_ids), len(NOTES) - 1)
+        self.assertNotIn(self.env.ref("%s.pos_category_extra" % self.MODULE), self.config.iface_available_categ_ids)

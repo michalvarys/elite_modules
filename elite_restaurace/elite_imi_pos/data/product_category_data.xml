@@ -21,6 +21,10 @@
             <field name="name">Alkohol</field>
             <field name="parent_id" ref="product_category_root"/>
         </record>
+        <record id="product_category_extra" model="product.category">
+            <field name="name">Extra položky</field>
+            <field name="parent_id" ref="product_category_root"/>
+        </record>
         <record id="pos_category_kuchyne" model="pos.category">
             <field name="name">Kuchyně</field>
             <field name="sequence">10</field>
@@ -36,6 +40,10 @@
         <record id="pos_category_alkohol" model="pos.category">
             <field name="name">Alkohol</field>
             <field name="sequence">40</field>
+        </record>
+        <record id="pos_category_extra" model="pos.category">
+            <field name="name">Extra položky</field>
+            <field name="sequence">50</field>
         </record>
         <record id="pos_category_salaty" model="pos.category">
             <field name="name">Saláty</field>

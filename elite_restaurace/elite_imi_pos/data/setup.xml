@@ -9,6 +9,7 @@
          code      zkratka skladu a deníků
          floors    patra a stoly podle floors.json (restaurace a Zahrada se stoly 21–32);
                    zakládají se jednou, rozmístění se pak upravuje v Odoo
+         notes     předvolené poznámky k položce objednávky; pokladně se přidají jednou, pak je spravuje obsluha
          DPH zboží je ve zbozi.csv (sloupec dph). -->
     <function model="elite.restaurant.pos.setup" name="ensure_setup">
         <value eval="{
@@ -18,6 +19,7 @@
             'pos_name': 'IMI Restaurant',
             'code': 'IMI',
             'floors': True,
+            'notes': ['Bez cibule', 'Bez slaniny', 'Bez sýra', 'Bez omáčky', 'Pálivé', 'Nepálivé'],
         }"/>
     </function>
 </odoo>

@@ -4,7 +4,7 @@ skupiny.csv (till groups) and zbozi.csv (menu).
 usage: python3 elite_common/elite_restaurant_pos/scripts/gen_data.py <restaurant module dir> "<Name>"
 
 zbozi.csv columns: kod (xml id suffix), skupina (kod of skupiny.csv), nazev, cena (with VAT),
-dph (jidlo = 12 %, nealko = 21 % / 12 % from 2027, alkohol = 21 %), sklad (ano = stocked bottle or can),
+dph (jidlo = 12 %, nealko = 21 % / 12 % from 2027, alkohol and ostatni = 21 %), sklad (ano = stocked bottle or can),
 alergeny (numbers as on the menu)."""
 import csv
 import os
@@ -25,7 +25,7 @@ root_of = {g["kod"]: g["nadrazena"] or g["kod"] for g in groups}
 assert len({m["kod"] for m in menu}) == len(menu), "duplicate kod in zbozi.csv"
 for m in menu:
     assert m["skupina"] in keys, m
-    assert m["dph"] in ("jidlo", "nealko", "alkohol"), m
+    assert m["dph"] in ("jidlo", "nealko", "alkohol", "ostatni"), m
     float(m["cena"])
 
 out = ['<?xml version="1.0" encoding="utf-8"?>', "<odoo>", '    <data noupdate="1">',
