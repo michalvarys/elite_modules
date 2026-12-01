@@ -1,6 +1,6 @@
 {
     "name": "Rozcestník IMI & Jack",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Website",
     "summary": "Stránka /imi-jack: bannery nahoře, karty IMI a Jack Grill Bar a mezi nimi logo partnera (Coca-Cola).",
     "description": """
@@ -29,6 +29,7 @@ bez zásahu do kódu. Popis je v README.md.
             "elite_imi_jack_landing/static/src/landing.js",
         ],
     },
+    "post_init_hook": "post_init_hook",
     "installable": True,
     "application": False,
     "auto_install": False,

@@ -91,6 +91,9 @@ class EliteImiJackPage(models.Model):
     _description = "Nastavení rozcestníku IMI & Jack"
 
     name = fields.Char("Nadpis v záhlaví", required=True, default="IMI & JACK")
+    website_id = fields.Many2one(
+        "website", "Web", ondelete="set null",
+        help="Jen na tomto webu jde /imi-jack otevřít, ostatní weby databáze vrátí 404. Prázdné = všechny weby.")
     footer_text = fields.Char("Text v patičce", translate=True)
     banner_interval = fields.Integer("Střídání bannerů (s)", default=5, required=True)
 
@@ -117,3 +120,8 @@ class EliteImiJackPage(models.Model):
     def get_page(self):
         """The one settings record; the module creates it and the menu opens it."""
         return self.env.ref("elite_imi_jack_landing.page_main", raise_if_not_found=False) or self.search([], limit=1)
+
+    def is_shown_on(self, website):
+        """The database serves several websites (elite-company.cz, IMI, Jack); the page belongs to one of them."""
+        self.ensure_one()
+        return not self.website_id or self.website_id == website

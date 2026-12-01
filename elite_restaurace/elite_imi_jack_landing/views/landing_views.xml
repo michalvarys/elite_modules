@@ -143,6 +143,7 @@
                             <field name="partner_border" widget="color"/>
                         </group>
                         <group string="Stránka">
+                            <field name="website_id" placeholder="Všechny weby" options="{'no_create': True}"/>
                             <field name="name"/>
                             <field name="footer_text"/>
                             <field name="banner_interval"/>

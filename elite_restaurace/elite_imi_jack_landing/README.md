@@ -45,9 +45,9 @@ instalaci; upgrade modulu změny z Odoo nepřepíše.
 
 ## Na kterém webu
 
-Když databáze obsluhuje víc webů, nastavte v Nastavení → Technické → Systémové parametry
-`elite_imi_jack_landing.website` = název webu (Web → Nastavení). Na ostatních webech pak /imi-jack vrátí 404.
-Bez parametru je stránka na všech webech databáze.
+Databáze obsluhuje víc webů (elite-company.cz, IMI, Jack). Web stránky se vybírá v **Web → Rozcestník IMI & Jack →
+Partner a stránka → Web**; na ostatních webech /imi-jack vrátí 404 a není v jejich sitemap. Instalace ho nastaví sama
+na web s doménou elite-company.cz (pokud v databázi je). Prázdné pole = stránka je na všech webech.
 
 ## Nasazení
 

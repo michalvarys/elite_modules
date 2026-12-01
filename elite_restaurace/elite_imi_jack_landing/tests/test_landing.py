@@ -59,8 +59,9 @@ class TestLandingPage(HttpCase):
 
     def setUp(self):
         super().setUp()
-        self.env["ir.config_parameter"].sudo().set_param("elite_imi_jack_landing.website", "")
         self.page = self.env["elite.imi.jack.page"].get_page()
+        self.website = self.env["website"].get_current_website()
+        self.page.website_id = self.website
 
     def _html(self, url="/imi-jack", headers=None):
         # A Czech visitor without a language picked before (no frontend_lang cookie).
@@ -151,5 +152,14 @@ class TestLandingPage(HttpCase):
         self.assertNotIn('class="o_ij_partner"', html)
 
     def test_other_website_gets_404(self):
-        self.env["ir.config_parameter"].sudo().set_param("elite_imi_jack_landing.website", "Nějaký jiný web")
+        self.page.website_id = self.env["website"].create({"name": "Jiný web"})
         self.assertEqual(self.url_open("/imi-jack").status_code, 404)
+        self.assertNotIn("/imi-jack", self.url_open("/sitemap.xml").text)
+
+    def test_sitemap_of_own_website(self):
+        self.assertIn("/imi-jack", self.url_open("/sitemap.xml").text)
+
+    def test_empty_website_means_all(self):
+        self.page.website_id = False
+        self.assertTrue(self.page.is_shown_on(self.env["website"].create({"name": "Jiný web"})))
+        self.assertEqual(self.url_open("/imi-jack").status_code, 200)
