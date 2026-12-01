@@ -57,6 +57,15 @@ class PosConfig(models.Model):
         return data
 
     @api.model
+    def _elite_legal_company(self, company):
+        """Company whose details head the report: the company itself, or for a branch without its own
+        company ID (IČO) the nearest parent company that has one."""
+        for candidate in company.parent_ids[::-1]:
+            if candidate.company_registry:
+                return candidate
+        return company
+
+    @api.model
     def _elite_fiscal_report(self, company, year, month, daily=False):
         """Fiscal payments of a company in a calendar month with the VAT breakdown.
 
@@ -141,14 +150,16 @@ class PosConfig(models.Model):
                     "rounding": currency.round(day_total - day_base - day_tax),
                     "total": day_total,
                 })
+        legal = self._elite_legal_company(company)
         return {
-            "company": company.name,
+            "company": legal.name,
+            "branch": company.name if legal != company else "",
             "address": [line for line in (
-                company.street, company.street2,
-                " ".join(part for part in (company.zip, company.city) if part),
+                legal.street, legal.street2,
+                " ".join(part for part in (legal.zip, legal.city) if part),
             ) if line],
-            "company_registry": company.company_registry or "",
-            "vat_number": company.vat or "",
+            "company_registry": legal.company_registry or "",
+            "vat_number": legal.vat or "",
             "year": year,
             "month": month,
             "month_name": "%s %s" % (MONTHS[month - 1], year),

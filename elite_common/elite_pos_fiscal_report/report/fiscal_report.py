@@ -17,11 +17,12 @@ class ReportFiscal(models.AbstractModel):
             report = self.env["pos.config"].sudo()._elite_fiscal_report(
                 wizard.company_id, wizard.year, wizard.month, daily=wizard.daily)
             report["currency"] = wizard.company_id.currency_id
+            report["legal_company"] = self.env["pos.config"]._elite_legal_company(wizard.company_id).sudo()
             report["day_rounding"] = any(day["rounding"] for day in report["days"])
             reports.append(report)
         # the company header of the layout must fit above the report: the paper format of the
         # company unless its logo and details need more room (see _elite_header_mm)
-        header = max([self._elite_header_mm(wizard.company_id) or 0 for wizard in wizards] or [0])
+        header = max([self._elite_header_mm(report["legal_company"]) or 0 for report in reports] or [0])
         return {
             "data_report_margin_top": header or None,
             "data_report_header_spacing": header or None,

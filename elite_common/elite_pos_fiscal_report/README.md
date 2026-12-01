@@ -52,6 +52,10 @@ a řádek „Prodejní systém Varyshop POS - varyshop.cz/pos - info@varyshop.cz
 Varyshop LLC - B20250061914“. Údaje firmy (adresa, IČO, DIČ) jsou v hlavičce rozvržení; když se hlavička
 nevejde do horního okraje formátu papíru, zmenšete logo nebo zvětšete horní okraj.
 
+**Pobočka bez IČO:** když firma pokladny nemá vyplněné IČO a je pobočkou jiné firmy, report (PDF i účtenka)
+uvede údaje nejbližší mateřské firmy s IČO (název, adresa, IČO, DIČ, u PDF i její vzhled dokumentů) a pod
+ně „Provozovna: název pobočky“. Pobočka s vlastním IČO je na reportu sama za sebe.
+
 **Kompletní report** (zaškrtávátko v backendu i v pokladně): pod souhrn přidá dny měsíce, ve kterých se
 prodávalo (dny bez prodeje vynechá), s počtem účtenek, rozpisem DPH podle sazeb měsíce a částkou s daní.
 

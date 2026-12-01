@@ -11,6 +11,7 @@
                 <div t-foreach="d.address" t-as="line" t-key="line_index" t-esc="line"/>
                 <div t-if="d.company_registry">IČO: <t t-esc="d.company_registry"/></div>
                 <div t-if="d.vat_number">DIČ: <t t-esc="d.vat_number"/></div>
+                <div t-if="d.branch">Provozovna: <t t-esc="d.branch"/></div>
             </div>
             <hr/>
 
