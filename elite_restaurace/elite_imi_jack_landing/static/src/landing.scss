@@ -430,11 +430,6 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     object-fit: contain;
 }
 
-// Space for the medallion so it never covers text of the cards.
-.o_ij_cards_partner {
-    .o_ij_card:first-child .o_ij_card_copy { padding-bottom: 76px; }
-    .o_ij_card:nth-child(2) .o_ij_card_copy { padding-top: 76px; }
-}
 
 .o_ij_foot {
     padding: 20px 24px 28px;
@@ -446,11 +441,6 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 @media (min-width: 768px) {
     .o_ij_cards {
         grid-template-columns: 1fr 1fr;
-    }
-
-    .o_ij_cards_partner {
-        .o_ij_card:first-child .o_ij_card_copy { padding: 32px 124px 32px 24px; }
-        .o_ij_card:nth-child(2) .o_ij_card_copy { padding: 32px 24px 32px 124px; }
     }
 }
 
@@ -473,6 +463,9 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     .o_ij_lang { min-width: 40px; }
     .o_ij_main { padding: 12px; gap: 12px; }
     .o_ij_cards { gap: 12px; }
+
+    // Stacked cards: the medallion sits in a wider gap, so it barely touches the cards and moves nothing inside them.
+    .o_ij_cards_partner { gap: 64px; }
 
     .o_ij_slide { height: 400px; }
 
