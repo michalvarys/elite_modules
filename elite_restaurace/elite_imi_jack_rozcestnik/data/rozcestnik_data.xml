@@ -1,21 +1,24 @@
 <?xml version="1.0" encoding="utf-8"?>
 <odoo>
-    <!-- Výchozí obsah podle schváleného návrhu. noupdate: co správce v Odoo změní, upgrade modulu nepřepíše. -->
+    <!-- Výchozí obsah podle schváleného návrhu. Texty jsou tady anglicky (zdrojový jazyk Odoo),
+         čeština, němčina a ruština jsou v i18n/*.po.
+         noupdate: co správce v Odoo změní, upgrade modulu nepřepíše. -->
     <data noupdate="1">
         <record id="page_main" model="elite.imi.jack.page">
             <field name="name">IMI &amp; JACK</field>
-            <field name="header_note">Vyberte si restauraci</field>
-            <field name="footer_text">Zeyerova 952/1, Karlovy Vary · otevřeno denně</field>
+            <field name="footer_text">Zeyerova 952/1, Karlovy Vary · open daily</field>
+            <field name="partner_label">Partner</field>
             <field name="partner_name">Coca-Cola</field>
         </record>
 
         <record id="restaurant_imi" model="elite.imi.jack.restaurant">
             <field name="name">IMI</field>
             <field name="sequence">10</field>
-            <field name="url">https://www.imi-restaurant.cz/</field>
+            <field name="url">https://www.imi-restaurant.cz/en</field>
+            <field name="menu_url">https://www.imi-restaurant.cz/web/content/8377</field>
             <field name="tagline">Asia · Sushi · Restaurant</field>
-            <field name="hours">Po až Čt 11 až 22 · Pá 11 až 23 · So 12 až 23 · Ne 12 až 22</field>
-            <field name="button_label">Navštívit web IMI</field>
+            <field name="hours">Mon–Thu 11–22 · Fri 11–23 · Sat 12–23 · Sun 12–22</field>
+            <field name="button_label">Visit IMI website</field>
             <field name="accent_color">#C8E85E</field>
             <field name="button_color">#C8E85E</field>
             <field name="button_text_color">#0A0A0A</field>
@@ -26,10 +29,11 @@
         <record id="restaurant_jack" model="elite.imi.jack.restaurant">
             <field name="name">JACK</field>
             <field name="sequence">20</field>
-            <field name="url">https://www.jackgrillbar.cz/</field>
-            <field name="tagline">Steaky · Burgery · Whiskey bar</field>
-            <field name="hours">Po až Čt 11 až 22 · Pá 11 až 24 · So 12 až 24 · Ne 12 až 22</field>
-            <field name="button_label">Navštívit web Jack</field>
+            <field name="url">https://www.jackgrillbar.cz/en</field>
+            <field name="menu_url">https://www.jackgrillbar.cz/web/content/4721</field>
+            <field name="tagline">Steaks · Burgers · Whiskey bar</field>
+            <field name="hours">Mon–Thu 11–22 · Fri 11–24 · Sat 12–24 · Sun 12–22</field>
+            <field name="button_label">Visit Jack website</field>
             <field name="accent_color">#FF7A5C</field>
             <field name="button_color">#CE0900</field>
             <field name="button_text_color">#FFFFFF</field>
@@ -41,10 +45,10 @@
             <field name="name">Elite Arena</field>
             <field name="sequence">10</field>
             <field name="url">https://www.elite-arena.cz/</field>
-            <field name="eyebrow">Herní aréna v Karlových Varech</field>
-            <field name="headline">Kde výkon potkává zážitek.</field>
-            <field name="text">PC od 75 Kč za hodinu. PS5. SIM racing. Hybešova 18.</field>
-            <field name="button_label">Rezervovat místo</field>
+            <field name="eyebrow">Gaming arena in Karlovy Vary</field>
+            <field name="headline">Where performance meets experience.</field>
+            <field name="text">PCs from CZK 75 per hour. PS5. SIM racing. Hybešova 18.</field>
+            <field name="button_label">Book a seat</field>
             <field name="background_color">#0B0B0C</field>
             <field name="accent_color">#F4C430</field>
             <field name="button_text_color">#0B0B0C</field>
@@ -56,9 +60,9 @@
             <field name="sequence">20</field>
             <field name="url">https://www.elite-trafika.cz/</field>
             <field name="eyebrow">Elite Trafika · Hybešova 16</field>
-            <field name="headline">Jak když tě trefí na bradu.</field>
-            <field name="text">Osobní poradenství a výběr přímo na prodejně.</field>
-            <field name="button_label">Doraž na prodejnu</field>
+            <field name="headline">Like a punch to the chin.</field>
+            <field name="text">Personal advice and selection right in the store.</field>
+            <field name="button_label">Come to the store</field>
             <field name="background_color">#050805</field>
             <field name="accent_color">#9BE22D</field>
             <field name="button_text_color">#0B1405</field>

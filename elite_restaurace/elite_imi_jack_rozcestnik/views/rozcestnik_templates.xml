@@ -7,20 +7,40 @@
             <t t-set="no_footer" t-value="True"/>
             <t t-set="pageName" t-value="'imi-jack'"/>
             <t t-set="additional_title">IMI &amp; Jack Grill Bar · Karlovy Vary</t>
-            <t t-set="meta_description">IMI Asia Sushi Restaurant a Jack Grill Bar v Karlových Varech. Vyberte si restauraci a podívejte se na menu.</t>
+            <t t-set="meta_description">IMI Asia Sushi Restaurant and Jack Grill Bar in Karlovy Vary. Choose a restaurant and see the menu.</t>
             <t t-set="head">
                 <link rel="preconnect" href="https://fonts.googleapis.com"/>
                 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap"/>
+                <!-- Barlow nemá azbuku; v ruštině ji doplní Roboto Condensed. -->
+                <link t-if="ij_lang == 'ru'" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&amp;display=swap"/>
+                <link t-foreach="ij_langs" t-as="lg" rel="alternate" t-att-hreflang="lg['hreflang']" t-att-href="lg['abs_url']"/>
             </t>
             <div id="wrap" class="o_ij">
                 <header class="o_ij_head">
                     <p class="o_ij_brand" t-out="ij_page.name"/>
-                    <p class="o_ij_note" t-if="ij_page.header_note" t-out="ij_page.header_note"/>
+                    <t t-set="ij_menus" t-value="ij_restaurants.filtered('menu_url')"/>
+                    <nav t-if="ij_menus" class="o_ij_menus" aria-label="Menus">
+                        <a t-foreach="ij_menus" t-as="rest" class="o_ij_menu" t-att-href="rest.menu_url"
+                           target="_blank" rel="noopener"
+                           t-attf-style="--ij-btn: #{rest.button_color}; --ij-on-btn: #{rest.button_text_color}">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 12h7M9 16h7"/></svg>
+                            <span class="o_ij_menu_word">Menu</span>
+                            <span class="o_ij_menu_name" t-out="rest.name"/>
+                        </a>
+                    </nav>
+                    <nav t-if="len(ij_langs) &gt; 1" class="o_ij_langs" aria-label="Language">
+                        <a t-foreach="ij_langs" t-as="lg" t-att-href="lg['url']" t-att-hreflang="lg['hreflang']"
+                           t-att-lang="lg['hreflang']" t-att-title="lg['name']"
+                           t-attf-class="o_ij_lang #{'is-active' if lg['code'] == ij_lang else ''}"
+                           t-att-aria-current="'true' if lg['code'] == ij_lang else None">
+                            <span t-out="lg['code'].upper()"/>
+                        </a>
+                    </nav>
                 </header>
 
                 <main class="o_ij_main">
                     <section t-if="ij_banners" class="o_ij_banners" aria-roledescription="carousel"
-                             aria-label="Novinky z našich provozoven"
+                             aria-label="News from our venues"
                              t-att-data-interval="ij_page.banner_interval">
                         <div class="o_ij_slides">
                             <t t-foreach="ij_banners" t-as="banner">
@@ -28,7 +48,7 @@
                                 <a t-att-href="banner.url or None"
                                    t-attf-class="o_ij_slide #{'is-active' if banner_first else ''} #{'o_ij_slide_text' if banner.has_text else 'o_ij_slide_plain'}"
                                    role="group" aria-roledescription="slide"
-                                   t-att-aria-label="'%s (%s z %s)' % (banner.name, banner_index + 1, banner_size)"
+                                   t-att-aria-label="banner.name"
                                    t-att-inert="None if banner_first else 'inert'"
                                    t-attf-style="--ij-bg: #{banner.background_color}; --ij-accent: #{banner.accent_color}; --ij-on-accent: #{banner.button_text_color}">
                                     <picture t-if="banner.image" class="o_ij_slide_bg">
@@ -50,17 +70,17 @@
                             </t>
                         </div>
                         <t t-if="len(ij_banners) &gt; 1">
-                            <button type="button" class="o_ij_arrow o_ij_prev" aria-label="Předchozí banner">
+                            <button type="button" class="o_ij_arrow o_ij_prev" aria-label="Previous banner">
                                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
                             </button>
-                            <button type="button" class="o_ij_arrow o_ij_next" aria-label="Další banner">
+                            <button type="button" class="o_ij_arrow o_ij_next" aria-label="Next banner">
                                 <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
                             </button>
                             <div class="o_ij_dots">
                                 <button t-foreach="ij_banners" t-as="banner" type="button"
                                         t-attf-class="o_ij_dot #{'is-active' if banner_first else ''}"
                                         t-att-data-index="str(banner_index)"
-                                        t-att-aria-label="'Banner %s: %s' % (banner_index + 1, banner.name)"
+                                        t-att-aria-label="banner.name"
                                         t-att-aria-current="'true' if banner_first else None">
                                     <span/>
                                 </button>
@@ -76,7 +96,7 @@
                             <div class="o_ij_card_shade"/>
                             <div class="o_ij_card_copy">
                                 <img t-if="rest.logo" class="o_ij_card_logo" t-att-src="website.image_url(rest, 'logo')"
-                                     t-att-alt="'Logo %s' % rest.name"/>
+                                     t-att-alt="rest.name"/>
                                 <p class="o_ij_card_name" t-out="rest.name"/>
                                 <p class="o_ij_card_tagline" t-if="rest.tagline" t-out="rest.tagline"/>
                                 <p class="o_ij_card_hours" t-if="rest.hours" t-out="rest.hours"/>

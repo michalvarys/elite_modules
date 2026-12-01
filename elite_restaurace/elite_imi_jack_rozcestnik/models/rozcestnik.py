@@ -31,17 +31,19 @@ class EliteImiJackBanner(models.Model):
                        help="Pro vaši orientaci a jako popis obrázku pro nevidomé, když banner nemá nadpis.")
     sequence = fields.Integer("Pořadí", default=10)
     active = fields.Boolean("Zveřejněno", default=True)
-    url = fields.Char("Odkaz", help="Kam banner po kliknutí vede. Prázdné = banner nejde rozkliknout.")
+    url = fields.Char("Odkaz", translate=True,
+                      help="Kam banner po kliknutí vede. Prázdné = banner nejde rozkliknout. "
+                           "Každý jazyk může vést jinam.")
     image = fields.Image("Obrázek", max_width=2560, max_height=1440,
                          help="Pozadí banneru nebo celý hotový banner. Doporučeno 2480 × 680 px.")
     image_mobile = fields.Image("Obrázek na mobil", max_width=1440, max_height=1600,
                                 help="Nepovinné. Na úzkém displeji se ukáže místo hlavního obrázku. "
                                      "Doporučeno 800 × 860 px.")
     logo = fields.Image("Logo", max_width=1000, max_height=1000, help="Nepovinné. Ukáže se vpravo, na mobilu nahoře.")
-    eyebrow = fields.Char("Nadtitulek", help="Malý text nad nadpisem, např. Herní aréna v Karlových Varech.")
-    headline = fields.Char("Nadpis")
-    text = fields.Char("Text")
-    button_label = fields.Char("Text tlačítka")
+    eyebrow = fields.Char("Nadtitulek", translate=True, help="Malý text nad nadpisem, např. Herní aréna v Karlových Varech.")
+    headline = fields.Char("Nadpis", translate=True)
+    text = fields.Char("Text", translate=True)
+    button_label = fields.Char("Text tlačítka", translate=True)
     background_color = fields.Char("Barva pozadí", default="#0B0B0C", required=True)
     accent_color = fields.Char("Barva zvýraznění", default="#C8E85E", required=True,
                                help="Barva nadtitulku, tlačítka a rámečku.")
@@ -66,19 +68,22 @@ class EliteImiJackRestaurant(models.Model):
     name = fields.Char("Název", required=True, help="Velký nápis na kartě, např. IMI.")
     sequence = fields.Integer("Pořadí", default=10)
     active = fields.Boolean("Zveřejněno", default=True)
-    url = fields.Char("Odkaz", required=True, help="Web restaurace, kam karta vede.")
-    tagline = fields.Char("Podtitulek", help="Např. Asia · Sushi · Restaurant.")
-    hours = fields.Char("Otevírací doba")
-    button_label = fields.Char("Text tlačítka", default="Navštívit web")
+    url = fields.Char("Odkaz", required=True, translate=True,
+                      help="Web restaurace, kam karta vede; pro každý jazyk jeho verze webu.")
+    menu_url = fields.Char("Jídelní lístek", translate=True,
+                           help="Odkaz na lístek (PDF) pro tlačítko v horní liště. Prázdné = tlačítko se nezobrazí.")
+    tagline = fields.Char("Podtitulek", translate=True, help="Např. Asia · Sushi · Restaurant.")
+    hours = fields.Char("Otevírací doba", translate=True)
+    button_label = fields.Char("Text tlačítka", translate=True)
     photo = fields.Image("Fotka na pozadí", max_width=1920, max_height=1920)
     logo = fields.Image("Logo", max_width=512, max_height=512)
     accent_color = fields.Char("Barva podtitulku", default="#C8E85E", required=True)
     button_color = fields.Char("Barva tlačítka", default="#C8E85E", required=True)
     button_text_color = fields.Char("Barva textu tlačítka", default="#0A0A0A", required=True)
 
-    @api.constrains("accent_color", "button_color", "button_text_color", "url")
+    @api.constrains("accent_color", "button_color", "button_text_color", "url", "menu_url")
     def _check_values(self):
-        _check(self, ("accent_color", "button_color", "button_text_color"), ("url",))
+        _check(self, ("accent_color", "button_color", "button_text_color"), ("url", "menu_url"))
 
 
 class EliteImiJackPage(models.Model):
@@ -86,17 +91,16 @@ class EliteImiJackPage(models.Model):
     _description = "Nastavení rozcestníku IMI & Jack"
 
     name = fields.Char("Nadpis v záhlaví", required=True, default="IMI & JACK")
-    header_note = fields.Char("Text v záhlaví vpravo", default="Vyberte si restauraci")
-    footer_text = fields.Char("Text v patičce")
+    footer_text = fields.Char("Text v patičce", translate=True)
     banner_interval = fields.Integer("Střídání bannerů (s)", default=5, required=True)
 
     partner_active = fields.Boolean("Ukázat partnera", default=True)
-    partner_label = fields.Char("Nadpis nad logem", default="Partner")
+    partner_label = fields.Char("Nadpis nad logem", default="Partner", translate=True)
     partner_name = fields.Char("Název partnera", required=True, default="Coca-Cola",
                                help="Ukáže se, dokud není nahrané logo, a jako popis loga pro nevidomé.")
     partner_logo = fields.Image("Logo partnera", max_width=1000, max_height=1000,
                                 help="Nejlépe PNG s průhledným pozadím, na šířku.")
-    partner_url = fields.Char("Odkaz partnera", help="Stránka, kterou dodá partner. Prázdné = logo nejde rozkliknout.")
+    partner_url = fields.Char("Odkaz partnera", translate=True, help="Stránka, kterou dodá partner. Prázdné = logo nejde rozkliknout.")
     partner_background = fields.Char("Barva pozadí medailonu", default="#0A0A0A", required=True)
     partner_border = fields.Char("Barva rámečku medailonu", default="#C9A44C", required=True)
 

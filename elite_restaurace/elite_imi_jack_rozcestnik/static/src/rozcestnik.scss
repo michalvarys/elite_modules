@@ -3,7 +3,7 @@ $ij-ink: #0A0A0A;
 $ij-paper: #F6F2E7;
 $ij-muted: #C9C3B8;
 $ij-line: #222222;
-$ij-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
+$ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
 .o_ij {
     min-height: 100vh;
@@ -11,7 +11,7 @@ $ij-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     flex-direction: column;
     background: $ij-ink;
     color: $ij-paper;
-    font-family: 'Barlow', system-ui, sans-serif;
+    font-family: 'Barlow', 'Roboto Condensed', system-ui, sans-serif;
 
     p { margin: 0; }
     a { text-decoration: none; color: inherit; }
@@ -26,8 +26,8 @@ $ij-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
-    gap: 8px;
-    padding: 18px 24px;
+    gap: 12px 16px;
+    padding: 14px 24px;
     border-bottom: 1px solid $ij-line;
 }
 
@@ -38,11 +38,70 @@ $ij-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
     letter-spacing: 0.3em;
 }
 
-.o_ij_note {
-    font-size: 14px;
+.o_ij_brand { margin-right: auto; }
+
+// Jídelní lístky v horní liště
+.o_ij_menus {
+    display: flex;
+    gap: 8px;
+}
+
+.o_ij_menu {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 44px;
+    padding: 0 16px;
+    box-sizing: border-box;
+    border-radius: 999px;
+    background: var(--ij-btn);
+    color: var(--ij-on-btn) !important;
+    font-weight: 600;
+    font-size: 15px;
+    white-space: nowrap;
+    transition: filter 0.2s ease;
+
+    &:hover { filter: brightness(1.1); }
+
+    svg {
+        width: 18px;
+        height: 18px;
+        flex: none;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+.o_ij_menu_name { font-weight: 800; }
+
+// Přepínač jazyků
+.o_ij_langs {
+    display: flex;
+    border: 1px solid #3A3A36;
+    border-radius: 999px;
+    overflow: hidden;
+}
+
+.o_ij_lang {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 44px;
+    min-height: 44px;
+    font-size: 13px;
+    font-weight: 600;
     letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: #A8A29A;
+    color: #A8A29A !important;
+
+    &:hover { color: $ij-paper !important; }
+
+    &.is-active {
+        background: $ij-paper;
+        color: $ij-ink !important;
+    }
 }
 
 .o_ij_main {
@@ -396,7 +455,22 @@ $ij-display: 'Barlow Condensed', 'Arial Narrow', sans-serif;
 }
 
 @media (max-width: 640px) {
-    .o_ij_head { padding: 14px 16px; }
+    .o_ij_head { padding: 12px; gap: 10px; }
+
+    // Lístky na samostatný řádek přes celou šířku, jazyky zůstanou vedle názvu.
+    .o_ij_menus {
+        order: 3;
+        width: 100%;
+
+        .o_ij_menu {
+            flex: 1;
+            justify-content: center;
+            padding: 0 10px;
+            font-size: 14px;
+        }
+    }
+
+    .o_ij_lang { min-width: 40px; }
     .o_ij_main { padding: 12px; gap: 12px; }
     .o_ij_cards { gap: 12px; }
 

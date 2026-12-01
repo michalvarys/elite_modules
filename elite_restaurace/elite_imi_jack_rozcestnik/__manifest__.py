@@ -1,6 +1,6 @@
 {
     "name": "Rozcestník IMI & Jack",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Website",
     "summary": "Stránka /imi-jack: bannery nahoře, karty IMI a Jack Grill Bar a mezi nimi logo partnera (Coca-Cola).",
     "description": """
@@ -9,7 +9,8 @@ Rozcestník IMI & Jack
 
 Jedna stránka na /imi-jack, kterou si host otevře z QR kódu u stolu: nahoře se střídají bannery,
 pod nimi vede karta IMI na imi-restaurant.cz a karta Jack na jackgrillbar.cz a mezi kartami je
-medailon partnera s logem a odkazem. Bannery, karty i partnera mění správce webu v Odoo,
+medailon partnera s logem a odkazem. V horní liště jsou jídelní lístky obou restaurací
+a přepínač jazyků (cs, en, de, ru). Bannery, karty i partnera mění správce webu v Odoo,
 bez zásahu do kódu. Popis je v README.md.
 """,
     "author": "Michal Varys",
