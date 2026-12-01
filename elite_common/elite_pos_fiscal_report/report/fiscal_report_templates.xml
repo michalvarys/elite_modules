@@ -24,6 +24,7 @@
     <template id="report_fiscal_document">
             <t t-set="o" t-value="docs[r_index]"/>
             <t t-set="money" t-value="{'widget': 'monetary', 'display_currency': r['currency']}"/>
+            <t t-set="company" t-value="r['legal_company']"/>
             <t t-call="web.external_layout">
                 <div class="page o_elite_fiscal_report">
                     <style>
@@ -40,6 +41,7 @@
                     </style>
                     <div class="o_elite_title">
                         <h2>Report prodejů – <t t-esc="r['month_name']"/></h2>
+                        <div t-if="r['branch']">Provozovna: <t t-esc="r['branch']"/></div>
                     </div>
 
                     <h5>Rozpis DPH</h5>
