@@ -41,7 +41,8 @@ class EliteRestaurantPosSetup(models.AbstractModel):
         config: module (the restaurant module, holds zbozi.csv), company, parent (name of the company the
         restaurant is a branch of, or False), pos_name, code (short code for the warehouse and journals),
         floor (name of the dining room), tables (number of tables created with the till); or floors = True
-        for the floors, tables and floor plans of floors.json in the restaurant module.
+        for the floors, tables and floor plans of floors.json in the restaurant module; notes (names of the
+        predefined order line notes offered by the till).
 
         Only adds what is missing: values the companies already have (chart of accounts, price settings,
         warehouse, journals, an existing till) are left as they are; other companies are not touched."""
@@ -158,7 +159,7 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             self.env["account.chart.template"].sudo().try_loading(CHART, target, install_demo=False)
 
     def _ensure_products(self, module, company):
-        """Company and VAT of the menu items: food 12 %, alcohol 21 %, non-alcoholic drinks by
+        """Company and VAT of the menu items: food 12 %, alcohol and other goods 21 %, non-alcoholic drinks by
         soft_drink_rate(). Rates follow zbozi.csv on every module update."""
         root = company.root_id
         tag = self.env.ref("%s.tag_soft_drink" % MODULE)
@@ -185,9 +186,10 @@ class EliteRestaurantPosSetup(models.AbstractModel):
         floors, new_floors = self._floors(module, config, pos_name)
         till = self.env.ref("%s.pos_config" % module, raise_if_not_found=False)
         if till:
-            # the till's settings belong to the staff now; only floors added to floors.json are added to it
+            # the till's settings belong to the staff now; only what the module adds later is added to it
             if new_floors:
                 till.sudo().floor_ids = [(4, floor.id) for floor in new_floors]
+            self._link_new(module, till.sudo(), config)
             return
         code = config["code"]
         warehouse = self._warehouse(company, code, pos_name)
@@ -216,6 +218,33 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             "module_pos_restaurant": True, "floor_ids": [(6, 0, floors.ids)],
             "iface_printbill": True, "iface_splitbill": True,
             "limit_categories": True, "iface_available_categ_ids": [(6, 0, categories.ids)]})
+        self._link_new(module, self.env.ref("%s.pos_config" % module).sudo(), config)
+
+    def _link_new(self, module, till, config):
+        """Adds to the till the top till groups and the notes of the module it has not been given yet.
+        Each is given once (marked by the xml id `<module>.till_<...>`), so what the staff removes stays removed.
+        Odoo does not change the groups of a till with an open session; they wait for an update made while
+        the till is closed."""
+        IrData = self.env["ir.model.data"].sudo()
+        categories = self._module_records(module, "pos.category").filtered(lambda c: not c.parent_id)
+        notes = self.env["pos.note"].sudo()
+        for sequence, name in enumerate(config.get("notes") or [], start=1):
+            notes |= notes.search([("name", "=", name)], limit=1) or notes.create({"name": name, "sequence": sequence})
+        waiting = categories.browse()
+        for field, records in (("iface_available_categ_ids", categories), ("note_ids", notes)):
+            for record in records:
+                marker = "%s.till_%s_%d" % (module, record._table, record.id)
+                if self.env.ref(marker, raise_if_not_found=False):
+                    continue
+                if record not in till[field]:
+                    if field == "iface_available_categ_ids" and till.has_active_session:
+                        waiting |= record
+                        continue
+                    till[field] = [(4, record.id)]
+                IrData._update_xmlids([{"xml_id": marker, "record": record, "noupdate": True}])
+        if waiting:
+            _logger.warning("Elite restaurace: till %s has an open session; groups %s will be added to it by a "
+                            "module update made while it is closed", till.name, ", ".join(waiting.mapped("name")))
 
     def _warehouse(self, company, code, name):
         """The restaurant's own warehouse (each restaurant stocks its floor separately)."""

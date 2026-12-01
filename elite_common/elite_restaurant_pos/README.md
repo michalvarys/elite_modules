@@ -24,7 +24,7 @@ python3 elite_common/elite_restaurant_pos/scripts/gen_data.py elite_restaurace/e
 |---|---|
 | Firma | najde firmu podle názvu, jinak ji založí (jako pobočku, když je zadaná mateřská firma); přístup dostane admin |
 | Účetnictví | česká osnova a ceny včetně DPH, jen pokud firma ještě účetnictví nemá |
-| DPH | `jidlo` 12 %, `alkohol` 21 %, `nealko` (nápoje na místě) 21 % do 31. 12. 2026, od 1. 1. 2027 12 % (zákon č. 180/2026 Sb.) |
+| DPH | `jidlo` 12 %, `alkohol` a `ostatni` (např. IQOS) 21 %, `nealko` (nápoje na místě) 21 % do 31. 12. 2026, od 1. 1. 2027 12 % (zákon č. 180/2026 Sb.) |
 | Sklad | vlastní sklad restaurace (zkratka z `setup.xml`); `sklad = ano` mají lahve a plechovky, ostatní se neskladují |
 | Pokladna | režim restaurace: sál se stoly, tisk účtu před platbou, dělení účtu, platby Hotově a Kartou |
 
@@ -34,4 +34,9 @@ Přechod nealka na 12 % udělá naplánovaná akce „Restaurace: DPH nealko 12 
 jde mimo tyto pokladny.
 
 Pokladnu, sál a stoly modul zakládá jen jednou; další úpravy (rozmístění stolů, tiskárny do kuchyně
-a baru) se dělají v Odoo a aktualizace je nepřepíše. Zboží a skupiny se nahrávají jen při instalaci.
+a baru) se dělají v Odoo a aktualizace je nepřepíše. Aktualizace zboží a skupin jen doplní nové řádky
+z CSV, už nahrané nepřepíše.
+
+Nové hlavní skupiny a předvolené poznámky (`notes` v `setup.xml`) přidá aktualizace i do už založené
+pokladny, každou jen jednou – co obsluha z pokladny odebere, zůstane odebrané. Skupiny Odoo nedovolí
+měnit při otevřené směně; přidají se při aktualizaci se zavřenou pokladnou.

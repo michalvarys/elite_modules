@@ -3027,5 +3027,113 @@
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_sake')])]"/>
         </record>
+        <record id="product_extra_cheddar" model="product.template">
+            <field name="name">Cheddar</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">45.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">248</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_burger_omacka" model="product.template">
+            <field name="name">Burger omáčka</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">35.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">249</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_jalapenos" model="product.template">
+            <field name="name">Jalapeños</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">40.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">250</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_chilli" model="product.template">
+            <field name="name">Chilli paprička</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">25.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">251</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_caesar_omacka" model="product.template">
+            <field name="name">Caesar omáčka</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">35.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">252</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_couvert" model="product.template">
+            <field name="name">Couvert</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">100.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">253</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_obal_15" model="product.template">
+            <field name="name">Obal s sebou 15 Kč</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">15.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">254</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_obal_20" model="product.template">
+            <field name="name">Obal s sebou 20 Kč</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">20.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">255</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
+        <record id="product_extra_iqos" model="product.template">
+            <field name="name">IQOS</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">165.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">256</field>
+            <field name="categ_id" ref="product_category_extra"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_extra')])]"/>
+        </record>
     </data>
 </odoo>

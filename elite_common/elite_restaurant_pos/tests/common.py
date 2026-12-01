@@ -93,3 +93,16 @@ class RestaurantPosCase(TransactionCase):
         counts = [self.env[m].search_count([]) for m in models]
         self.setup.ensure_setup(self.SETUP)
         self.assertEqual([self.env[m].search_count([]) for m in models], counts)
+
+    def test_new_group_waits_for_closed_till(self):
+        """A till group added by a module update reaches a till with an open session on a later update."""
+        group = self.env["pos.category"].create({"name": "Nová skupina"})
+        self.env["ir.model.data"].create({"module": self.MODULE, "name": "pos_category_test_new", "model": "pos.category",
+                                          "res_id": group.id, "noupdate": True})
+        session = self.env["pos.session"].create({"config_id": self.config.id})
+        self.setup.ensure_setup(self.SETUP)
+        self.assertNotIn(group, self.config.iface_available_categ_ids)
+        session.state = "closed"
+        self.config.invalidate_recordset(["has_active_session"])
+        self.setup.ensure_setup(self.SETUP)
+        self.assertIn(group, self.config.iface_available_categ_ids)
