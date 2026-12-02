@@ -79,3 +79,17 @@ class TestFiscalClosing(TestPoSCommon):
         self.assertAlmostEqual(data["vat"][0]["tax"], 42)
         self.assertAlmostEqual(data["rounding"], 0)
         self.assertAlmostEqual(sum(c["total"] for c in data["categories"]), 242)
+
+    def test_backend_print(self):
+        action = self.pos_session.action_print_elite_fiscal_closing()
+        self.assertEqual(action["tag"], "elite_pos_closing_receipt.print")
+        self.assertTrue(action["params"]["context"]["elite_fiscal_closing"])
+        self.assertNotIn("elite_fiscal_closing", self.pos_session.action_print_elite_closing_receipt()["params"]["context"])
+
+        report = self.env["report.elite_pos_closing_receipt.report_closing_receipt"]
+        fiscal = report.with_context(elite_fiscal_closing=True)._get_report_values(self.pos_session.ids)
+        self.assertAlmostEqual(fiscal["receipts"][0][1]["total"], 242)
+        self.assertAlmostEqual(report._get_report_values(self.pos_session.ids)["receipts"][0][1]["total"], 484)
+        html = self.env["ir.actions.report"].with_context(elite_fiscal_closing=True)._render_qweb_html(
+            "elite_pos_closing_receipt.report_closing_receipt", self.pos_session.ids)[0].decode()
+        self.assertNotIn("Fiskální", html)

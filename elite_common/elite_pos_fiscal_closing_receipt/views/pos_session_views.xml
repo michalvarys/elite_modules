@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_pos_session_form_fiscal_closing" model="ir.ui.view">
+        <field name="name">pos.session.form.elite.fiscal.closing</field>
+        <field name="model">pos.session</field>
+        <field name="inherit_id" ref="elite_pos_closing_receipt.view_pos_session_form_closing_receipt"/>
+        <field name="arch" type="xml">
+            <xpath expr="//button[@name='action_print_elite_closing_receipt']" position="after">
+                <button name="action_print_elite_fiscal_closing" type="object"
+                        string="Vytisknout fiskální uzávěrku" icon="fa-print"
+                        invisible="state == 'opening_control'"/>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
