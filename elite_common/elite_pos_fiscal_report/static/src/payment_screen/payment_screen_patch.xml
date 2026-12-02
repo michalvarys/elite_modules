@@ -3,17 +3,33 @@
 
     <t t-name="point_of_sale.PaymentScreenMethods" t-inherit="point_of_sale.PaymentScreenMethods" t-inherit-mode="extension">
         <xpath expr="//div[hasclass('paymentmethods')]" position="before">
-            <div t-if="eliteHasNonfiscal" class="elite-fiscal-switch form-check form-switch d-flex align-items-center gap-3 mb-2 p-2 ps-2">
-                <input id="elite_fiscal_switch" type="checkbox" role="switch" class="form-check-input ms-0 mt-0"
+            <div t-if="eliteHasNonfiscal" class="elite-fiscal-switch form-check form-switch d-flex align-items-center mb-2 p-2 ps-2">
+                <input type="checkbox" role="switch" class="form-check-input ms-0 mt-0"
+                       t-att-aria-label="eliteFiscal.on ? 'Fiskální' : 'Nefiskální'"
                        t-att-checked="eliteFiscal.on" t-on-change="eliteToggleFiscal"/>
-                <label for="elite_fiscal_switch" class="form-check-label">
-                    <t t-if="eliteFiscal.on">Fiskální</t>
-                    <t t-else="">Nefiskální (interní)</t>
-                </label>
             </div>
         </xpath>
         <xpath expr="//t[@t-foreach='payment_methods_from_config']" position="attributes">
             <attribute name="t-foreach">elitePaymentMethods</attribute>
+        </xpath>
+    </t>
+
+    <t t-name="elite_pos_fiscal_report.FiscalRatio">
+        <div t-if="eliteHasNonfiscal and eliteRatioPercent" class="elite-fiscal-ratio text-muted"
+             t-att-title="'Fiskální ' + env.utils.formatCurrency(eliteRatio.fiscal) + ' / nefiskální ' + env.utils.formatCurrency(eliteRatio.nonfiscal)">
+            <t t-esc="eliteRatioPercent.fiscal"/> % / <t t-esc="eliteRatioPercent.nonfiscal"/> %
+        </div>
+    </t>
+
+    <t t-name="point_of_sale.PaymentScreen" t-inherit="point_of_sale.PaymentScreen" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('payment-summary')]" position="attributes">
+            <attribute name="class" add="position-relative" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('payment-summary')]" position="inside">
+            <t t-call="elite_pos_fiscal_report.FiscalRatio"/>
+        </xpath>
+        <xpath expr="//div[contains(@t-attf-class, 'switchpane')]" position="before">
+            <t t-call="elite_pos_fiscal_report.FiscalRatio"/>
         </xpath>
     </t>
 
