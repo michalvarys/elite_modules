@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates id="template" xml:space="preserve">
+
+    <t t-name="elite_pos_fiscal_closing_receipt.FiscalClosingDialog">
+        <Dialog title="'Uzávěrka – fiskální platby'" size="'md'">
+            <div t-if="state.error" class="alert alert-danger mb-0">
+                Data uzávěrky se nepodařilo načíst ze serveru: <t t-esc="state.error"/>
+            </div>
+            <div t-elif="state.data" class="elite-fiscal-closing__preview">
+                <EliteClosingReceipt t-props="receiptProps"/>
+            </div>
+            <t t-set-slot="footer">
+                <button class="btn btn-primary btn-lg" t-att-disabled="state.busy or !state.data" t-on-click="print">
+                    <i class="fa fa-print me-1" role="img"/>
+                    <t t-if="state.busy">Tisknu…</t>
+                    <t t-else="">Vytisknout</t>
+                </button>
+                <button class="btn btn-secondary btn-lg" t-on-click="props.close">Zavřít</button>
+                <label class="d-flex align-items-center gap-2 ms-auto">
+                    <input type="checkbox" class="form-check-input mt-0" t-model="state.withProducts"/>
+                    <span>Vypsat i jednotlivé zboží</span>
+                </label>
+            </t>
+        </Dialog>
+    </t>
+
+    <!-- The fiscal closing names itself under the title. -->
+    <t t-name="elite_pos_closing_receipt.ClosingReceipt" t-inherit="elite_pos_closing_receipt.ClosingReceipt" t-inherit-mode="extension">
+        <xpath expr="//div[hasclass('elite-closing-receipt__title')]" position="after">
+            <div t-if="d.fiscal">Fiskální platby</div>
+        </xpath>
+    </t>
+
+    <t t-name="point_of_sale.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//DropdownItem[@onSelected='() => pos.closePos()']" position="before">
+            <DropdownItem onSelected="() => this.openEliteFiscalClosing()">
+                Uzávěrka
+            </DropdownItem>
+        </xpath>
+    </t>
+
+</templates>

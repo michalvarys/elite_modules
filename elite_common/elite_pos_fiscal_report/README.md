@@ -42,6 +42,15 @@ Vpravo dole na obrazovce platby je poměr fiskálních a nefiskálních plateb z
 otevřené směny v procentech, např. „82 % / 18 %“ (fiskální / nefiskální). Po podržení myši ukáže
 i částky. Načte se při každém otevření obrazovky platby; dokud se v směně nic nezaplatilo, není vidět.
 
+## Zavírání pokladny
+
+Okno **Zavřít pokladnu** ukazuje fiskální způsob platby a jeho nefiskální alternativu jako jeden
+řádek (s názvem fiskálního), např. Kartou = Kartou + Kartou interní. U hotovosti počítá s hotovostí
+fiskální i nefiskální, protože je v jedné kase: obsluha napočítá celou kasu. Nefiskální hotovost se
+zaúčtuje do svého deníku tak, jak byla zaplacena, a případný rozdíl při počítání jde na fiskální
+hotovost. Uzávěrku jen s fiskálními platbami tiskne položka menu Uzávěrka (modul
+`elite_pos_fiscal_closing_receipt`).
+
 ## Měsíční report pro účetní
 
 V menu pokladny (☰) je **Měsíční report pro účetní**. Vyberte měsíc (předvybraný je minulý) a vytiskněte
