@@ -2,7 +2,7 @@
 
 import { PaymentScreen } from "@point_of_sale/app/screens/payment_screen/payment_screen";
 import { patch } from "@web/core/utils/patch";
-import { useState } from "@odoo/owl";
+import { onMounted, useState } from "@odoo/owl";
 
 // Payment lines already sent to a terminal keep their payment method.
 const LOCKED_STATUS = ["waiting", "waitingCard", "waitingCapture", "done", "reversing", "reversed"];
@@ -14,6 +14,31 @@ patch(PaymentScreen.prototype, {
         this.eliteFiscal = useState({
             on: !this.currentOrder.payment_ids.some((line) => alternatives.has(line.payment_method_id?.id)),
         });
+        this.eliteRatio = useState({ fiscal: 0, nonfiscal: 0 });
+        onMounted(() => this.eliteLoadRatio());
+    },
+
+    /** Fiscal / non-fiscal payments of the session's paid orders; a failed call keeps the screen usable. */
+    async eliteLoadRatio() {
+        try {
+            const ratio = await this.pos.data.call("pos.session", "get_elite_fiscal_ratio", [
+                this.pos.session.id,
+            ]);
+            Object.assign(this.eliteRatio, ratio);
+        } catch {
+            // offline: no ratio shown
+        }
+    },
+
+    /** Shares in whole percent, or null before anything is paid. */
+    get eliteRatioPercent() {
+        const { fiscal, nonfiscal } = this.eliteRatio;
+        const total = Math.abs(fiscal) + Math.abs(nonfiscal);
+        if (!total) {
+            return null;
+        }
+        const fiscalPercent = Math.round((Math.abs(fiscal) / total) * 100);
+        return { fiscal: fiscalPercent, nonfiscal: 100 - fiscalPercent };
     },
 
     /** Ids of the non-fiscal alternatives of the till's payment methods. */

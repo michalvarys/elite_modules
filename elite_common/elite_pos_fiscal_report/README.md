@@ -28,15 +28,19 @@ s evidencí v EET. Nefiskální alternativa proto musí mít vypnuté i Evidovat
 
 ## Přepínač na obrazovce platby
 
-Má-li některý způsob platby pokladny nefiskální alternativu, je nad způsoby platby přepínač **Fiskální**.
+Má-li některý způsob platby pokladny nefiskální alternativu, je nad způsoby platby přepínač Fiskální (bez popisku).
 
 - **Zapnutý** (výchozí u každé nové objednávky): pokladna nabízí všechny způsoby platby kromě
   nefiskálních alternativ.
-- **Vypnutý** („Nefiskální (interní)“): nabízí nefiskální alternativy a ostatní nefiskální způsoby
+- **Vypnutý**: nabízí nefiskální alternativy a ostatní nefiskální způsoby
   platby, které nejsou alternativou (např. účet zákazníka) – ty se nabízejí v obou režimech.
 
 Už zadané platby se při přepnutí převedou na protějšek (Kartou ↔ Kartou interní). Platby odeslané
 do platebního terminálu zůstávají, jak jsou.
+
+Vpravo dole na obrazovce platby je poměr fiskálních a nefiskálních plateb zaplacených účtenek
+otevřené směny v procentech, např. „82 % / 18 %“ (fiskální / nefiskální). Po podržení myši ukáže
+i částky. Načte se při každém otevření obrazovky platby; dokud se v směně nic nezaplatilo, není vidět.
 
 ## Měsíční report pro účetní
 

@@ -59,6 +59,11 @@ class TestFiscalReport(TestPoSCommon):
         self.assertAlmostEqual(data["rounding"], 0)
         self.assertEqual(data["orders"], 4)
 
+    def test_session_ratio(self):
+        ratio = self.env["pos.session"].get_elite_fiscal_ratio(self.config.current_session_id.id)
+        # fiscal: 121 + 110 + 121 - 121 refund; non-fiscal: 231 + 121
+        self.assertEqual(ratio, {"fiscal": 231.0, "nonfiscal": 352.0})
+
     def test_payments_exclude_internal(self):
         data = self.report()
         payments = {row["name"]: row["total"] for row in data["payments"]}
