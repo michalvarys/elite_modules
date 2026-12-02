@@ -38,6 +38,14 @@
                         .o_elite_fiscal_report .num { text-align: right; white-space: nowrap; }
                         .o_elite_fiscal_report .o_elite_days { font-size: 0.85em; }
                         .o_elite_fiscal_report .o_elite_days tr { page-break-inside: avoid; }
+                        .o_elite_fiscal_report .o_elite_day { page-break-inside: avoid; margin-top: 6px; }
+                        .o_elite_fiscal_report .o_elite_day_head td { background: #e9ecef; font-weight: bold; padding-top: 8px; }
+                        .o_elite_fiscal_report .o_elite_method_head td { background: #f6f7f8; font-style: italic; font-weight: bold; }
+                        .o_elite_fiscal_report .o_elite_indent { padding-left: 18px !important; }
+                        .o_elite_fiscal_report .o_elite_method_total td { font-weight: bold; border-top: 1px solid #dee2e6; }
+                        .o_elite_fiscal_report .o_elite_day_total td { font-weight: bold; border-top: 2px solid #495057; border-bottom: 2px solid #495057; }
+                        .o_elite_fiscal_report .o_elite_month_total td { font-weight: bold; font-size: 1.1em; border-top: 3px double #212529; padding-top: 8px; }
+                        .o_elite_fiscal_report .o_elite_muted { font-weight: normal; color: #6c757d; }
                     </style>
                     <div class="o_elite_title">
                         <h2>Report prodejů – <t t-esc="r['month_name']"/></h2>
@@ -102,47 +110,65 @@
                     </div>
 
                     <t t-if="r['daily']">
-                        <h5 class="mt-4">Po dnech</h5>
-                        <table class="table table-sm table-borderless o_main_table o_elite_days">
+                        <h5 class="mt-4">Po dnech podle způsobu platby</h5>
+                        <table class="table table-sm table-borderless o_main_table o_elite_days mb-0">
+                            <colgroup><col style="width: 34%"/><col style="width: 22%"/><col style="width: 22%"/><col style="width: 22%"/></colgroup>
                             <thead>
                                 <tr>
-                                    <th rowspan="2">Den</th>
-                                    <th rowspan="2" class="num">Účtenek</th>
-                                    <th t-foreach="r['vat']" t-as="v" colspan="2" class="text-center">
-                                        <t t-esc="'%g' % v['rate']"/> %
-                                    </th>
-                                    <th t-if="r['day_rounding']" rowspan="2" class="num">Zaokr.</th>
-                                    <th rowspan="2" class="num">S daní</th>
-                                </tr>
-                                <tr>
-                                    <t t-foreach="r['vat']" t-as="v">
-                                        <th class="num">Bez daně</th>
-                                        <th class="num">Daň</th>
-                                    </t>
+                                    <th>Sazba DPH</th>
+                                    <th class="num">Bez daně</th>
+                                    <th class="num">Daň</th>
+                                    <th class="num">S daní</th>
                                 </tr>
                             </thead>
-                            <tbody>
-                                <tr t-foreach="r['days']" t-as="d">
-                                    <td t-esc="d['label']"/>
-                                    <td class="num" t-esc="d['orders']"/>
-                                    <t t-foreach="d['vat']" t-as="v">
+                        </table>
+                        <!-- one table per day, so a day is never split across pages -->
+                        <div t-foreach="r['days']" t-as="d" class="o_elite_day">
+                            <table class="table table-sm table-borderless o_elite_days mb-0">
+                                <colgroup><col style="width: 34%"/><col style="width: 22%"/><col style="width: 22%"/><col style="width: 22%"/></colgroup>
+                                <tr class="o_elite_day_head">
+                                    <td colspan="4"><t t-esc="d['label']"/>
+                                        <span class="o_elite_muted">(účtenek: <t t-esc="d['orders']"/>)</span></td>
+                                </tr>
+                                <t t-foreach="d['payments']" t-as="p">
+                                    <tr class="o_elite_method_head">
+                                        <td colspan="4" t-esc="p['name']"/>
+                                    </tr>
+                                    <tr t-foreach="p['vat']" t-as="v">
+                                        <td class="o_elite_indent"><t t-esc="'%g' % v['rate']"/> %</td>
                                         <td class="num" t-esc="v['base']" t-options="money"/>
                                         <td class="num" t-esc="v['tax']" t-options="money"/>
-                                    </t>
-                                    <td t-if="r['day_rounding']" class="num" t-esc="d['rounding']" t-options="money"/>
+                                        <td class="num" t-esc="v['total']" t-options="money"/>
+                                    </tr>
+                                    <tr t-if="p['rounding']">
+                                        <td class="o_elite_indent">Zaokrouhlení</td>
+                                        <td/>
+                                        <td/>
+                                        <td class="num" t-esc="p['rounding']" t-options="money"/>
+                                    </tr>
+                                    <tr class="o_elite_method_total">
+                                        <td class="o_elite_indent">Celkem <t t-esc="p['name']"/></td>
+                                        <td class="num" t-esc="p['base']" t-options="money"/>
+                                        <td class="num" t-esc="p['tax']" t-options="money"/>
+                                        <td class="num" t-esc="p['total']" t-options="money"/>
+                                    </tr>
+                                </t>
+                                <tr class="o_elite_day_total">
+                                    <td>Celkem <t t-esc="d['label']"/></td>
+                                    <td class="num" t-esc="d['base']" t-options="money"/>
+                                    <td class="num" t-esc="d['tax']" t-options="money"/>
                                     <td class="num" t-esc="d['total']" t-options="money"/>
                                 </tr>
-                                <tr class="fw-bold">
-                                    <td>Celkem</td>
-                                    <td class="num" t-esc="r['orders']"/>
-                                    <t t-foreach="r['vat']" t-as="v">
-                                        <td class="num" t-esc="v['base']" t-options="money"/>
-                                        <td class="num" t-esc="v['tax']" t-options="money"/>
-                                    </t>
-                                    <td t-if="r['day_rounding']" class="num" t-esc="r['rounding']" t-options="money"/>
-                                    <td class="num" t-esc="r['total']" t-options="money"/>
-                                </tr>
-                            </tbody>
+                            </table>
+                        </div>
+                        <table class="table table-sm table-borderless o_elite_days">
+                            <colgroup><col style="width: 34%"/><col style="width: 22%"/><col style="width: 22%"/><col style="width: 22%"/></colgroup>
+                            <tr class="o_elite_month_total">
+                                <td>Celkem za měsíc</td>
+                                <td class="num" t-esc="r['base']" t-options="money"/>
+                                <td class="num" t-esc="r['tax']" t-options="money"/>
+                                <td class="num" t-esc="r['total']" t-options="money"/>
+                            </tr>
                         </table>
                     </t>
                 </div>

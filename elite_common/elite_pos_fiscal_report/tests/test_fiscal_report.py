@@ -80,6 +80,13 @@ class TestFiscalReport(TestPoSCommon):
         self.assertAlmostEqual(today["total"], 231)
         self.assertEqual(today["orders"], 4)
         self.assertEqual([v["rate"] for v in today["vat"]], [10.0, 21.0])
+        # by method: cash 121 - 121 refund nets to nothing; card = order 2 + fiscal half of order 4
+        payments = {p["name"]: p for p in today["payments"]}
+        self.assertEqual(list(payments), [self.bank_pm1.name])
+        card = payments[self.bank_pm1.name]
+        self.assertAlmostEqual(card["total"], 231)
+        self.assertEqual({v["rate"]: v["total"] for v in card["vat"]}, {10.0: 110, 21.0: 121})
+        self.assertAlmostEqual(card["rounding"], 0)
         self.orders["o1"].date_order = fields.Datetime.now() - relativedelta(days=1)
         data = self.config.get_elite_fiscal_report(day.year, day.month, True)
         if day.day > 1:  # yesterday is still this month
@@ -205,7 +212,8 @@ class TestFiscalReport(TestPoSCommon):
         })
         html = self.env["ir.actions.report"]._render_qweb_html(
             "elite_pos_fiscal_report.report_fiscal", wizard.ids)[0].decode()
-        self.assertIn("Po dnech", html)
+        self.assertIn("Po dnech podle způsobu platby", html)
+        self.assertIn("Celkem %s" % self.bank_pm1.name, html)
 
     def test_backend_defaults_to_last_month(self):
         wizard = self.env["elite.pos.fiscal.report.wizard"].create({})

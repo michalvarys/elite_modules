@@ -70,7 +70,10 @@ uvede údaje nejbližší mateřské firmy s IČO (název, adresa, IČO, DIČ, u
 ně „Provozovna: název a adresa pobočky“. Pobočka s vlastním IČO je na reportu sama za sebe.
 
 **Kompletní report** (zaškrtávátko v backendu i v pokladně): pod souhrn přidá dny měsíce, ve kterých se
-prodávalo (dny bez prodeje vynechá), s počtem účtenek, rozpisem DPH podle sazeb měsíce a částkou s daní.
+prodávalo (dny bez prodeje vynechá), s počtem účtenek. Každý den je rozepsaný podle způsobu platby
+(Hotově, Kartou…): u každého sazby DPH (bez daně, daň, s daní) a „Celkem <způsob platby>“, pod tím
+„Celkem <den>“. Účtenka zaplacená více způsoby se do každého počítá podílem jeho plateb. V PDF se den
+nerozdělí na dvě stránky.
 
 Na reportu je:
 
@@ -78,7 +81,7 @@ Na reportu je:
 - **rozpis DPH podle sazeb**: bez daně, daň, s daní,
 - **celkem**: bez daně, daň, zaokrouhlení (jen když nějaké je), celkem s daní a počet účtenek,
 - fiskální platby podle způsobu platby a podle pokladny,
-- u kompletního reportu tabulka po dnech.
+- u kompletního reportu rozpis po dnech a způsobech platby.
 
 Jak se počítá:
 
