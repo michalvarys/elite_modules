@@ -18,7 +18,6 @@ class ReportFiscal(models.AbstractModel):
                 wizard.company_id, wizard.year, wizard.month, daily=wizard.daily)
             report["currency"] = wizard.company_id.currency_id
             report["legal_company"] = self.env["pos.config"]._elite_legal_company(wizard.company_id).sudo()
-            report["day_rounding"] = any(day["rounding"] for day in report["days"])
             reports.append(report)
         # the company header of the layout must fit above the report: the paper format of the
         # company unless its logo and details need more room (see _elite_header_mm)

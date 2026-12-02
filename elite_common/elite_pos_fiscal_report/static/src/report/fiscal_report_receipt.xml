@@ -76,8 +76,12 @@
                         <span><t t-esc="day.label"/> (<t t-esc="day.orders"/>)</span>
                         <span t-esc="money(day.total)"/>
                     </div>
-                    <t t-foreach="day.vat" t-as="v" t-key="v_index">
-                        <div t-if="v.total" class="elite-fiscal-report__row elite-fiscal-report__row--sub">
+                    <t t-foreach="day.payments" t-as="p" t-key="p_index">
+                        <div class="elite-fiscal-report__row elite-fiscal-report__row--indent">
+                            <span t-esc="p.name"/><span t-esc="money(p.total)"/>
+                        </div>
+                        <div t-foreach="p.vat" t-as="v" t-key="v_index"
+                             class="elite-fiscal-report__row elite-fiscal-report__row--sub elite-fiscal-report__row--indent2">
                             <span><t t-esc="rate(v.rate)"/>: <t t-esc="money(v.base)"/> + <t t-esc="money(v.tax)"/></span>
                         </div>
                     </t>

@@ -82,7 +82,8 @@ class PosConfig(models.Model):
         share. Refunds are negative orders and lower the month they were made in. The difference
         between the fiscal payments and the VAT breakdown (cash rounding) is reported separately.
         With daily, "days" lists the days of the month with sales, each with its own breakdown in
-        the rates of the month. Callers check access; this reads as the given
+        the rates of the month and split by fiscal payment method; an order paid by several methods
+        counts in each with that method's share of its payments. Callers check access; this reads as the given
         environment (sudo for the till)."""
         year, month = int(year), int(month)
         if not 1 <= month <= 12:
@@ -100,6 +101,7 @@ class PosConfig(models.Model):
         paid = defaultdict(float)
         fiscal = defaultdict(float)
         methods = defaultdict(float)
+        order_methods = defaultdict(lambda: defaultdict(float))
         tills = defaultdict(float)
         for payment in orders.payment_ids:
             order = payment.pos_order_id
@@ -107,23 +109,38 @@ class PosConfig(models.Model):
             if payment.payment_method_id.fiscal_report:
                 fiscal[order.id] += payment.amount
                 methods[payment.payment_method_id.name] += payment.amount
+                order_methods[order.id][payment.payment_method_id.name] += payment.amount
                 tills[order.config_id.name] += payment.amount
 
         rates = defaultdict(lambda: {"base": 0.0, "tax": 0.0})
         day_rates = defaultdict(lambda: defaultdict(lambda: {"base": 0.0, "tax": 0.0}))
         day_totals = defaultdict(float)
         day_orders = defaultdict(int)
+        rate_amounts = lambda: defaultdict(lambda: {"base": 0.0, "tax": 0.0})
+        day_method_rates = defaultdict(lambda: defaultdict(rate_amounts))
+        day_method_totals = defaultdict(lambda: defaultdict(float))
         fiscal_orders = orders.filtered(lambda o: not currency.is_zero(fiscal[o.id]))
         for order in fiscal_orders:
             day = pytz.utc.localize(order.date_order).astimezone(tz).date()
             day_totals[day] += fiscal[order.id]
             day_orders[day] += 1
-            share = fiscal[order.id] / paid[order.id] if not currency.is_zero(paid[order.id]) else 1.0
+            no_paid = currency.is_zero(paid[order.id])
+            share = fiscal[order.id] / paid[order.id] if not no_paid else 1.0
+            method_shares = {
+                name: (amount / paid[order.id] if not no_paid else amount / fiscal[order.id])
+                for name, amount in order_methods[order.id].items()
+            }
+            for name, amount in order_methods[order.id].items():
+                day_method_totals[day][name] += amount
             for line in order.lines:
                 for rate, base, tax in self._elite_line_vat(line):
                     for target in (rates[rate], day_rates[day][rate]):
                         target["base"] += base * share
                         target["tax"] += tax * share
+                    for name, method_share in method_shares.items():
+                        target = day_method_rates[day][name][rate]
+                        target["base"] += base * method_share
+                        target["tax"] += tax * method_share
 
         def breakdown(amounts, keep):
             result = []
@@ -148,11 +165,31 @@ class PosConfig(models.Model):
                 day_total = currency.round(day_totals.get(day, 0.0))
                 day_base = currency.round(sum(row["base"] for row in day_vat))
                 day_tax = currency.round(sum(row["tax"] for row in day_vat))
+                day_payments = []
+                for name in sorted(day_method_totals[day]):
+                    amounts = day_method_rates[day][name]
+                    keep = [rate for rate in month_rates if rate in amounts and not (
+                        currency.is_zero(amounts[rate]["base"]) and currency.is_zero(amounts[rate]["tax"]))]
+                    method_vat = breakdown(amounts, keep)
+                    method_total = currency.round(day_method_totals[day][name])
+                    if not method_vat and currency.is_zero(method_total):
+                        continue
+                    method_base = currency.round(sum(row["base"] for row in method_vat))
+                    method_tax = currency.round(sum(row["tax"] for row in method_vat))
+                    day_payments.append({
+                        "name": name,
+                        "vat": method_vat,
+                        "base": method_base,
+                        "tax": method_tax,
+                        "rounding": currency.round(method_total - method_base - method_tax),
+                        "total": method_total,
+                    })
                 days.append({
                     "date": fields.Date.to_string(day),
                     "label": "%s. %s." % (day.day, day.month),
                     "orders": day_orders[day],
                     "vat": day_vat,
+                    "payments": day_payments,
                     "base": day_base,
                     "tax": day_tax,
                     "rounding": currency.round(day_total - day_base - day_tax),
