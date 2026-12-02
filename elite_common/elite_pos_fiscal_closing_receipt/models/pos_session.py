@@ -42,6 +42,19 @@ class PosSession(models.Model):
 
     # ------------------------------------------------------------------ fiscal closing
 
+    def get_elite_closing_receipt(self):
+        """The back-office print of the fiscal closing goes through the closing receipt report,
+        asked for by the ``elite_fiscal_closing`` key in the context."""
+        if self.env.context.get("elite_fiscal_closing"):
+            return self.with_context(elite_fiscal_closing=False).get_elite_fiscal_closing()
+        return super().get_elite_closing_receipt()
+
+    def action_print_elite_fiscal_closing(self):
+        """Print the fiscal closing of these sessions through the browser's print dialog."""
+        action = self.action_print_elite_closing_receipt()
+        action["params"]["context"]["elite_fiscal_closing"] = True
+        return action
+
     def get_elite_fiscal_closing(self):
         """The closing receipt of the session with fiscal payments only: an order paid partly by a
         non-fiscal method counts with the fiscal share of its payments, as in the monthly report."""

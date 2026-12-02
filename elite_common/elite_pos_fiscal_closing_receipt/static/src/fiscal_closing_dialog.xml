@@ -24,13 +24,6 @@
         </Dialog>
     </t>
 
-    <!-- The fiscal closing names itself under the title. -->
-    <t t-name="elite_pos_closing_receipt.ClosingReceipt" t-inherit="elite_pos_closing_receipt.ClosingReceipt" t-inherit-mode="extension">
-        <xpath expr="//div[hasclass('elite-closing-receipt__title')]" position="after">
-            <div t-if="d.fiscal">Fiskální platby</div>
-        </xpath>
-    </t>
-
     <t t-name="point_of_sale.Navbar" t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
         <xpath expr="//DropdownItem[@onSelected='() => pos.closePos()']" position="before">
             <DropdownItem onSelected="() => this.openEliteFiscalClosing()">
