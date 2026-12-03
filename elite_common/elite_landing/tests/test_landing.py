@@ -168,6 +168,28 @@ class TestLandingPage(HttpCase):
         self.assertNotIn('id="top"', html)
         self.assertIn("/web/image/elite.landing/%s/partner_logo" % self.imi_jack.id, html)
 
+    def test_back_link_and_footer(self):
+        """IMI & Jack leads back to the Elite landing on its domain, in the visitor's language; both have the
+        footer of the restaurant websites."""
+        html = self._html()
+        self.assertIn('<a class="o_lp_back_link" href="%s/">' % COMPANY_DOMAIN, html)
+        self.assertIn("Zpět na rozcestník Elite", html)
+        self.assertIn("© IMI &amp; Jack · Zeyerova 952/1, Karlovy Vary", html)
+        self.assertIn('href="https://www.michalvarys.eu/chytil-jste-se-do-site"', html)
+        self.assertIn('href="https://www.varyshop.cz/jak-vypada-nas-system"', html)
+        self.assertIn("běží na", html)
+        html = self._html("/de")
+        self.assertIn('<a class="o_lp_back_link" href="%s/de">' % COMPANY_DOMAIN, html)
+        self.assertIn("läuft auf", html)
+        # The Elite landing is the top one: footer, no way back.
+        self._visit(self.company)
+        html = self._html()
+        self.assertNotIn("o_lp_back_link", html)
+        self.assertIn("© Elite · Karlovy Vary", html)
+        self.assertIn('href="https://www.varyshop.cz/jak-vypada-nas-system"', html)
+        with self.assertRaises(ValidationError):
+            self.company.parent_id = self.company
+
     def test_partner_logo_and_link(self):
         with file_open("elite_landing/static/src/img/arena-logo.png", "rb") as f:
             logo = base64.b64encode(f.read())

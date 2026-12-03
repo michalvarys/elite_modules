@@ -3,20 +3,6 @@
     <!-- Default content from the approved design. Texts are in English (Odoo source language),
          Czech, German and Russian are in i18n/*.po. noupdate: edits made in Odoo survive module upgrades. -->
     <data noupdate="1">
-        <!-- IMI & Jack: two restaurant cards with the Coca-Cola medallion between them. -->
-        <record id="landing_imi_jack" model="elite.landing">
-            <field name="name">IMI &amp; JACK</field>
-            <field name="website_id" ref="website_imi_jack"/>
-            <field name="title">IMI &amp; Jack Grill Bar · Karlovy Vary</field>
-            <field name="meta_description">IMI Asia Sushi Restaurant and Jack Grill Bar in Karlovy Vary. Choose a restaurant and see the menu.</field>
-            <field name="footer_text">Zeyerova 952/1, Karlovy Vary · open daily</field>
-            <field name="partner_active" eval="True"/>
-            <field name="partner_label">Partner</field>
-            <field name="partner_name">Coca-Cola Zero Zero</field>
-            <!-- Official logo from the Coca-Cola HBC media bank (ID 261876), transparent margins trimmed. -->
-            <field name="partner_logo" type="base64" file="elite_landing/static/src/img/coca-cola-zero-zero-gold.png"/>
-        </record>
-
         <!-- Elite company: one card per business, all in one style: no photo or logo, the name as text
              on a dark card with a glow in the brand colour. -->
         <record id="landing_company" model="elite.landing">
@@ -25,6 +11,22 @@
             <field name="title">Elite · Karlovy Vary</field>
             <field name="meta_description">IMI &amp; Jack, Elite Arena, Elite Trafika and Elite Vet in Karlovy Vary.</field>
             <field name="footer_text">Elite · Karlovy Vary</field>
+        </record>
+
+        <!-- IMI & Jack: two restaurant cards with the Coca-Cola medallion between them. -->
+        <record id="landing_imi_jack" model="elite.landing">
+            <field name="name">IMI &amp; JACK</field>
+            <field name="website_id" ref="website_imi_jack"/>
+            <field name="title">IMI &amp; Jack Grill Bar · Karlovy Vary</field>
+            <field name="meta_description">IMI Asia Sushi Restaurant and Jack Grill Bar in Karlovy Vary. Choose a restaurant and see the menu.</field>
+            <field name="footer_text">IMI &amp; Jack · Zeyerova 952/1, Karlovy Vary</field>
+            <field name="parent_id" ref="landing_company"/>
+            <field name="parent_label">Back to Elite overview</field>
+            <field name="partner_active" eval="True"/>
+            <field name="partner_label">Partner</field>
+            <field name="partner_name">Coca-Cola Zero Zero</field>
+            <!-- Official logo from the Coca-Cola HBC media bank (ID 261876), transparent margins trimmed. -->
+            <field name="partner_logo" type="base64" file="elite_landing/static/src/img/coca-cola-zero-zero-gold.png"/>
         </record>
 
         <record id="restaurant_imi" model="elite.landing.card">

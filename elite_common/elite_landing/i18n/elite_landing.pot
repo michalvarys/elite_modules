@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:48+0000\n"
-"PO-Revision-Date: 2026-12-03 10:48+0000\n"
+"POT-Creation-Date: 2026-12-03 15:16+0000\n"
+"PO-Revision-Date: 2026-12-03 15:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -36,6 +36,11 @@ msgstr ""
 #. module: elite_landing
 #: model:elite.landing.card,tagline:elite_landing.restaurant_imi
 msgid "Asia · Sushi · Restaurant"
+msgstr ""
+
+#. module: elite_landing
+#: model:elite.landing,parent_label:elite_landing.landing_imi_jack
+msgid "Back to Elite overview"
 msgstr ""
 
 #. module: elite_landing
@@ -146,6 +151,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_landing.field_elite_landing__create_uid
 #: model:ir.model.fields,field_description:elite_landing.field_elite_landing_banner__create_uid
 #: model:ir.model.fields,field_description:elite_landing.field_elite_landing_card__create_uid
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
 msgid "Created by"
 msgstr ""
 
@@ -205,6 +211,11 @@ msgid "Has Text"
 msgstr ""
 
 #. module: elite_landing
+#: model:ir.model.fields,field_description:elite_landing.field_elite_landing__parent_id
+msgid "Hlavní rozcestník"
+msgstr ""
+
+#. module: elite_landing
 #: model_terms:ir.ui.view,arch_db:elite_landing.view_banner_form
 msgid ""
 "Hotový banner (třeba od Coca-Coly) stačí nahrát jako Obrázek a texty nechat prázdné.\n"
@@ -231,6 +242,11 @@ msgstr ""
 #. module: elite_landing
 #: model:elite.landing,title:elite_landing.landing_imi_jack
 msgid "IMI & Jack Grill Bar · Karlovy Vary"
+msgstr ""
+
+#. module: elite_landing
+#: model:elite.landing,footer_text:elite_landing.landing_imi_jack
+msgid "IMI & Jack · Zeyerova 952/1, Karlovy Vary"
 msgstr ""
 
 #. module: elite_landing
@@ -332,6 +348,11 @@ msgid "Menus"
 msgstr ""
 
 #. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "Michal Varys"
+msgstr ""
+
+#. module: elite_landing
 #: model:elite.landing.card,info:elite_landing.card_vet
 msgid "Mon–Fri 8–20 · Sat–Sun 10–18"
 msgstr ""
@@ -355,6 +376,12 @@ msgstr ""
 #: model:ir.model.fields,help:elite_landing.field_elite_landing_banner__landing_ids
 msgid ""
 "Na kterých rozcestnících se banner střídá. Jeden banner může být na více."
+msgstr ""
+
+#. module: elite_landing
+#: model:ir.model.fields,help:elite_landing.field_elite_landing__parent_id
+msgid ""
+"Nad patičkou se ukáže odkaz zpět na tento rozcestník (IMI & Jack → Elite)."
 msgstr ""
 
 #. module: elite_landing
@@ -531,6 +558,11 @@ msgid ""
 msgstr ""
 
 #. module: elite_landing
+#: model:ir.model.fields,help:elite_landing.field_elite_landing__parent_label
+msgid "Prázdné = název hlavního rozcestníku."
+msgstr ""
+
+#. module: elite_landing
 #: model_terms:ir.actions.act_window,help:elite_landing.action_banners
 msgid "Přidejte banner"
 msgstr ""
@@ -565,6 +597,12 @@ msgstr ""
 msgid ""
 "Rozcestník je domovská stránka webu: bannery nahoře, pod nimi karty, které "
 "vedou dál."
+msgstr ""
+
+#. module: elite_landing
+#. odoo-python
+#: code:addons/elite_landing/models/landing.py:0
+msgid "Rozcestník nemůže odkazovat sám na sebe."
 msgstr ""
 
 #. module: elite_landing
@@ -612,6 +650,11 @@ msgid "Text"
 msgstr ""
 
 #. module: elite_landing
+#: model:ir.model.fields,field_description:elite_landing.field_elite_landing__parent_label
+msgid "Text odkazu zpět"
+msgstr ""
+
+#. module: elite_landing
 #: model:ir.model.fields,field_description:elite_landing.field_elite_landing_banner__button_label
 #: model:ir.model.fields,field_description:elite_landing.field_elite_landing_card__button_label
 msgid "Text tlačítka"
@@ -643,8 +686,18 @@ msgid "Ukázat partnera"
 msgstr ""
 
 #. module: elite_landing
+#: model:ir.model.fields,help:elite_landing.field_elite_landing__footer_text
+msgid "Ukáže se za © v patičce, např. IMI & Jack · Zeyerova 952/1."
+msgstr ""
+
+#. module: elite_landing
 #: model:ir.model.fields,help:elite_landing.field_elite_landing__partner_name
 msgid "Ukáže se, dokud není nahrané logo, a jako popis loga pro nevidomé."
+msgstr ""
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "Varyshop"
 msgstr ""
 
 #. module: elite_landing
@@ -710,11 +763,6 @@ msgstr ""
 #. module: elite_landing
 #: model:elite.landing.card,info:elite_landing.card_imi_jack
 msgid "Zeyerova 952/1 · open daily"
-msgstr ""
-
-#. module: elite_landing
-#: model:elite.landing,footer_text:elite_landing.landing_imi_jack
-msgid "Zeyerova 952/1, Karlovy Vary · open daily"
 msgstr ""
 
 #. module: elite_landing
@@ -798,4 +846,9 @@ msgstr ""
 #. module: elite_landing
 #: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
 msgid "slide"
+msgstr ""
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "· runs on"
 msgstr ""

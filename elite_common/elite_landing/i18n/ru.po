@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-03 10:48+0000\n"
-"PO-Revision-Date: 2026-12-03 10:48+0000\n"
+"POT-Creation-Date: 2026-12-03 15:16+0000\n"
+"PO-Revision-Date: 2026-12-03 15:16+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -25,6 +25,11 @@ msgstr "<span class=\"o_lp_menu_word\">Меню</span>"
 #: model:elite.landing.card,tagline:elite_landing.restaurant_imi
 msgid "Asia · Sushi · Restaurant"
 msgstr "Азия · Суши · Ресторан"
+
+#. module: elite_landing
+#: model:elite.landing,parent_label:elite_landing.landing_imi_jack
+msgid "Back to Elite overview"
+msgstr "Назад к обзору Elite"
 
 #. module: elite_landing
 #: model:elite.landing.banner,button_label:elite_landing.banner_arena
@@ -71,6 +76,11 @@ msgstr "Игровая арена · ПК · PS5 · Симрейсинг"
 #: model:elite.landing,title:elite_landing.landing_imi_jack
 msgid "IMI & Jack Grill Bar · Karlovy Vary"
 msgstr "IMI & Jack Grill Bar · Карловы Вары"
+
+#. module: elite_landing
+#: model:elite.landing,footer_text:elite_landing.landing_imi_jack
+msgid "IMI & Jack · Zeyerova 952/1, Karlovy Vary"
+msgstr "IMI & Jack · Zeyerova 952/1, Карловы Вары"
 
 #. module: elite_landing
 #: model:elite.landing,meta_description:elite_landing.landing_company
@@ -207,11 +217,6 @@ msgid "Zeyerova 952/1 · open daily"
 msgstr "Zeyerova 952/1 · открыто ежедневно"
 
 #. module: elite_landing
-#: model:elite.landing,footer_text:elite_landing.landing_imi_jack
-msgid "Zeyerova 952/1, Karlovy Vary · open daily"
-msgstr "Zeyerova 952/1, Карловы Вары · открыто ежедневно"
-
-#. module: elite_landing
 #: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
 msgid "carousel"
 msgstr "карусель"
@@ -250,3 +255,8 @@ msgstr "https://www.jackgrillbar.cz/ru"
 #: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
 msgid "slide"
 msgstr "слайд"
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "· runs on"
+msgstr "· работает на"

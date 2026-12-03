@@ -470,11 +470,83 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 }
 
 
+// Link back to the main landing page, above the footer.
+.o_lp_back {
+    display: flex;
+    justify-content: center;
+    padding: 8px 24px 0;
+}
+
+.o_lp_back_link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 11px 20px 11px 14px;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF;
+    font-family: $lp-display;
+    font-size: 15px;
+    font-weight: 600;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.25s ease, color 0.25s ease, background 0.25s ease;
+
+    svg {
+        width: 18px;
+        height: 18px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2.2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+
+    &:hover, &:focus {
+        border-color: rgba(255, 255, 255, 0.45);
+        background: rgba(255, 255, 255, 0.12);
+        color: #FFFFFF;
+        text-decoration: none;
+    }
+}
+
+// The footer of the restaurant websites: muted copyright, credit with lime links.
 .o_lp_foot {
     padding: 20px 24px 28px;
     text-align: center;
-    font-size: 14px;
-    color: #8F8A82;
+    font-size: 12px;
+    letter-spacing: 0.04em;
+
+    p { margin: 0; }
+}
+
+.o_lp_foot_copy {
+    font-weight: 600;
+    letter-spacing: 0.05em;
+    color: rgba(255, 255, 255, 0.55);
+}
+
+.o_lp_foot_credit {
+    margin-top: 4px !important;
+    font-weight: 500;
+    color: #FFFFFF;
+
+    a {
+        color: #A9CE3B;
+        font-weight: 600;
+        text-decoration: none;
+        border-bottom: 1px solid rgba(169, 206, 59, 0.55);
+        padding-bottom: 1px;
+        transition: color 0.25s ease, border-color 0.25s ease;
+
+        &:hover, &:focus {
+            color: #C8E85E;
+            border-color: #C8E85E;
+            text-decoration: none;
+        }
+    }
 }
 
 @media (min-width: 768px) {

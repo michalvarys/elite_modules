@@ -21,6 +21,7 @@ class LandingWebsite(Website):
             "landing": landing,
             "banners": landing.banner_ids.filtered("active").sorted(lambda b: (b.sequence, b.id)),
             "cards": landing.card_ids.filtered("active"),
+            "parent_url": landing.parent_id and landing.parent_id._home_url(request.lang.code),
         })
 
     @http.route("/imi-jack", type="http", auth="public", website=True, sitemap=False)
