@@ -54,14 +54,21 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     padding: 0 16px;
     box-sizing: border-box;
     border-radius: 999px;
-    background: var(--lp-btn);
-    color: var(--lp-on-btn) !important;
+    // Outlined at rest, filled on hover or press (same as the buttons on cards and banners).
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--lp-btn);
+    color: var(--lp-btn) !important;
     font-weight: 600;
     font-size: 15px;
     white-space: nowrap;
-    transition: filter 0.2s ease;
+    transition: background-color 0.25s ease, color 0.25s ease;
 
-    &:hover { filter: brightness(1.1); }
+    &:hover,
+    &:active,
+    &:focus-visible {
+        background: var(--lp-btn);
+        color: var(--lp-on-btn) !important;
+    }
 
     svg {
         width: 18px;
@@ -263,10 +270,21 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     border-radius: 999px;
     font-weight: 700;
     font-size: 16px;
+    // Outlined at rest; filled while the card or banner they belong to is hovered, focused or pressed.
+    background: transparent;
+    box-shadow: inset 0 0 0 1.5px var(--lp-fill);
+    color: var(--lp-fill);
+    transition: background-color 0.25s ease, color 0.25s ease;
 }
 
 .o_lp_cta {
-    background: var(--lp-accent);
+    --lp-fill: var(--lp-accent);
+}
+
+.o_lp_banners:hover .o_lp_slide.is-active .o_lp_cta,
+a.o_lp_slide:focus-visible .o_lp_cta,
+a.o_lp_slide:active .o_lp_cta {
+    background: var(--lp-fill);
     color: var(--lp-on-accent);
 }
 
@@ -354,7 +372,12 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     color: $lp-paper;
 
     &:hover .o_lp_card_bg { transform: scale(1.03); }
-    &:hover .o_lp_card_cta { filter: brightness(1.08); }
+    &:hover .o_lp_card_cta,
+    &:focus-visible .o_lp_card_cta,
+    &:active .o_lp_card_cta {
+        background: var(--lp-fill);
+        color: var(--lp-on-btn);
+    }
 }
 
 .o_lp_card_bg {
@@ -417,8 +440,7 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 .o_lp_card_cta {
     margin-top: 4px;
     font-weight: 600;
-    background: var(--lp-btn);
-    color: var(--lp-on-btn);
+    --lp-fill: var(--lp-btn);
 }
 
 // The partner medallion sits exactly between the cards: stacked on phones, side by side on wider screens.
@@ -708,5 +730,5 @@ a.o_lp_lamp:focus-visible,
 
 @media (prefers-reduced-motion: reduce) {
     .o_lp_slide, .o_lp_slide.is-active, .o_lp_card_bg, .o_lp_dot span,
-    .o_lp_lamp::before, .o_lp_lamp::after { transition: none; }
+    .o_lp_lamp::before, .o_lp_lamp::after, .o_lp_cta, .o_lp_card_cta, .o_lp_menu { transition: none; }
 }
