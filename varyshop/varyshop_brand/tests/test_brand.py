@@ -120,3 +120,35 @@ class TestForkViews(TransactionCase):
             combined = parent._get_combined_arch()
             self.assertEqual(len(combined.xpath("//a[contains(@href, 'varyshop.eu')]")), 1, xmlid)
             self.assertFalse(combined.xpath("//a[contains(@href, 'odoo.com')]"), xmlid)
+
+
+@tagged("post_install", "-at_install")
+class TestWebsitePalette(TransactionCase):
+
+    def _fork_asset(self):
+        return self.env.ref("varyshop_brand.asset_website_palette_fork", raise_if_not_found=False)
+
+    def test_base_color_is_read_from_web(self):
+        from odoo.addons.varyshop_brand.hooks import base_website_color
+        self.assertRegex(base_website_color() or "", r"^#[0-9a-f]{3,6}$")
+
+    def test_fork_keeps_its_blue(self):
+        from odoo.addons.varyshop_brand.hooks import FORK_PALETTE_PATH, keep_website_palette
+        existing = self._fork_asset()
+        if existing:
+            existing.unlink()
+        asset = keep_website_palette(self.env, base_color="#6EA8FE")
+        self.assertEqual(asset, self._fork_asset())
+        self.assertEqual(asset.path, FORK_PALETTE_PATH)
+        self.assertEqual(asset.bundle, "web._assets_primary_variables")
+        # idempotent
+        self.assertEqual(keep_website_palette(self.env, base_color="#6ea8fe"), asset)
+        self.assertEqual(self.env["ir.asset"].search_count([("path", "=", FORK_PALETTE_PATH)]), 1)
+
+    def test_official_odoo_adds_nothing(self):
+        from odoo.addons.varyshop_brand.hooks import keep_website_palette
+        existing = self._fork_asset()
+        if existing:
+            existing.unlink()
+        self.assertFalse(keep_website_palette(self.env, base_color="#714B67"))
+        self.assertFalse(self._fork_asset())

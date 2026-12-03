@@ -1,0 +1,11 @@
+// Databases first installed on the varyshop/website fork: there the default website palette "base-1"
+// starts with the fork's $o-enterprise-color #6EA8FE, not Odoo's #714B67 that primary_variables.scss
+// of this module keeps. Added after that file only on such databases, by an ir.asset record that
+// hooks.keep_website_palette() creates, so their websites keep their blue after the brand install
+// (and after a later switch to the official Odoo image).
+$o-color-palettes: map-merge($o-color-palettes, (
+    'base-1': map-merge(map-get($o-color-palettes, 'base-1'), ('o-color-1': #6EA8FE)),
+));
+$o-theme-color-palettes: map-merge($o-theme-color-palettes, (
+    'base-1': map-merge(map-get($o-theme-color-palettes, 'base-1'), ('beta': #6EA8FE)),
+));
