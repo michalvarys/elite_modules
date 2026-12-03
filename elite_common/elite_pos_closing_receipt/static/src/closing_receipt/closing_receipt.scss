@@ -1,12 +1,19 @@
+// Sizes are relative to the base font. On screen and in browser printing the base is 14px;
+// when the POS renders the receipt to an image for a receipt printer (`.pos-receipt-print`:
+// 512px wide = 72mm of paper, Odoo receipts use 27px) 14px would come out ~2mm tall.
 .elite-closing-receipt {
     font-size: 14px;
     line-height: 1.35;
     color: #000;
 
+    &.pos-receipt-print {
+        font-size: 27px;
+    }
+
     hr {
         border: none;
         border-top: 1px dashed #000;
-        margin: 6px 0;
+        margin: 0.429em 0;
         opacity: 1;
     }
 
@@ -16,26 +23,26 @@
     }
 
     &__title {
-        font-size: 20px;
+        font-size: 1.429em;
         font-weight: bold;
     }
 
     &__section {
-        margin-top: 8px;
+        margin-top: 0.571em;
     }
 
     &__section-title {
         font-weight: bold;
         text-transform: uppercase;
         border-bottom: 1px dashed #000;
-        margin-bottom: 2px;
+        margin-bottom: 0.143em;
     }
 
     &__row {
         display: flex;
         justify-content: space-between;
         align-items: baseline;
-        gap: 6px;
+        gap: 0.429em;
 
         > span:first-child {
             min-width: 0;
@@ -48,12 +55,12 @@
         }
 
         &--total {
-            font-size: 18px;
+            font-size: 1.286em;
             font-weight: bold;
             border-top: 1px solid #000;
             border-bottom: 1px solid #000;
-            padding: 3px 0;
-            margin-bottom: 2px;
+            padding: 0.214em 0;
+            margin-bottom: 0.143em;
         }
 
         &--strong {
@@ -61,16 +68,16 @@
         }
 
         &--sub {
-            font-size: 12px;
+            font-size: 0.857em;
         }
 
         &--indent {
-            padding-left: 10px;
+            padding-left: 0.714em;
         }
     }
 
     &__footer {
         text-align: center;
-        font-size: 12px;
+        font-size: 0.857em;
     }
 }
