@@ -44,14 +44,15 @@
                              t-att-data-interval="landing.banner_interval">
                         <div class="o_lp_slides">
                             <t t-foreach="banners" t-as="banner">
+                                <t t-set="banner_image" t-value="banner.image and banner.image_background"/>
                                 <!-- An <a> without href is not a link, so a banner without URL is not clickable. -->
                                 <a t-att-href="banner.url or None"
-                                   t-attf-class="o_lp_slide #{'is-active' if banner_first else ''} #{'o_lp_slide_text' if banner.has_text else 'o_lp_slide_plain'}"
+                                   t-attf-class="o_lp_slide #{'is-active' if banner_first else ''} #{'o_lp_slide_text' if banner.has_text else 'o_lp_slide_plain'} #{'' if banner_image else 'o_lp_lamp'}"
                                    role="group" aria-roledescription="slide"
                                    t-att-aria-label="banner.name"
                                    t-att-inert="None if banner_first else 'inert'"
                                    t-attf-style="--lp-bg: #{banner.background_color}; --lp-accent: #{banner.accent_color}; --lp-on-accent: #{banner.button_text_color}">
-                                    <picture t-if="banner.image" class="o_lp_slide_bg">
+                                    <picture t-if="banner_image" class="o_lp_slide_bg">
                                         <source t-if="banner.image_mobile" media="(max-width: 640px)"
                                                 t-att-srcset="website.image_url(banner, 'image_mobile')"/>
                                         <img t-att-src="website.image_url(banner, 'image')"
@@ -90,11 +91,11 @@
 
                     <div t-attf-class="o_lp_cards #{'o_lp_cards_partner' if landing.partner_active else ''} #{'o_lp_cards_many' if len(cards) &gt; 2 else ''}"
                          t-attf-style="--lp-cols: #{min(len(cards), 4)}">
-                        <a t-foreach="cards" t-as="card" t-attf-class="o_lp_card #{'' if card.photo else 'o_lp_card_plain'}" t-att-href="card.url"
+                        <a t-foreach="cards" t-as="card" t-attf-class="o_lp_card #{'' if card.photo and card.photo_background else 'o_lp_card_plain o_lp_lamp'}" t-att-href="card.url"
                            t-attf-style="--lp-card-bg: #{card.background_color}; --lp-accent: #{card.accent_color}; --lp-btn: #{card.button_color}; --lp-on-btn: #{card.button_text_color}">
-                            <img t-if="card.photo" class="o_lp_card_bg" t-att-src="website.image_url(card, 'photo')"
+                            <img t-if="card.photo and card.photo_background" class="o_lp_card_bg" t-att-src="website.image_url(card, 'photo')"
                                  alt="" loading="lazy"/>
-                            <div t-if="card.photo" class="o_lp_card_shade"/>
+                            <div t-if="card.photo and card.photo_background" class="o_lp_card_shade"/>
                             <div class="o_lp_card_copy">
                                 <img t-if="card.logo" class="o_lp_card_logo" t-att-src="website.image_url(card, 'logo')"
                                      t-att-alt="card.name"/>
