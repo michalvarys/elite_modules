@@ -22,14 +22,16 @@ def _check(records, color_fields, url_fields):
                                         field=record._fields[name].string))
 
 
-class EliteImiJackBanner(models.Model):
-    _name = "elite.imi.jack.banner"
-    _description = "Banner na rozcestníku IMI & Jack"
+class EliteLandingBanner(models.Model):
+    _name = "elite.landing.banner"
+    _description = "Banner na rozcestníku"
     _order = "sequence, id"
 
     name = fields.Char("Název", required=True,
                        help="Pro vaši orientaci a jako popis obrázku pro nevidomé, když banner nemá nadpis.")
     sequence = fields.Integer("Pořadí", default=10)
+    landing_ids = fields.Many2many("elite.landing", "elite_landing_banner_rel", "banner_id", "landing_id", string="Rozcestníky",
+                                   help="Na kterých rozcestnících se banner střídá. Jeden banner může být na více.")
     active = fields.Boolean("Zveřejněno", default=True)
     url = fields.Char("Odkaz", translate=True,
                       help="Kam banner po kliknutí vede. Prázdné = banner nejde rozkliknout. "
@@ -60,53 +62,69 @@ class EliteImiJackBanner(models.Model):
         _check(self, ("background_color", "accent_color", "button_text_color"), ("url",))
 
 
-class EliteImiJackRestaurant(models.Model):
-    _name = "elite.imi.jack.restaurant"
-    _description = "Restaurace na rozcestníku IMI & Jack"
+class EliteLandingCard(models.Model):
+    _name = "elite.landing.card"
+    _description = "Karta na rozcestníku"
     _order = "sequence, id"
 
+    landing_id = fields.Many2one("elite.landing", "Rozcestník", required=True, ondelete="cascade", index=True)
     name = fields.Char("Název", required=True, help="Velký nápis na kartě, např. IMI.")
+    show_name = fields.Boolean("Ukázat název", default=True,
+                               help="Vypněte, když logo název už obsahuje (Elite Arena, Trafika, Vet).")
     sequence = fields.Integer("Pořadí", default=10)
     active = fields.Boolean("Zveřejněno", default=True)
     url = fields.Char("Odkaz", required=True, translate=True,
-                      help="Web restaurace, kam karta vede; pro každý jazyk jeho verze webu.")
+                      help="Web, kam karta vede; pro každý jazyk jeho verze webu.")
     menu_url = fields.Char("Jídelní lístek", translate=True,
                            help="Odkaz na lístek (PDF) pro tlačítko v horní liště. Prázdné = tlačítko se nezobrazí.")
     tagline = fields.Char("Podtitulek", translate=True, help="Např. Asia · Sushi · Restaurant.")
-    hours = fields.Char("Otevírací doba", translate=True)
+    info = fields.Char("Doplňující řádek", translate=True, help="Např. otevírací doba nebo adresa.")
     button_label = fields.Char("Text tlačítka", translate=True)
-    photo = fields.Image("Fotka na pozadí", max_width=1920, max_height=1920)
-    logo = fields.Image("Logo", max_width=512, max_height=512)
+    photo = fields.Image("Fotka na pozadí", max_width=1920, max_height=1920,
+                         help="Bez fotky má karta barvu pozadí.")
+    logo = fields.Image("Logo", max_width=1000, max_height=512)
+    background_color = fields.Char("Barva pozadí", default="#111111", required=True)
     accent_color = fields.Char("Barva podtitulku", default="#C8E85E", required=True)
     button_color = fields.Char("Barva tlačítka", default="#C8E85E", required=True)
     button_text_color = fields.Char("Barva textu tlačítka", default="#0A0A0A", required=True)
 
-    @api.constrains("accent_color", "button_color", "button_text_color", "url", "menu_url")
+    @api.constrains("background_color", "accent_color", "button_color", "button_text_color", "url", "menu_url")
     def _check_values(self):
-        _check(self, ("accent_color", "button_color", "button_text_color"), ("url", "menu_url"))
+        _check(self, ("background_color", "accent_color", "button_color", "button_text_color"), ("url", "menu_url"))
 
 
-class EliteImiJackPage(models.Model):
-    _name = "elite.imi.jack.page"
-    _description = "Nastavení rozcestníku IMI & Jack"
+class EliteLanding(models.Model):
+    _name = "elite.landing"
+    _description = "Rozcestník"
+    _order = "website_id, id"
 
-    name = fields.Char("Nadpis v záhlaví", required=True, default="IMI & JACK")
+    name = fields.Char("Nadpis v záhlaví", required=True, help="Např. IMI & JACK nebo ELITE.")
+    website_id = fields.Many2one(
+        "website", "Web", required=True, ondelete="cascade",
+        help="Rozcestník je domovská stránka (/) tohoto webu, ve všech jeho jazycích.")
+    title = fields.Char("Titulek stránky", translate=True, help="Název v záložce prohlížeče a ve vyhledávačích.")
+    meta_description = fields.Char("Popis pro vyhledávače", translate=True)
     footer_text = fields.Char("Text v patičce", translate=True)
     banner_interval = fields.Integer("Střídání bannerů (s)", default=5, required=True)
+    card_ids = fields.One2many("elite.landing.card", "landing_id", "Karty")
+    banner_ids = fields.Many2many("elite.landing.banner", "elite_landing_banner_rel", "landing_id", "banner_id", "Bannery")
 
-    partner_active = fields.Boolean("Ukázat partnera", default=True)
+    partner_active = fields.Boolean("Ukázat partnera", help="Medailon mezi dvěma kartami (Coca-Cola na IMI & Jack).")
     partner_label = fields.Char("Nadpis nad logem", default="Partner", translate=True)
-    partner_name = fields.Char("Název partnera", required=True, default="Coca-Cola",
-                               help="Ukáže se, dokud není nahrané logo, a jako popis loga pro nevidomé.")
+    partner_name = fields.Char("Název partnera", help="Ukáže se, dokud není nahrané logo, a jako popis loga pro nevidomé.")
     partner_logo = fields.Image("Logo partnera", max_width=1000, max_height=1000,
                                 help="Nejlépe PNG s průhledným pozadím, na šířku.")
     partner_url = fields.Char("Odkaz partnera", translate=True, help="Stránka, kterou dodá partner. Prázdné = logo nejde rozkliknout.")
     partner_background = fields.Char("Barva pozadí medailonu", default="#0A0A0A", required=True)
     partner_border = fields.Char("Barva rámečku medailonu", default="#C9A44C", required=True)
 
+    _sql_constraints = [
+        ("website_uniq", "unique(website_id)", "Každý web může mít jen jeden rozcestník."),
+    ]
+
     @api.constrains("banner_interval")
     def _check_interval(self):
-        if any(not 2 <= page.banner_interval <= 30 for page in self):
+        if any(not 2 <= landing.banner_interval <= 30 for landing in self):
             raise ValidationError(_("Bannery se mohou střídat po 2 až 30 sekundách."))
 
     @api.constrains("partner_background", "partner_border", "partner_url")
@@ -114,6 +132,10 @@ class EliteImiJackPage(models.Model):
         _check(self, ("partner_background", "partner_border"), ("partner_url",))
 
     @api.model
-    def get_page(self):
-        """The one settings record; the module creates it and the menu opens it."""
-        return self.env.ref("elite_imi_jack_landing.page_main", raise_if_not_found=False) or self.search([], limit=1)
+    def _for_website(self, website):
+        return self.search([("website_id", "=", website.id)], limit=1)
+
+    def action_open(self):
+        """Open the landing page on its website's domain (or on the current one while the website has none)."""
+        self.ensure_one()
+        return {"type": "ir.actions.act_url", "url": (self.website_id.domain or "") + "/", "target": "new"}

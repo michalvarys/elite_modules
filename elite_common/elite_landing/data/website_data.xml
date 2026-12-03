@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Each landing page has its own website with its own domain and languages; its landing is the homepage "/".
+         noupdate: domains and languages edited in Odoo survive upgrades. -->
+    <data noupdate="1">
+        <function model="res.lang" name="_activate_lang" eval="[[], 'cs_CZ']"/>
+        <function model="res.lang" name="_activate_lang" eval="[[], 'en_US']"/>
+        <function model="res.lang" name="_activate_lang" eval="[[], 'de_DE']"/>
+        <function model="res.lang" name="_activate_lang" eval="[[], 'ru_RU']"/>
+
+        <record id="website_imi_jack" model="website">
+            <field name="name">IMI &amp; Jack</field>
+            <field name="domain">https://imi-jack.elite-company.cz</field>
+            <field name="default_lang_id" ref="base.lang_cs_CZ"/>
+            <field name="language_ids" eval="[(6, 0, [ref('base.lang_cs_CZ'), ref('base.lang_en'), ref('base.lang_de'), ref('base.lang_ru')])]"/>
+        </record>
+
+        <!-- Domain www.elite-company.cz is set by post_init_hook, only when no other website has it (domains are
+             unique and the Elite Trafika website may still have it). -->
+        <record id="website_company" model="website">
+            <field name="name">Elite</field>
+            <field name="default_lang_id" ref="base.lang_cs_CZ"/>
+            <field name="language_ids" eval="[(6, 0, [ref('base.lang_cs_CZ'), ref('base.lang_en'), ref('base.lang_de'), ref('base.lang_ru')])]"/>
+        </record>
+    </data>
+</odoo>

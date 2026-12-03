@@ -1,0 +1,13 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_landing_banner_public,elite.landing.banner.public,model_elite_landing_banner,base.group_public,1,0,0,0
+access_landing_banner_portal,elite.landing.banner.portal,model_elite_landing_banner,base.group_portal,1,0,0,0
+access_landing_banner_user,elite.landing.banner.user,model_elite_landing_banner,base.group_user,1,0,0,0
+access_landing_banner_designer,elite.landing.banner.designer,model_elite_landing_banner,website.group_website_designer,1,1,1,1
+access_landing_card_public,elite.landing.card.public,model_elite_landing_card,base.group_public,1,0,0,0
+access_landing_card_portal,elite.landing.card.portal,model_elite_landing_card,base.group_portal,1,0,0,0
+access_landing_card_user,elite.landing.card.user,model_elite_landing_card,base.group_user,1,0,0,0
+access_landing_card_designer,elite.landing.card.designer,model_elite_landing_card,website.group_website_designer,1,1,1,1
+access_landing_public,elite.landing.public,model_elite_landing,base.group_public,1,0,0,0
+access_landing_portal,elite.landing.portal,model_elite_landing,base.group_portal,1,0,0,0
+access_landing_user,elite.landing.user,model_elite_landing,base.group_user,1,0,0,0
+access_landing_designer,elite.landing.designer,model_elite_landing,website.group_website_designer,1,1,1,1

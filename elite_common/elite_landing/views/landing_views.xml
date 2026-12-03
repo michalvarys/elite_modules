@@ -1,0 +1,229 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Landing pages -->
+    <record id="view_landing_list" model="ir.ui.view">
+        <field name="name">elite.landing.list</field>
+        <field name="model">elite.landing</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="website_id"/>
+                <field name="card_ids" widget="many2many_tags" string="Karty"/>
+                <field name="partner_active"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_landing_form" model="ir.ui.view">
+        <field name="name">elite.landing.form</field>
+        <field name="model">elite.landing</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open" type="object" string="Otevřít rozcestník" class="btn-secondary"/>
+                </header>
+                <sheet>
+                    <div class="alert alert-info" role="status">
+                        Rozcestník je domovská stránka (/) svého webu. Texty a odkazy mají verzi pro každý jazyk webu
+                        (čeština, angličtina, němčina, ruština): přepíšete tu, ve které máte Odoo; ostatní upravíte
+                        ikonou jazyka u pole.
+                    </div>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="např. ELITE"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="website_id"/>
+                            <field name="title"/>
+                            <field name="meta_description"/>
+                        </group>
+                        <group>
+                            <field name="footer_text"/>
+                            <field name="banner_interval"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Karty" name="cards">
+                            <field name="card_ids" context="{'active_test': False}">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="logo" widget="image" options="{'size': [0, 32]}" string="Logo"/>
+                                    <field name="name"/>
+                                    <field name="tagline"/>
+                                    <field name="url" widget="url"/>
+                                    <field name="menu_url" widget="url" optional="hide"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Bannery" name="banners">
+                            <field name="banner_ids">
+                                <list>
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="image" widget="image" options="{'size': [96, 40]}" string="Obrázek"/>
+                                    <field name="name"/>
+                                    <field name="headline"/>
+                                    <field name="active" widget="boolean_toggle"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="Partner" name="partner">
+                            <div class="text-muted mb-3">
+                                Medailon s logem partnera mezi dvěma kartami (Coca-Cola na IMI &amp; Jack).
+                            </div>
+                            <group>
+                                <group>
+                                    <field name="partner_active"/>
+                                    <field name="partner_name" invisible="not partner_active" required="partner_active"/>
+                                    <field name="partner_label" invisible="not partner_active"/>
+                                    <field name="partner_url" widget="url" placeholder="https://" invisible="not partner_active"/>
+                                </group>
+                                <group invisible="not partner_active">
+                                    <field name="partner_logo" widget="image" options="{'size': [200, 0]}"/>
+                                    <field name="partner_background" widget="color"/>
+                                    <field name="partner_border" widget="color"/>
+                                </group>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Cards -->
+    <record id="view_card_form" model="ir.ui.view">
+        <field name="name">elite.landing.card.form</field>
+        <field name="model">elite.landing.card</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Skryto" bg_color="text-bg-secondary" invisible="active"/>
+                    <field name="logo" widget="image" class="oe_avatar" options="{'preview_image': 'logo'}"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="url" widget="url"/>
+                            <field name="menu_url" widget="url"/>
+                            <field name="tagline"/>
+                            <field name="info"/>
+                            <field name="button_label"/>
+                            <field name="show_name"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Barvy">
+                            <field name="background_color" widget="color"/>
+                            <field name="accent_color" widget="color"/>
+                            <field name="button_color" widget="color"/>
+                            <field name="button_text_color" widget="color"/>
+                        </group>
+                    </group>
+                    <group string="Fotka">
+                        <field name="photo" widget="image" options="{'size': [320, 0]}"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <!-- Banners -->
+    <record id="view_banner_list" model="ir.ui.view">
+        <field name="name">elite.landing.banner.list</field>
+        <field name="model">elite.landing.banner</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="image" widget="image" options="{'size': [96, 40]}" string="Obrázek"/>
+                <field name="name"/>
+                <field name="headline"/>
+                <field name="landing_ids" widget="many2many_tags"/>
+                <field name="url" widget="url"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_banner_form" model="ir.ui.view">
+        <field name="name">elite.landing.banner.form</field>
+        <field name="model">elite.landing.banner</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <widget name="web_ribbon" title="Skryto" bg_color="text-bg-secondary" invisible="active"/>
+                    <div class="oe_title">
+                        <label for="name"/>
+                        <h1><field name="name" placeholder="např. Coca-Cola Zero Zero – léto"/></h1>
+                    </div>
+                    <group>
+                        <group string="Kde a kam">
+                            <field name="landing_ids" widget="many2many_tags"/>
+                            <field name="url" widget="url" placeholder="https://"/>
+                            <field name="active"/>
+                        </group>
+                        <group string="Barvy">
+                            <field name="background_color" widget="color"/>
+                            <field name="accent_color" widget="color"/>
+                            <field name="button_text_color" widget="color"/>
+                        </group>
+                    </group>
+                    <group string="Obrázky">
+                        <div class="text-muted" colspan="2">
+                            Hotový banner (třeba od Coca-Coly) stačí nahrát jako Obrázek a texty nechat prázdné.
+                            Když texty vyplníte, obrázek se pod nimi ztmaví, aby byly čitelné.
+                        </div>
+                        <field name="image" widget="image" options="{'size': [320, 0]}"/>
+                        <field name="image_mobile" widget="image" options="{'size': [160, 0]}"/>
+                        <field name="logo" widget="image" options="{'size': [160, 0]}"/>
+                    </group>
+                    <group string="Texty">
+                        <field name="eyebrow"/>
+                        <field name="headline"/>
+                        <field name="text"/>
+                        <field name="button_label"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_banner_search" model="ir.ui.view">
+        <field name="name">elite.landing.banner.search</field>
+        <field name="model">elite.landing.banner</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="landing_ids"/>
+                <filter name="hidden" string="Skryté" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_landings" model="ir.actions.act_window">
+        <field name="name">Rozcestníky</field>
+        <field name="res_model">elite.landing</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Přidejte rozcestník</p>
+            <p>Rozcestník je domovská stránka webu: bannery nahoře, pod nimi karty, které vedou dál.</p>
+        </field>
+    </record>
+
+    <record id="action_banners" model="ir.actions.act_window">
+        <field name="name">Bannery</field>
+        <field name="res_model">elite.landing.banner</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Přidejte banner</p>
+            <p>Bannery se nahoře na rozcestníku střídají v pořadí tohoto seznamu. Jeden banner může být na více rozcestnících.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_root" name="Rozcestníky" parent="website.menu_website_configuration"
+              sequence="45" groups="website.group_website_designer"/>
+    <menuitem id="menu_landings" name="Rozcestníky" parent="menu_root" action="action_landings" sequence="10"/>
+    <menuitem id="menu_banners" name="Bannery" parent="menu_root" action="action_banners" sequence="20"/>
+</odoo>
