@@ -1,0 +1,252 @@
+# Translation of Odoo Server.
+# This file contains the translation of the following modules:
+# 	* elite_landing
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-03 10:48+0000\n"
+"PO-Revision-Date: 2026-12-03 10:48+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: \n"
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "<span class=\"o_lp_menu_word\">Menu</span>"
+msgstr "<span class=\"o_lp_menu_word\">Меню</span>"
+
+#. module: elite_landing
+#: model:elite.landing.card,tagline:elite_landing.restaurant_imi
+msgid "Asia · Sushi · Restaurant"
+msgstr "Азия · Суши · Ресторан"
+
+#. module: elite_landing
+#: model:elite.landing.banner,button_label:elite_landing.banner_arena
+msgid "Book a seat"
+msgstr "Забронировать место"
+
+#. module: elite_landing
+#: model:elite.landing.banner,button_label:elite_landing.banner_vet
+msgid "Book an appointment"
+msgstr "Записаться на приём"
+
+#. module: elite_landing
+#: model:elite.landing.card,tagline:elite_landing.card_trafika
+msgid "Cannabis store"
+msgstr "Каннабис-магазин"
+
+#. module: elite_landing
+#: model:elite.landing.card,button_label:elite_landing.card_imi_jack
+msgid "Choose a restaurant"
+msgstr "Выбрать ресторан"
+
+#. module: elite_landing
+#: model:elite.landing.banner,button_label:elite_landing.banner_trafika
+msgid "Come to the store"
+msgstr "Заходи в магазин"
+
+#. module: elite_landing
+#: model:elite.landing,footer_text:elite_landing.landing_company
+#: model:elite.landing,title:elite_landing.landing_company
+msgid "Elite · Karlovy Vary"
+msgstr "Elite · Карловы Вары"
+
+#. module: elite_landing
+#: model:elite.landing.banner,eyebrow:elite_landing.banner_arena
+msgid "Gaming arena in Karlovy Vary"
+msgstr "Игровая арена в Карловых Варах"
+
+#. module: elite_landing
+#: model:elite.landing.card,tagline:elite_landing.card_arena
+msgid "Gaming arena · PC · PS5 · SIM racing"
+msgstr "Игровая арена · ПК · PS5 · Симрейсинг"
+
+#. module: elite_landing
+#: model:elite.landing,title:elite_landing.landing_imi_jack
+msgid "IMI & Jack Grill Bar · Karlovy Vary"
+msgstr "IMI & Jack Grill Bar · Карловы Вары"
+
+#. module: elite_landing
+#: model:elite.landing,meta_description:elite_landing.landing_company
+msgid "IMI & Jack, Elite Arena, Elite Trafika and Elite Vet in Karlovy Vary."
+msgstr "IMI & Jack, Elite Arena, Elite Trafika и Elite Vet в Карловых Варах."
+
+#. module: elite_landing
+#: model:elite.landing,meta_description:elite_landing.landing_imi_jack
+msgid ""
+"IMI Asia Sushi Restaurant and Jack Grill Bar in Karlovy Vary. Choose a "
+"restaurant and see the menu."
+msgstr "IMI Asia Sushi Restaurant и Jack Grill Bar в Карловых Варах. Выберите ресторан и посмотрите меню."
+
+#. module: elite_landing
+#: model:elite.landing.banner,headline:elite_landing.banner_trafika
+msgid "Like a punch to the chin."
+msgstr "Как удар в подбородок."
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "Menus"
+msgstr "Меню ресторанов"
+
+#. module: elite_landing
+#: model:elite.landing.card,info:elite_landing.card_vet
+msgid "Mon–Fri 8–20 · Sat–Sun 10–18"
+msgstr "Пн–Пт 8–20 · Сб–Вс 10–18"
+
+#. module: elite_landing
+#: model:elite.landing.banner,text:elite_landing.banner_vet
+msgid "Mon–Fri 8–20, Sat–Sun 10–18. Dogs, cats and small mammals."
+msgstr "Пн–Пт 8–20, Сб–Вс 10–18. Собаки, кошки и мелкие животные."
+
+#. module: elite_landing
+#: model:elite.landing.card,info:elite_landing.restaurant_imi
+msgid "Mon–Thu 11–22 · Fri 11–23 · Sat 12–23 · Sun 12–22"
+msgstr "Пн–Чт 11–22 · Пт 11–23 · Сб 12–23 · Вс 12–22"
+
+#. module: elite_landing
+#: model:elite.landing.card,info:elite_landing.restaurant_jack
+msgid "Mon–Thu 11–22 · Fri 11–24 · Sat 12–24 · Sun 12–22"
+msgstr "Пн–Чт 11–22 · Пт 11–24 · Сб 12–24 · Вс 12–22"
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "News from our venues"
+msgstr "Новости наших заведений"
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "Next banner"
+msgstr "Следующий баннер"
+
+#. module: elite_landing
+#: model:elite.landing.banner,headline:elite_landing.banner_vet
+msgid "Open every day."
+msgstr "Открыто каждый день."
+
+#. module: elite_landing
+#: model:elite.landing.banner,text:elite_landing.banner_arena
+msgid "PCs from CZK 75 per hour. PS5. SIM racing. Hybešova 18."
+msgstr "ПК от 75 крон в час. PS5. Симрейсинг. Hybešova 18."
+
+#. module: elite_landing
+#: model:elite.landing,partner_label:elite_landing.landing_company
+#: model:elite.landing,partner_label:elite_landing.landing_imi_jack
+#: model_terms:ir.ui.view,arch_db:elite_landing.view_landing_form
+msgid "Partner"
+msgstr "Партнёр"
+
+#. module: elite_landing
+#: model:elite.landing.banner,text:elite_landing.banner_trafika
+msgid "Personal advice and selection right in the store."
+msgstr "Личная консультация и выбор прямо в магазине."
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "Previous banner"
+msgstr "Предыдущий баннер"
+
+#. module: elite_landing
+#: model:elite.landing.card,tagline:elite_landing.restaurant_jack
+msgid "Steaks · Burgers · Whiskey bar"
+msgstr "Стейки · Бургеры · Виски-бар"
+
+#. module: elite_landing
+#: model:elite.landing.card,tagline:elite_landing.card_imi_jack
+msgid "Sushi · Steaks · Burgers"
+msgstr "Суши · Стейки · Бургеры"
+
+#. module: elite_landing
+#: model:elite.landing.card,tagline:elite_landing.card_vet
+msgid "Veterinary clinic"
+msgstr "Ветеринарная клиника"
+
+#. module: elite_landing
+#: model:elite.landing.banner,eyebrow:elite_landing.banner_vet
+msgid "Veterinary clinic in Karlovy Vary"
+msgstr "Ветеринарная клиника в Карловых Варах"
+
+#. module: elite_landing
+#: model:elite.landing.card,button_label:elite_landing.card_arena
+msgid "Visit Elite Arena"
+msgstr "Сайт Elite Arena"
+
+#. module: elite_landing
+#: model:elite.landing.card,button_label:elite_landing.card_trafika
+msgid "Visit Elite Trafika"
+msgstr "Сайт Elite Trafika"
+
+#. module: elite_landing
+#: model:elite.landing.card,button_label:elite_landing.card_vet
+msgid "Visit Elite Vet"
+msgstr "Сайт Elite Vet"
+
+#. module: elite_landing
+#: model:elite.landing.card,button_label:elite_landing.restaurant_imi
+msgid "Visit IMI website"
+msgstr "Сайт IMI"
+
+#. module: elite_landing
+#: model:elite.landing.card,button_label:elite_landing.restaurant_jack
+msgid "Visit Jack website"
+msgstr "Сайт Jack"
+
+#. module: elite_landing
+#: model:elite.landing.banner,headline:elite_landing.banner_arena
+msgid "Where performance meets experience."
+msgstr "Где мощь встречается с эмоциями."
+
+#. module: elite_landing
+#: model:elite.landing.card,info:elite_landing.card_imi_jack
+msgid "Zeyerova 952/1 · open daily"
+msgstr "Zeyerova 952/1 · открыто ежедневно"
+
+#. module: elite_landing
+#: model:elite.landing,footer_text:elite_landing.landing_imi_jack
+msgid "Zeyerova 952/1, Karlovy Vary · open daily"
+msgstr "Zeyerova 952/1, Карловы Вары · открыто ежедневно"
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "carousel"
+msgstr "карусель"
+
+#. module: elite_landing
+#: model:elite.landing.card,url:elite_landing.card_imi_jack
+msgid "https://imi-jack.elite-company.cz/en"
+msgstr "https://imi-jack.elite-company.cz/ru"
+
+#. module: elite_landing
+#: model:elite.landing.card,url:elite_landing.card_arena
+msgid "https://www.elite-arena.cz/en"
+msgstr "https://www.elite-arena.cz/ru"
+
+#. module: elite_landing
+#: model:elite.landing.card,url:elite_landing.card_vet
+msgid "https://www.elite-vet.cz/en"
+msgstr "https://www.elite-vet.cz/ru"
+
+#. module: elite_landing
+#: model:elite.landing.banner,url:elite_landing.banner_vet
+msgid "https://www.elite-vet.cz/en/rezervacni-system"
+msgstr "https://www.elite-vet.cz/ru/rezervacni-system"
+
+#. module: elite_landing
+#: model:elite.landing.card,url:elite_landing.restaurant_imi
+msgid "https://www.imi-restaurant.cz/en"
+msgstr "https://www.imi-restaurant.cz/ru"
+
+#. module: elite_landing
+#: model:elite.landing.card,url:elite_landing.restaurant_jack
+msgid "https://www.jackgrillbar.cz/en"
+msgstr "https://www.jackgrillbar.cz/ru"
+
+#. module: elite_landing
+#: model_terms:ir.ui.view,arch_db:elite_landing.landing_page
+msgid "slide"
+msgstr "слайд"

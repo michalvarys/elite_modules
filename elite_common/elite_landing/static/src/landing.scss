@@ -1,52 +1,52 @@
-// IMI & Jack landing page (/imi-jack). Everything is scoped under .o_ij, other pages are not affected.
-$ij-ink: #0A0A0A;
-$ij-paper: #F6F2E7;
-$ij-muted: #C9C3B8;
-$ij-line: #222222;
-$ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
+// IMI & Jack landing page (/imi-jack). Everything is scoped under .o_lp, other pages are not affected.
+$lp-ink: #0A0A0A;
+$lp-paper: #F6F2E7;
+$lp-muted: #C9C3B8;
+$lp-line: #222222;
+$lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
-.o_ij {
+.o_lp {
     min-height: 100vh;
     display: flex;
     flex-direction: column;
-    background: $ij-ink;
-    color: $ij-paper;
+    background: $lp-ink;
+    color: $lp-paper;
     font-family: 'Barlow', 'Roboto Condensed', system-ui, sans-serif;
 
     p { margin: 0; }
     a { text-decoration: none; color: inherit; }
     a:focus-visible, button:focus-visible {
-        outline: 3px solid $ij-paper;
+        outline: 3px solid $lp-paper;
         outline-offset: 3px;
     }
 }
 
-.o_ij_head {
+.o_lp_head {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
     align-items: center;
     gap: 12px 16px;
     padding: 14px 24px;
-    border-bottom: 1px solid $ij-line;
+    border-bottom: 1px solid $lp-line;
 }
 
-.o_ij_brand {
-    font-family: $ij-display;
+.o_lp_brand {
+    font-family: $lp-display;
     font-weight: 700;
     font-size: 24px;
     letter-spacing: 0.3em;
 }
 
-.o_ij_brand { margin-right: auto; }
+.o_lp_brand { margin-right: auto; }
 
 // Restaurant menus in the header
-.o_ij_menus {
+.o_lp_menus {
     display: flex;
     gap: 8px;
 }
 
-.o_ij_menu {
+.o_lp_menu {
     display: inline-flex;
     align-items: center;
     gap: 6px;
@@ -54,8 +54,8 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     padding: 0 16px;
     box-sizing: border-box;
     border-radius: 999px;
-    background: var(--ij-btn);
-    color: var(--ij-on-btn) !important;
+    background: var(--lp-btn);
+    color: var(--lp-on-btn) !important;
     font-weight: 600;
     font-size: 15px;
     white-space: nowrap;
@@ -75,10 +75,10 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     }
 }
 
-.o_ij_menu_name { font-weight: 800; }
+.o_lp_menu_name { font-weight: 800; }
 
 // The word "Menu" is only for screen readers ("Menu IMI"); the pills show the utensils icon.
-.o_ij_menu_word {
+.o_lp_menu_word {
     position: absolute;
     width: 1px;
     height: 1px;
@@ -88,10 +88,10 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 }
 
 // Language selector: Odoo's website.language_selector dropdown, restyled
-.o_ij_langs {
+.o_lp_langs {
     flex: none;
 
-    .o_ij_lang_btn {
+    .o_lp_lang_btn {
         display: inline-flex;
         align-items: center;
         gap: 8px;
@@ -100,7 +100,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
         border: 1px solid transparent !important;
         border-radius: 999px;
         background: transparent;
-        color: $ij-paper;
+        color: $lp-paper;
         font-size: 13px;
         font-weight: 600;
         letter-spacing: 0.08em;
@@ -115,7 +115,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
         border-radius: 2px;
     }
 
-    .o_ij_lang_menu {
+    .o_lp_lang_menu {
         min-width: 0;
         padding: 6px;
         border: 1px solid #3A3A36;
@@ -129,18 +129,18 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
             min-height: 44px;
             padding: 0 14px;
             border-radius: 10px;
-            color: $ij-paper;
+            color: $lp-paper;
             font-size: 13px;
             font-weight: 600;
             letter-spacing: 0.08em;
 
-            &:hover, &:focus { background: #2A2A26; color: $ij-paper; }
-            &.active { background: $ij-paper; color: $ij-ink; }
+            &:hover, &:focus { background: #2A2A26; color: $lp-paper; }
+            &.active { background: $lp-paper; color: $lp-ink; }
         }
     }
 }
 
-.o_ij_main {
+.o_lp_main {
     width: 100%;
     max-width: 1280px;
     margin: 0 auto;
@@ -153,24 +153,24 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 }
 
 // ---------- Banners ----------
-.o_ij_banners {
+.o_lp_banners {
     position: relative;
     border-radius: 20px;
     overflow: hidden;
-    background: #111;
+    background: var(--lp-card-bg, #111);
 }
 
-.o_ij_slides {
+.o_lp_slides {
     display: grid;
 }
 
-.o_ij_slide {
+.o_lp_slide {
     grid-area: 1 / 1;
     position: relative;
     height: 340px;
     overflow: hidden;
-    background: var(--ij-bg, #0B0B0C);
-    color: $ij-paper;
+    background: var(--lp-bg, #0B0B0C);
+    color: $lp-paper;
     opacity: 0;
     visibility: hidden;
     transition: opacity 0.6s ease, visibility 0s linear 0.6s;
@@ -182,7 +182,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     }
 }
 
-.o_ij_slide_bg {
+.o_lp_slide_bg {
     position: absolute;
     inset: 0;
 
@@ -195,7 +195,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 }
 
 // A finished banner (only a picture) shows as it is; a banner with texts darkens the picture under them.
-.o_ij_slide_text {
+.o_lp_slide_text {
     display: flex;
     flex-direction: row-reverse;
     align-items: center;
@@ -204,7 +204,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     padding: 28px 72px;
     box-sizing: border-box;
 
-    .o_ij_slide_bg::after {
+    .o_lp_slide_bg::after {
         content: "";
         position: absolute;
         inset: 0;
@@ -212,7 +212,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     }
 }
 
-.o_ij_slide_logo {
+.o_lp_slide_logo {
     position: relative;
     max-width: 34%;
     max-height: 80%;
@@ -220,14 +220,14 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     flex: 0 1 auto;
 }
 
-.o_ij_slide_plain .o_ij_slide_logo {
+.o_lp_slide_plain .o_lp_slide_logo {
     position: absolute;
     right: 3%;
     top: 50%;
     transform: translateY(-50%);
 }
 
-.o_ij_slide_copy {
+.o_lp_slide_copy {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -236,28 +236,28 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     max-width: 620px;
 }
 
-.o_ij_eyebrow {
+.o_lp_eyebrow {
     font-size: 13px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ij-accent);
+    color: var(--lp-accent);
 }
 
-.o_ij_headline {
-    font-family: $ij-display;
+.o_lp_headline {
+    font-family: $lp-display;
     font-weight: 800;
     font-size: 48px;
     line-height: 1;
     text-transform: uppercase;
 }
 
-.o_ij_text {
+.o_lp_text {
     font-size: 16px;
-    color: $ij-muted;
+    color: $lp-muted;
 }
 
-.o_ij_cta,
-.o_ij_card_cta {
+.o_lp_cta,
+.o_lp_card_cta {
     display: inline-block;
     padding: 12px 22px;
     border-radius: 999px;
@@ -265,12 +265,12 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     font-size: 16px;
 }
 
-.o_ij_cta {
-    background: var(--ij-accent);
-    color: var(--ij-on-accent);
+.o_lp_cta {
+    background: var(--lp-accent);
+    color: var(--lp-on-accent);
 }
 
-.o_ij_arrow {
+.o_lp_arrow {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
@@ -297,10 +297,10 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     }
 }
 
-.o_ij_prev { left: 10px; }
-.o_ij_next { right: 10px; }
+.o_lp_prev { left: 10px; }
+.o_lp_next { right: 10px; }
 
-.o_ij_dots {
+.o_lp_dots {
     position: absolute;
     left: 0;
     right: 0;
@@ -309,7 +309,7 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     justify-content: center;
 }
 
-.o_ij_dot {
+.o_lp_dot {
     width: 44px;
     height: 44px;
     border: none;
@@ -336,28 +336,28 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     }
 }
 
-// ---------- Restaurant cards and partner ----------
-.o_ij_cards {
+// ---------- Cards and partner ----------
+.o_lp_cards {
     position: relative;
     display: grid;
     grid-template-columns: 1fr;
     gap: 20px;
 }
 
-.o_ij_card {
+.o_lp_card {
     position: relative;
     display: block;
     min-height: 380px;
     border-radius: 20px;
     overflow: hidden;
-    background: #111;
-    color: $ij-paper;
+    background: var(--lp-card-bg, #111);
+    color: $lp-paper;
 
-    &:hover .o_ij_card_bg { transform: scale(1.03); }
-    &:hover .o_ij_card_cta { filter: brightness(1.08); }
+    &:hover .o_lp_card_bg { transform: scale(1.03); }
+    &:hover .o_lp_card_cta { filter: brightness(1.08); }
 }
 
-.o_ij_card_bg {
+.o_lp_card_bg {
     position: absolute;
     inset: 0;
     width: 100%;
@@ -366,13 +366,13 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     transition: transform 0.5s ease;
 }
 
-.o_ij_card_shade {
+.o_lp_card_shade {
     position: absolute;
     inset: 0;
     background: radial-gradient(ellipse at center, rgba(10, 10, 10, 0.82) 0%, rgba(10, 10, 10, 0.62) 55%, rgba(10, 10, 10, 0.45) 100%);
 }
 
-.o_ij_card_copy {
+.o_lp_card_copy {
     position: relative;
     display: flex;
     flex-direction: column;
@@ -385,41 +385,43 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     padding: 32px 24px;
 }
 
-.o_ij_card_logo {
-    width: 84px;
+// Round restaurant logos stay 84 px, wide wordmarks (Elite Arena, Trafika, Vet) get the width they need.
+.o_lp_card_logo {
+    width: auto;
+    max-width: 80%;
     height: 84px;
     object-fit: contain;
 }
 
-.o_ij_card_name {
-    font-family: $ij-display;
+.o_lp_card_name {
+    font-family: $lp-display;
     font-weight: 800;
     font-size: 56px;
     line-height: 1;
     letter-spacing: 0.12em;
 }
 
-.o_ij_card_tagline {
+.o_lp_card_tagline {
     font-size: 15px;
     letter-spacing: 0.14em;
     text-transform: uppercase;
-    color: var(--ij-accent);
+    color: var(--lp-accent);
 }
 
-.o_ij_card_hours {
+.o_lp_card_info {
     font-size: 15px;
-    color: $ij-muted;
+    color: $lp-muted;
 }
 
-.o_ij_card_cta {
+.o_lp_card_cta {
     margin-top: 4px;
     font-weight: 600;
-    background: var(--ij-btn);
-    color: var(--ij-on-btn);
+    background: var(--lp-btn);
+    color: var(--lp-on-btn);
 }
 
 // The partner medallion sits exactly between the cards: stacked on phones, side by side on wider screens.
-.o_ij_partner {
+.o_lp_partner {
     position: absolute;
     left: 50%;
     top: 50%;
@@ -430,44 +432,44 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     box-sizing: border-box;
     padding: 10px 22px;
     border-radius: 999px;
-    background: var(--ij-partner-bg);
-    border: 2px solid var(--ij-partner-border);
+    background: var(--lp-partner-bg);
+    border: 2px solid var(--lp-partner-border);
     box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
     gap: 4px;
-    color: $ij-paper;
+    color: $lp-paper;
     transition: box-shadow 0.2s ease;
 
     &[href]:hover { box-shadow: 0 8px 28px rgba(0, 0, 0, 0.55), 0 0 0 4px rgba(255, 255, 255, 0.12); }
 }
 
-.o_ij_partner_label {
+.o_lp_partner_label {
     font-size: 11px;
     font-weight: 600;
     letter-spacing: 0.24em;
     text-transform: uppercase;
-    color: var(--ij-partner-border);
+    color: var(--lp-partner-border);
 }
 
-.o_ij_partner_name {
-    font-family: $ij-display;
+.o_lp_partner_name {
+    font-family: $lp-display;
     font-weight: 800;
     font-size: 30px;
     line-height: 1;
     text-align: center;
 }
 
-.o_ij_partner_logo {
+.o_lp_partner_logo {
     max-width: 150px;
     max-height: 52px;
     object-fit: contain;
 }
 
 
-.o_ij_foot {
+.o_lp_foot {
     padding: 20px 24px 28px;
     text-align: center;
     font-size: 14px;
@@ -475,23 +477,45 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 }
 
 @media (min-width: 768px) {
-    .o_ij_cards {
+    .o_lp_cards {
         grid-template-columns: 1fr 1fr;
     }
 }
 
+// A card without a photo: a soft glow in its accent colour and a thin edge, so it does not melt into the page.
+.o_lp_card_plain {
+    background: radial-gradient(ellipse at 50% 35%, color-mix(in srgb, var(--lp-accent) 16%, transparent) 0%, transparent 70%),
+                var(--lp-card-bg, #111);
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+}
+
+// More than two cards (the company landing): all in one row on wide screens, smaller type.
+.o_lp_cards_many {
+    // Narrow cards leave little dark space around the text, so light photos (Vet) get a darker shade.
+    .o_lp_card_shade { background: rgba(10, 10, 10, 0.8); }
+    .o_lp_card, .o_lp_card_copy { min-height: 360px; }
+    .o_lp_card_name { font-size: 38px; letter-spacing: 0.08em; }
+    .o_lp_card_logo { height: 72px; }
+}
+
+@media (min-width: 1100px) {
+    .o_lp_cards_many {
+        grid-template-columns: repeat(var(--lp-cols), 1fr);
+    }
+}
+
 @media (max-width: 640px) {
-    .o_ij_head { padding: 12px; gap: 10px; }
+    .o_lp_head { padding: 12px; gap: 10px; }
 
     // One row: both menus and the language selector; the brand text is left out on phones.
-    .o_ij_head { flex-wrap: nowrap; gap: 8px; }
-    .o_ij_brand { display: none; }
+    .o_lp_head { flex-wrap: nowrap; gap: 8px; }
+    .o_lp_brand { display: none; }
 
-    .o_ij_menus {
+    .o_lp_menus {
         flex: 1;
         min-width: 0;
 
-        .o_ij_menu {
+        .o_lp_menu {
             flex: 1;
             min-width: 0;
             justify-content: center;
@@ -500,59 +524,64 @@ $ij-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
     }
 
-    .o_ij_langs .o_ij_lang_btn { padding: 0 10px; }
-    .o_ij_head { padding: 10px; }
-    .o_ij_main { padding: 10px; gap: 10px; }
+    .o_lp_langs .o_lp_lang_btn { padding: 0 10px; }
+    .o_lp_head { padding: 10px; }
+    .o_lp_main { padding: 10px; gap: 10px; }
 
     // Stacked cards with a normal gap; the medallion only overlays their edges and moves nothing.
     // The cards are tall enough that it never covers the logo or the button.
-    .o_ij_cards { gap: 10px; }
+    .o_lp_cards { gap: 10px; }
 
-    .o_ij_slide { height: 330px; }
+    .o_lp_slide { height: 330px; }
 
-    .o_ij_slide_text {
+    .o_lp_slide_text {
         flex-direction: column;
         align-items: flex-start;
         justify-content: center;
         padding: 18px 20px 44px;
         gap: 12px;
 
-        .o_ij_slide_bg::after {
+        .o_lp_slide_bg::after {
             background: linear-gradient(180deg, rgba(5, 5, 5, 0.45) 0%, rgba(5, 5, 5, 0.8) 60%, rgba(5, 5, 5, 0.88) 100%);
         }
     }
 
-    .o_ij_slide_copy { gap: 10px; }
+    .o_lp_slide_copy { gap: 10px; }
 
-    .o_ij_slide_logo {
+    .o_lp_slide_logo {
         max-width: 55%;
         max-height: 56px;
     }
 
-    .o_ij_headline { font-size: 32px; }
-    .o_ij_text { font-size: 15px; }
-    .o_ij_cta, .o_ij_card_cta { padding: 10px 18px; font-size: 15px; }
-    .o_ij_arrow { display: none; }
+    .o_lp_headline { font-size: 32px; }
+    .o_lp_text { font-size: 15px; }
+    .o_lp_cta, .o_lp_card_cta { padding: 10px 18px; font-size: 15px; }
+    .o_lp_arrow { display: none; }
 
-    .o_ij_card, .o_ij_card_copy { min-height: 330px; }
-    .o_ij_card_copy { gap: 8px; padding: 20px 16px; }
-    .o_ij_card_logo { width: 64px; height: 64px; }
-    .o_ij_card_name { font-size: 40px; }
-    .o_ij_card_tagline { font-size: 13px; }
-    .o_ij_card_hours { font-size: 14px; }
+    .o_lp_card, .o_lp_card_copy { min-height: 330px; }
+    .o_lp_cards_many {
+        .o_lp_card, .o_lp_card_copy { min-height: 220px; }
+        .o_lp_card_name { font-size: 32px; }
+        .o_lp_card_logo { height: 56px; }
+    }
+    .o_lp_card_copy { gap: 8px; padding: 20px 16px; }
+    .o_lp_card_logo { height: 64px; }
+    .o_lp_card_name { font-size: 40px; }
+    .o_lp_card_tagline { font-size: 13px; }
+    .o_lp_card_info { font-size: 14px; }
 
-    .o_ij_partner {
+    .o_lp_partner {
         width: 150px;
         min-height: 60px;
         padding: 6px 16px;
         gap: 2px;
     }
 
-    .o_ij_partner_label { font-size: 9px; }
-    .o_ij_partner_name { font-size: 22px; }
-    .o_ij_partner_logo { max-width: 110px; max-height: 34px; }
+    .o_lp_partner_label { font-size: 9px; }
+    .o_lp_partner_name { font-size: 22px; }
+    .o_lp_partner_logo { max-width: 110px; max-height: 34px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .o_ij_slide, .o_ij_slide.is-active, .o_ij_card_bg, .o_ij_dot span { transition: none; }
+    .o_lp_slide, .o_lp_slide.is-active, .o_lp_card_bg, .o_lp_dot span { transition: none; }
 }

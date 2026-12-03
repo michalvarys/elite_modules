@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="landing_page" name="Rozcestník">
+        <t t-call="website.layout">
+            <!-- The page has its own header and footer, the website ones are hidden. -->
+            <t t-set="no_header" t-value="True"/>
+            <t t-set="no_footer" t-value="True"/>
+            <t t-set="pageName" t-value="'landing'"/>
+            <t t-set="additional_title" t-value="landing.title"/>
+            <t t-set="meta_description" t-value="landing.meta_description"/>
+            <t t-set="head">
+                <link rel="preconnect" href="https://fonts.googleapis.com"/>
+                <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800&amp;family=Barlow:wght@400;500;600&amp;display=swap"/>
+                <!-- Barlow has no Cyrillic; Roboto Condensed covers it in Russian. -->
+                <link t-if="request.lang.code == 'ru_RU'" rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;600;800&amp;display=swap"/>
+            </t>
+            <div id="wrap" class="o_lp">
+                <header class="o_lp_head">
+                    <p class="o_lp_brand" t-out="landing.name"/>
+                    <t t-set="menu_cards" t-value="cards.filtered('menu_url')"/>
+                    <nav t-if="menu_cards" class="o_lp_menus" aria-label="Menus">
+                        <a t-foreach="menu_cards" t-as="card" class="o_lp_menu" t-att-href="card.menu_url"
+                           target="_blank" rel="noopener"
+                           t-attf-style="--lp-btn: #{card.button_color}; --lp-on-btn: #{card.button_text_color}">
+                            <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"/></svg>
+                            <span class="o_lp_menu_word">Menu</span>
+                            <span class="o_lp_menu_name" t-out="card.name"/>
+                        </a>
+                    </nav>
+                    <!-- Odoo's own website language selector (dropdown, js_change_lang), only restyled. -->
+                    <t t-call="website.language_selector">
+                        <t t-set="codes" t-value="True"/>
+                        <t t-set="no_text" t-value="True"/>
+                        <t t-set="flags" t-value="True"/>
+                        <t t-set="_div_classes" t-value="'o_lp_langs dropdown'"/>
+                        <t t-set="_btn_class" t-value="'o_lp_lang_btn'"/>
+                        <t t-set="_dropdown_menu_class" t-value="'dropdown-menu-end o_lp_lang_menu'"/>
+                    </t>
+                </header>
+
+                <main class="o_lp_main">
+                    <section t-if="banners" class="o_lp_banners" aria-roledescription="carousel"
+                             aria-label="News from our venues"
+                             t-att-data-interval="landing.banner_interval">
+                        <div class="o_lp_slides">
+                            <t t-foreach="banners" t-as="banner">
+                                <!-- An <a> without href is not a link, so a banner without URL is not clickable. -->
+                                <a t-att-href="banner.url or None"
+                                   t-attf-class="o_lp_slide #{'is-active' if banner_first else ''} #{'o_lp_slide_text' if banner.has_text else 'o_lp_slide_plain'}"
+                                   role="group" aria-roledescription="slide"
+                                   t-att-aria-label="banner.name"
+                                   t-att-inert="None if banner_first else 'inert'"
+                                   t-attf-style="--lp-bg: #{banner.background_color}; --lp-accent: #{banner.accent_color}; --lp-on-accent: #{banner.button_text_color}">
+                                    <picture t-if="banner.image" class="o_lp_slide_bg">
+                                        <source t-if="banner.image_mobile" media="(max-width: 640px)"
+                                                t-att-srcset="website.image_url(banner, 'image_mobile')"/>
+                                        <img t-att-src="website.image_url(banner, 'image')"
+                                             t-att-alt="'' if banner.has_text else banner.name"
+                                             t-att-loading="None if banner_first else 'lazy'"/>
+                                    </picture>
+                                    <img t-if="banner.logo" class="o_lp_slide_logo"
+                                         t-att-src="website.image_url(banner, 'logo')" t-att-alt="banner.name"/>
+                                    <div t-if="banner.has_text" class="o_lp_slide_copy">
+                                        <p class="o_lp_eyebrow" t-if="banner.eyebrow" t-out="banner.eyebrow"/>
+                                        <p class="o_lp_headline" t-if="banner.headline" t-out="banner.headline"/>
+                                        <p class="o_lp_text" t-if="banner.text" t-out="banner.text"/>
+                                        <span class="o_lp_cta" t-if="banner.button_label" t-out="banner.button_label"/>
+                                    </div>
+                                </a>
+                            </t>
+                        </div>
+                        <t t-if="len(banners) &gt; 1">
+                            <button type="button" class="o_lp_arrow o_lp_prev" aria-label="Previous banner">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>
+                            </button>
+                            <button type="button" class="o_lp_arrow o_lp_next" aria-label="Next banner">
+                                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>
+                            </button>
+                            <div class="o_lp_dots">
+                                <button t-foreach="banners" t-as="banner" type="button"
+                                        t-attf-class="o_lp_dot #{'is-active' if banner_first else ''}"
+                                        t-att-data-index="str(banner_index)"
+                                        t-att-aria-label="banner.name"
+                                        t-att-aria-current="'true' if banner_first else None">
+                                    <span/>
+                                </button>
+                            </div>
+                        </t>
+                    </section>
+
+                    <div t-attf-class="o_lp_cards #{'o_lp_cards_partner' if landing.partner_active else ''} #{'o_lp_cards_many' if len(cards) &gt; 2 else ''}"
+                         t-attf-style="--lp-cols: #{min(len(cards), 4)}">
+                        <a t-foreach="cards" t-as="card" t-attf-class="o_lp_card #{'' if card.photo else 'o_lp_card_plain'}" t-att-href="card.url"
+                           t-attf-style="--lp-card-bg: #{card.background_color}; --lp-accent: #{card.accent_color}; --lp-btn: #{card.button_color}; --lp-on-btn: #{card.button_text_color}">
+                            <img t-if="card.photo" class="o_lp_card_bg" t-att-src="website.image_url(card, 'photo')"
+                                 alt="" loading="lazy"/>
+                            <div t-if="card.photo" class="o_lp_card_shade"/>
+                            <div class="o_lp_card_copy">
+                                <img t-if="card.logo" class="o_lp_card_logo" t-att-src="website.image_url(card, 'logo')"
+                                     t-att-alt="card.name"/>
+                                <p class="o_lp_card_name" t-if="card.show_name or not card.logo" t-out="card.name"/>
+                                <p class="o_lp_card_tagline" t-if="card.tagline" t-out="card.tagline"/>
+                                <p class="o_lp_card_info" t-if="card.info" t-out="card.info"/>
+                                <span class="o_lp_card_cta" t-if="card.button_label" t-out="card.button_label"/>
+                            </div>
+                        </a>
+
+                        <t t-if="landing.partner_active">
+                            <a class="o_lp_partner" t-att-href="landing.partner_url or None"
+                               t-att-target="'_blank' if landing.partner_url else None"
+                               t-att-rel="'sponsored noopener' if landing.partner_url else None"
+                               t-attf-style="--lp-partner-bg: #{landing.partner_background}; --lp-partner-border: #{landing.partner_border}">
+                                <span class="o_lp_partner_label" t-if="landing.partner_label" t-out="landing.partner_label"/>
+                                <img t-if="landing.partner_logo" class="o_lp_partner_logo"
+                                     t-att-src="website.image_url(landing, 'partner_logo')" t-att-alt="landing.partner_name"/>
+                                <span t-else="" class="o_lp_partner_name" t-out="landing.partner_name"/>
+                            </a>
+                        </t>
+                    </div>
+                </main>
+
+                <footer class="o_lp_foot" t-if="landing.footer_text">
+                    <p t-out="landing.footer_text"/>
+                </footer>
+            </div>
+        </t>
+    </template>
+</odoo>

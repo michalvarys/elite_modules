@@ -3,8 +3,8 @@
 
     // Banner rotation on /imi-jack: arrows, dots, swipe; pauses on hover and focus.
     function setup(root) {
-        const slides = [...root.querySelectorAll(".o_ij_slide")];
-        const dots = [...root.querySelectorAll(".o_ij_dot")];
+        const slides = [...root.querySelectorAll(".o_lp_slide")];
+        const dots = [...root.querySelectorAll(".o_lp_dot")];
         if (slides.length < 2) {
             return;
         }
@@ -29,8 +29,8 @@
             });
         }
 
-        root.querySelector(".o_ij_prev").addEventListener("click", () => show(index - 1));
-        root.querySelector(".o_ij_next").addEventListener("click", () => show(index + 1));
+        root.querySelector(".o_lp_prev").addEventListener("click", () => show(index - 1));
+        root.querySelector(".o_lp_next").addEventListener("click", () => show(index + 1));
         dots.forEach((dot) => dot.addEventListener("click", () => show(Number(dot.dataset.index))));
 
         root.addEventListener("mouseenter", () => (paused = true));
@@ -63,7 +63,7 @@
     }
 
     function start() {
-        document.querySelectorAll(".o_ij_banners").forEach(setup);
+        document.querySelectorAll(".o_lp_banners").forEach(setup);
     }
 
     if (document.readyState === "loading") {
