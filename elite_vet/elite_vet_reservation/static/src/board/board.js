@@ -269,9 +269,17 @@ export class ReservationBoard extends Component {
         return this.state.soundOn ? _t("Zvuk při nové žádosti z webu je zapnutý – kliknutím vypnete")
             : _t("Zvuk při nové žádosti z webu je vypnutý – kliknutím zapnete");
     }
-    bandEditTitle(d) { return this.bandTitle(d) + (this.state.data.can_edit_shifts ? "\n" + _t("Klik = upravit službu") : ""); }
+    bandEditTitle(d) {
+        const hint = this.state.data.can_edit_shifts ? _t("Klik = upravit službu")
+            : this.canEditShiftNote ? _t("Klik = poznámka ke službě") : "";
+        return this.bandTitle(d) + (hint ? "\n" + hint : "");
+    }
+    get canEditShiftNote() { return Boolean(this.state.data && (this.state.data.can_edit_shifts || this.state.data.can_edit_shift_notes)); }
     linkedTitle(e) { return _t("Společný zákrok, také v: %s", e.linked); }
-    bandTitle(d) { return d.name + " " + d.time_label + (d.from_roster ? " · " + _t("z rozpisu služeb") : ""); }
+    bandTitle(d) {
+        return d.name + " " + d.time_label + (d.from_roster ? " · " + _t("z rozpisu služeb") : "")
+            + (d.note ? "\n" + _t("Poznámka: %s", d.note) : "");
+    }
     eventLeft(room) { return 4 + (room.lanes || 0) * (BAND_W + BAND_GAP); }
     eventStyle(room, e) {
         let style = "top:" + this.top(e.start) + "px;height:" + this.height(e.start, e.end) + "px";
@@ -346,7 +354,11 @@ export class ReservationBoard extends Component {
     }
     // A roster shift opens the shift (its change goes to the website too); a manual service its own form.
     editShift(d) {
-        if (!this.state.data.can_edit_shifts) return;
+        if (!this.state.data.can_edit_shifts) {
+            // Request 3. 12.: Recepce opens the service itself - only its note is editable there.
+            if (this.state.data.can_edit_shift_notes) this.openShiftForm("elite.vet.doctor.assignment", d.id);
+            return;
+        }
         if (d.shift_id) this.openShiftForm("elite.vet.shift", d.shift_id, { ev_keep_room: true });
         else this.openShiftForm("elite.vet.doctor.assignment", d.id);
     }

@@ -4,3 +4,5 @@ access_planning_slot_manager,elite.vet.planning.slot.manager,model_elite_vet_pla
 access_staff_request_manager,elite.vet.staff.request.manager,model_elite_vet_staff_request,elite_vet_calendar.group_calendar_manager,1,1,1,1
 access_staff_month_note_manager,elite.vet.staff.month.note.manager,model_elite_vet_staff_month_note,elite_vet_calendar.group_calendar_manager,1,1,1,1
 access_roster_month_manager,elite.vet.roster.month.manager,model_elite_vet_roster_month,elite_vet_calendar.group_calendar_manager,1,1,1,1
+access_staff_label_manager,elite.vet.staff.label.manager,model_elite_vet_staff_label,elite_vet_calendar.group_calendar_manager,1,1,1,1
+access_staff_label_user,elite.vet.staff.label.user,model_elite_vet_staff_label,base.group_user,1,0,0,0

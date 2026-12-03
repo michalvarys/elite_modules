@@ -145,3 +145,66 @@ class TestPlanner(ReservationCase):
         self.assertFalse(status[self.dr_b.id]["ok"])
         self.assertIn("přijímá rezervace", status[self.dr_b.id]["text"])
         self.assertIsNone(status[self.nurse.id]["ok"])
+
+    def test_labels_created_by_the_manager(self):
+        """Request 3. 12. (Lucie): own labels in the requests table instead of a note."""
+        data = self.P.set_request(self.month, self.nurse.id, self.day, "label", "celý den", False, "Svatba sestry")
+        label = self.env["elite.vet.staff.label"].search([("name", "=", "Svatba sestry")])
+        self.assertEqual(label.short, "SS")
+        req = [r for r in data["requests"] if r["member_id"] == self.nurse.id][0]
+        self.assertEqual((req["code"], req["label_id"], req["short"], req["note"]), ("label", label.id, "SS", "celý den"))
+        self.assertIn(label.id, [lb["id"] for lb in data["labels"]])
+        self.assertNotIn("label", [c["key"] for c in data["codes"]])
+        pill = data["people"][self.nurse.id][fields.Date.to_string(self.day)][0]
+        self.assertEqual((pill["kind"], pill["label"], pill["title"]), ("label", "SS", "Svatba sestry"))
+        self.assertEqual(data["balance"][self.nurse.id]["credited"], 0, "a label is not worked time")
+        # the same name again reuses the label; an existing one by id
+        self.P.set_request(self.month, self.dr_a.id, self.day, "label", None, False, "svatba sestry")
+        self.assertEqual(self.env["elite.vet.staff.label"].search_count([("name", "=ilike", "svatba sestry")]), 1)
+        # note only on an empty day
+        data = self.P.set_request(self.month, self.dr_b.id, self.day, "note", "přijde později")
+        req = [r for r in data["requests"] if r["member_id"] == self.dr_b.id][0]
+        self.assertEqual((req["code"], req["short"]), ("note", "✎"))
+        user = new_test_user(self.env, "sestra_stitky", groups="base.group_user")
+        with self.assertRaises(AccessError):
+            self.env["elite.vet.staff.label"].with_user(user).create({"name": "Nesmí"})
+        # the member cannot overwrite the management's label in Moje dostupnost
+        self.nurse.user_id = user
+        with self.assertRaises(UserError):
+            self.P.with_user(user).set_my_request(self.month, self.day, "can")
+
+    def test_read_only_roster_with_own_notes(self):
+        """Request 3. 12.: everybody sees the roster; notes only into one's own row."""
+        self.P.add_shift(self.month, self.morning.id, self.day, self.dr_a.id)
+        self.P.set_request(self.month, self.dr_a.id, self.day + timedelta(days=1), "D", "tajná poznámka vedení")
+        user = new_test_user(self.env, "sestra_rozpis", groups="base.group_user")
+        self.nurse.user_id = user
+        P = self.P.with_user(user)
+        data = P.view_month(self.month)
+        self.assertEqual(data["me"], self.nurse.id)
+        day = fields.Date.to_string(self.day)
+        self.assertTrue(data["people"][self.dr_a.id][day])
+        self.assertNotIn("balance", data)
+        self.assertNotIn("tajná poznámka vedení", str(data), "the others' notes are not shown")
+        data = P.set_my_day_note(self.month, day, "do 14:00")
+        self.assertEqual(data["my_notes"][day], "do 14:00")
+        req = self.env["elite.vet.staff.request"].search([("member_id", "=", self.nurse.id)])
+        self.assertEqual((req.code, req.note, req.entered_by_member), ("note", "do 14:00", True))
+        self.assertIn(("note", "do 14:00"), [(r["code"], r["note"]) for r in self.P.load_month(self.month)["requests"]])
+        P.set_my_day_note(self.month, day, "")
+        self.assertFalse(req.exists())
+        # a note on a day with an absence keeps the absence
+        self.P.set_request(self.month, self.nurse.id, self.day, "D")
+        P.set_my_day_note(self.month, day, "svatba")
+        req = self.env["elite.vet.staff.request"].search([("member_id", "=", self.nurse.id)])
+        self.assertEqual((req.code, req.note), ("D", "svatba"))
+        data = P.set_my_month_note(self.month, "v lednu nemůžu ve středy")
+        self.assertEqual(data["my_month_note"], "v lednu nemůžu ve středy")
+        self.assertEqual(self.P.load_month(self.month)["notes"][self.nurse.id], "v lednu nemůžu ve středy")
+        with self.assertRaises(AccessError):
+            P.load_month(self.month)
+        with self.assertRaises(AccessError):
+            P.set_request(self.month, self.dr_a.id, day, "D")
+        portal = new_test_user(self.env, "portal_rozpis", groups="base.group_portal")
+        with self.assertRaises(AccessError):
+            self.P.with_user(portal).view_month(self.month)

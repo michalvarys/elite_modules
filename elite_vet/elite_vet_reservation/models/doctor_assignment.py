@@ -1,7 +1,7 @@
 from datetime import timedelta
 
 from odoo import _, api, fields, models
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 
 from .room import format_hour
 
@@ -9,6 +9,9 @@ from .room import format_hour
 ROSTER_SYNC = "elite_vet_roster_sync"
 # What the roster decides on a linked assignment; the rest (Only these procedures, Note) stays editable here.
 ROSTER_FIELDS = ("shift_id", "doctor_id", "room_id", "date", "hour_from", "hour_to", "hide_on_web")
+# Request 3. 12.: Recepce writes the note to a service like the managers; the rest stays the managers'.
+RECEPTION_FIELDS = ("note",)
+MANAGER_GROUP = "elite_vet_reservation.group_reservation_manager"
 
 
 class VetDoctorAssignment(models.Model):
@@ -35,7 +38,9 @@ class VetDoctorAssignment(models.Model):
         "elite.vet.procedure", "elite_vet_assignment_procedure_rel", "assignment_id", "procedure_id",
         string="Jen tyto úkony", help="Prázdné = všechny úkony, které se v ordinaci dělají.")
     specialization_ids = fields.Many2many(related="doctor_id.specialization_ids", readonly=True)
-    note = fields.Char(string="Poznámka")
+    note = fields.Char(string="Poznámka", help="Vidí ji recepce v kalendáři u lékařky. Píše ji recepce i správce.")
+    can_edit_service = fields.Boolean(compute="_compute_can_edit_service",
+                                      help="Správce rezervací mění celou službu, recepce jen poznámku.")
     hide_on_web = fields.Boolean(
         string="Skryto na webu",
         help="Lékařka se k této službě nenabízí v online objednávání (ani v seznamu lékařů, ani "
@@ -56,6 +61,18 @@ class VetDoctorAssignment(models.Model):
         for rec in self:
             rec.from_roster = bool(rec.shift_id)
 
+    def _compute_can_edit_service(self):
+        manager = self.env.user.has_group(MANAGER_GROUP)
+        for rec in self:
+            rec.can_edit_service = manager
+
+    def _check_reception_fields(self, vals=None):
+        """Recepce has write access only for the note (ACL write, this check for the rest)."""
+        if self.env.su or self.env.context.get(ROSTER_SYNC) or self.env.user.has_group(MANAGER_GROUP):
+            return
+        if vals is None or set(vals) - set(RECEPTION_FIELDS):
+            raise AccessError(_("Recepce u služby lékaře mění jen poznámku. Ostatní upravuje správce rezervací."))
+
     # ---------- linked assignments are owned by the roster ----------
     def _check_roster_owned(self, vals=None):
         if self.env.context.get(ROSTER_SYNC):
@@ -72,6 +89,7 @@ class VetDoctorAssignment(models.Model):
         return super().create(vals_list)
 
     def write(self, vals):
+        self._check_reception_fields(vals)
         self._check_roster_owned(vals)
         return super().write(vals)
 

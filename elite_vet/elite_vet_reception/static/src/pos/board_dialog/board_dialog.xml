@@ -80,8 +80,9 @@
                                     WinVet · <t t-esc="n.label"/>
                                 </span>
                                 <span t-foreach="room.doctors" t-as="d" t-key="d.id" class="badge o_ev_board_doctor_chip"
-                                      t-att-style="'background:' + d.color" t-att-title="d.name + ' ' + d.time_label">
+                                      t-att-style="'background:' + d.color" t-att-title="d.name + ' ' + d.time_label + (d.note ? ' · ' + d.note : '')">
                                     <t t-esc="d.name"/> <t t-esc="d.time_label"/>
+                                    <span t-if="d.note" class="o_ev_board_doctor_note">· <t t-esc="d.note"/></span>
                                 </span>
                             </div>
                         </div>

@@ -101,7 +101,9 @@
 // All headers must share one height or the column time axes would drift apart;
 // hence a fixed height, with a scrollbar instead of clipping.
 .evb-head { height: 100px; overflow-y: auto; }
-.evb-doctor-chip { color: #fff; font-weight: 600; }
+.evb-doctor-chip { color: #fff; font-weight: 600; max-width: 100%; overflow: hidden; text-overflow: ellipsis; }
+// request 3. 12.: the service's note next to the doctor (full text in the tooltip)
+.evb-doctor-note { font-weight: 400; font-style: italic; }
 .evb-overlap { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; font-weight: 600; }
 .evb-band {
     position: absolute; z-index: 1; border-radius: 4px; opacity: .85; overflow: hidden;

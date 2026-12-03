@@ -3,7 +3,7 @@ and light / custom procedure colours."""
 from datetime import timedelta
 
 from odoo import fields
-from odoo.exceptions import UserError, ValidationError
+from odoo.exceptions import AccessError, UserError, ValidationError
 from odoo.tests import Form, tagged
 
 from ..models.procedure import LIGHT_COLORS
@@ -146,6 +146,49 @@ class TestSecondRoom(ReservationCase):
         w.allow_overlap = True
         w.action_add()
         self.assertEqual(r.linked_reservation_id.doctor_id, self.dr_b)
+
+    def test_unpair_makes_both_independent(self):
+        """Request 3. 12.: Odpárovat - each time on its own, deleting the original keeps the copy."""
+        r = self.main_reservation()
+        d = r.add_second_room(self.room2, self.dr_b)
+        d.with_user(self.reception).action_unpair_second_room()
+        self.assertFalse(r.linked_reservation_id or d.linked_reservation_id or d.is_second_room)
+        self.assertIn("Odpárováno", r.message_ids[:1].body)
+        d.action_reschedule(self.dt(self.day, 13, 0))
+        self.assertEqual(r.start, self.dt(self.day, 9, 0), "the original keeps its time")
+        r.action_reschedule(self.dt(self.day, 11, 0))
+        self.assertEqual(d.start, self.dt(self.day, 13, 0), "the former copy keeps its time")
+        r.with_user(self.reception).unlink()
+        self.assertTrue(d.exists() and d.state == "confirmed")
+        with self.assertRaises(UserError):
+            d.action_unpair_second_room()
+        d.add_second_room(self.surgery)   # a normal reservation again: may get a second room
+
+    def test_unpair_orphaned_copy(self):
+        """A copy whose main reservation was deleted becomes an ordinary reservation."""
+        r = self.main_reservation()
+        d = r.add_second_room(self.room2, self.dr_b)
+        r.unlink()
+        self.assertTrue(d.is_second_room)
+        d.action_unpair_second_room()
+        self.assertFalse(d.is_second_room)
+        ev = {e["id"]: e for e in self.R.board_data(fields.Date.to_string(self.day))["events"]}
+        self.assertFalse(ev[d.id]["linked"])
+
+    def test_reception_writes_only_the_service_note(self):
+        """Request 3. 12.: Recepce writes the note to a doctor's service like the managers."""
+        a = self.assign(self.dr_a, self.room1, self.day, 8.0, 14.0).with_user(self.reception)
+        a.note = "do 12:00 jen operace"
+        self.assertEqual(a.note, "do 12:00 jen operace")
+        self.assertFalse(a.can_edit_service)
+        with self.assertRaises(AccessError):
+            a.hour_to = 12.0
+        with self.assertRaises(AccessError):
+            a.unlink()
+        doctors = self.R.with_user(self.reception).board_data(fields.Date.to_string(self.day))
+        chip = [d for room in doctors["rooms"] for d in room["doctors"] if d["id"] == a.id][0]
+        self.assertEqual(chip["note"], "do 12:00 jen operace")
+        self.assertTrue(doctors["can_edit_shift_notes"])
 
     def test_wizard_prefills_doctor_on_duty(self):
         r = self.main_reservation()

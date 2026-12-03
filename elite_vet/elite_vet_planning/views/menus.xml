@@ -9,10 +9,15 @@
               action="action_staff_request" sequence="27"/>
     <menuitem id="menu_planning_row" name="Plan sections" parent="elite_vet_calendar.menu_rozpis_root"
               action="action_planning_row" sequence="35"/>
+    <menuitem id="menu_staff_label" name="Labels" parent="elite_vet_calendar.menu_rozpis_root"
+              action="action_staff_label" sequence="37"/>
 
     <!-- Every internal user; the page itself checks the account is linked to a team member. -->
     <menuitem id="menu_my_availability_root" name="My shifts" sequence="49"
               groups="base.group_user"/>
     <menuitem id="menu_my_availability" name="My availability" parent="menu_my_availability_root"
               action="action_my_availability" sequence="10"/>
+    <!-- Request 3. 12.: the whole team's roster read-only, with one's own notes -->
+    <menuitem id="menu_roster_view" name="Shift roster" parent="menu_my_availability_root"
+              action="action_roster_view" sequence="20"/>
 </odoo>

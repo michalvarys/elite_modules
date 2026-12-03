@@ -57,6 +57,9 @@
                             invisible="kind != 'block' or not id or state in ('cancelled','done','no_show')"/>
                     <button name="action_add_second_room" type="object" string="Přidat druhou ordinaci"
                             invisible="kind == 'block' or state != 'confirmed' or linked_reservation_id or is_second_room"/>
+                    <button name="action_unpair_second_room" type="object" string="Odpárovat"
+                            invisible="kind == 'block' or not (linked_reservation_id or is_second_room)"
+                            confirm="Odpárovat od druhé ordinace? Obě rezervace pak budou samostatné: čas, zrušení i smazání jedné se druhé nedotkne a klient může dostávat e-maily z obou."/>
                     <button name="action_match_client" type="object" string="Spárovat klienta"
                             invisible="partner_id or kind == 'block'"/>
                     <field name="state" widget="statusbar" statusbar_visible="web_new,confirmed,done" invisible="kind == 'block'"/>

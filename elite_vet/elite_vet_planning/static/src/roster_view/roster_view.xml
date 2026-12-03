@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="elite_vet_planning.RosterView">
+        <div class="evp o_action">
+            <div class="evp-toolbar">
+                <div class="btn-group">
+                    <button class="btn btn-secondary" t-on-click="() => this.goMonth(-1)" title="Previous month">‹</button>
+                    <span class="btn btn-light evp-month" t-esc="monthLabel"/>
+                    <button class="btn btn-secondary" t-on-click="() => this.goMonth(1)" title="Next month">›</button>
+                </div>
+                <div class="evp-tools">
+                    <span t-if="state.busy" class="text-muted evp-saving">Saving…</span>
+                </div>
+            </div>
+            <div t-if="state.data" class="evp-body">
+                <div t-if="!state.data.published" class="alert alert-info py-2">
+                    This month's roster is a draft that has not been published yet – shifts may still change.
+                </div>
+                <p class="text-muted evp-help">
+                    Read-only. In your own row click a day to write a note to it; the month note is at the end of the row. Only you and the management see your notes.
+                </p>
+                <div class="evp-scroll">
+                    <table class="evp-grid evp-people evp-roster-view">
+                        <thead>
+                            <tr>
+                                <th class="evp-head-row">Full name</th>
+                                <t t-foreach="state.data.days" t-as="day" t-key="day.date">
+                                    <th t-att-class="dayClass(day, 'evp-day')" t-att-title="day.holiday or day.note or null">
+                                        <div class="evp-day-num" t-esc="day.day"/>
+                                        <div class="evp-day-wd" t-esc="weekdayAbbr(day)"/>
+                                        <div t-if="day.note" class="evp-day-note" t-esc="day.note"/>
+                                    </th>
+                                </t>
+                                <th class="evp-note-col">Month note</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="staffGroups" t-as="group" t-key="group.key">
+                                <t t-foreach="group.staff" t-as="m" t-key="m.id">
+                                    <tr t-attf-class="#{m_first ? 'evp-row-first' : ''} #{isMe(m) ? 'evp-me' : ''}">
+                                        <th class="evp-head-row">
+                                            <span class="evp-chip" t-attf-style="background:#{m.color};color:#{textOn(m.color)}" t-esc="m.initials"/>
+                                            <span class="evp-member-name" t-esc="m.name"/>
+                                            <small class="d-block text-muted" t-esc="group.label"/>
+                                        </th>
+                                        <t t-foreach="state.data.days" t-as="day" t-key="day.date">
+                                            <td t-att-class="dayClass(day, 'evp-pcell' + (isMe(m) ? ' evp-mine' : ''))"
+                                                t-att-title="isMe(m) and myNote(day) or null"
+                                                t-on-click="() => this.openNote(m, day)">
+                                                <div t-foreach="personDay(m, day)" t-as="p" t-key="p_index"
+                                                     t-attf-class="evp-pill evp-p-#{p.kind} #{p.code ? 'evp-p-absence-' + p.code : ''}"
+                                                     t-att-style="pillStyle(p)" t-att-title="p.title or null">
+                                                    <t t-esc="p.label"/><small t-if="p.sub" t-esc="p.sub"/>
+                                                </div>
+                                                <div t-if="isMe(m) and myNote(day)" class="evp-my-note" t-esc="myNote(day)"/>
+                                            </td>
+                                        </t>
+                                        <td class="evp-note-col">
+                                            <input t-if="isMe(m)" class="form-control form-control-sm"
+                                                   t-att-value="state.data.my_month_note" placeholder="Note…"
+                                                   t-on-change="saveMonthNote"/>
+                                        </td>
+                                    </tr>
+                                </t>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+                <div t-if="!state.data.me" class="alert alert-warning mt-3">
+                    Your account is not linked to a team member, so you cannot write notes. Ask the management to link it in Rozpis služeb › Lékařky › Účet.
+                </div>
+            </div>
+
+            <div t-if="state.edit" class="evp-modal-back" t-on-click.self="() => this.state.edit = null">
+                <div class="evp-modal evp-modal-sm" role="dialog">
+                    <div class="evp-modal-head">
+                        <b t-esc="dayTitle(state.edit.day)"/>
+                        <button class="btn-close" t-on-click="() => this.state.edit = null" aria-label="Close"/>
+                    </div>
+                    <input class="form-control mb-2" t-model="state.edit.note" placeholder="Note for the day, e.g. until 14:00"
+                           t-on-keydown="(ev) => ev.key === 'Enter' and this.saveNote()"/>
+                    <div class="evp-modal-foot">
+                        <button class="btn btn-sm btn-outline-secondary" t-on-click="() => this.state.edit = null">Cancel</button>
+                        <button class="btn btn-sm btn-primary" t-on-click="saveNote">Save</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

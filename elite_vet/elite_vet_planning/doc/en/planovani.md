@@ -21,7 +21,9 @@ English gloss in brackets the first time it appears in a section.
 | **Rozpis služeb → Personál** (Shift roster → Staff) | Správce rozpisu | Role, abbreviation, contract hours, colour, holiday, account |
 | **Rozpis služeb → Dostupnost a absence** (Shift roster → Availability and absences) | Správce rozpisu | List of all availability and absence records |
 | **Rozpis služeb → Úseky plánu** (Shift roster → Plan sections) | Správce rozpisu | Sections (Recepce, Ordinace 1…), their shifts and times |
+| **Rozpis služeb → Štítky** (Shift roster → Labels) | Správce rozpisu | Own labels of Požadavky na směny: name, short, colour |
 | **Moje směny → Moje dostupnost** (My shifts → My availability) | Every team member with an account | Your own availability and planned shifts |
+| **Moje směny → Rozpis služeb** (My shifts → Shift roster) | Every employee | The whole team's roster read-only, your own notes |
 
 The **Správce rozpisu** right is set in **Nastavení → Uživatelé** (Settings → Users), in the **Rozpis
 služeb** part.
@@ -164,8 +166,8 @@ The panel above the plan: people by role in the rows, days in the columns. Open 
 name, and change its size by dragging the bottom edge. The browser remembers both.
 
 A click in a cell opens the choice of record. You can add **Poznámka ke dni** (Note for the day), remove the
-record with **Smazat záznam** (Delete record), or change only the note of an existing record (**Uložit jen
-poznámku**, Save note only). The keyboard is faster: arrows move between cells, a letter writes a record,
+record with **Smazat záznam** (Delete record), or change only the note (**Uložit jen poznámku**, Save note only). On an empty day the
+note alone is saved and the cell shows **✎**. The keyboard is faster: arrows move between cells, a letter writes a record,
 **Del** deletes it and **Enter** opens the choice.
 
 | In the cell | Record | Key | Who enters it |
@@ -179,6 +181,14 @@ poznámku**, Save note only). The keyboard is faster: arrows move between cells,
 | L | **Lékař** (Doctor's appointment) | L | management only |
 | PN | **Nemoc (PN)** (Sick leave) | P | management only |
 | Š | **Školení / kongres** (Training / congress) | S | management only |
+
+**Labels.** For everything else (a wedding, an X-ray course, an internship…) there are own labels. In
+the cell window, below the records, is the part **Štítky** (Labels): click an existing label, or type a new
+name in the field **Nový štítek** (New label) and click **Přidat** (Add) or press Enter. The label is created
+and written into the cell at once. The cell and Přehled po lidech show the label's short text in its colour,
+the full name in the tooltip. Change the short text (by default the first letters of the words) and the
+colour in **Rozpis služeb → Štítky** (Shift roster → Labels), and archive a label you no longer need there. A
+label does not count in the hours balance, and a team member cannot change it in Moje dostupnost.
 
 A dot **•** in the cell means the person entered it themselves; a pencil **✎** means the day has a note. At
 the end of the row are the totals of **D** and **NV** for the month and the field **Poznámka k měsíci** (Note
@@ -328,3 +338,19 @@ you only need to correct the exceptions.
 **My shifts.** You see your planned shifts in a blue label on the day, with the section and time. Only management
 changes them. **Naplánováno** (Planned) also includes duties entered in **Rozpis lékařů** (Doctors' roster) and days
 of D and L, so the number can be higher than the total of the labels.
+
+## 13. Rozpis služeb (Shift roster, for the whole team)
+
+Open **Moje směny → Rozpis služeb** (My shifts → Shift roster). You see the whole team's roster for the
+month: shifts, absences and labels by person and day, the same as Přehled po lidech. Nothing can be changed
+here. Until the management publishes the month, a notice at the top says it is a draft.
+
+In **your own row** (it is highlighted) you can write notes:
+
+- **To a day:** click the day, type the note and click **Uložit** (Save) or press Enter. An empty text
+  deletes the note. The day's record (e.g. holiday) stays; the note is only added to it.
+- **To the month:** the field at the end of the row, saved when you leave the field.
+
+Only you and the management see your notes. The management has them in Požadavky na směny (✎ on the day
+and Poznámka k měsíci). You do not see other people's notes here. Without a linked account (Personál →
+Účet) you see the roster but cannot write notes.

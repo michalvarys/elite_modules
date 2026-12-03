@@ -347,8 +347,21 @@ export class Planner extends Component {
     openPicker(member, day) {
         const req = this.request(member.id, day.date);
         this.state.focus = this.requestCellKey(member, day);
-        this.state.picker = { member, day, note: req?.note || "" };
+        this.state.picker = { member, day, note: req?.note || "", newLabel: "" };
     }
+    // Request 3. 12.: the management's own labels (Svatba, Kurz …), a new one typed right here.
+    async pickLabel(labelId) {
+        const { member, day, note } = this.state.picker;
+        this.state.picker = null;
+        await this.call("set_request", member.id, day.date, "label", note, labelId);
+    }
+    async addLabel() {
+        const { member, day, note, newLabel } = this.state.picker;
+        if (!(newLabel || "").trim()) return;
+        this.state.picker = null;
+        await this.call("set_request", member.id, day.date, "label", note, false, newLabel.trim());
+    }
+    labelStyle(color) { return `background:${color};color:${textOn(color)};border-color:${color}`; }
     async pickCode(code) {
         const { member, day, note } = this.state.picker;
         this.state.picker = null;
@@ -358,7 +371,9 @@ export class Planner extends Component {
         const { member, day, note } = this.state.picker;
         const req = this.request(member.id, day.date);
         this.state.picker = null;
-        if (req) await this.call("set_request", member.id, day.date, req.code, note);
+        // a day without a record keeps just the note (code "note", shown as ✎)
+        if (req) await this.call("set_request", member.id, day.date, req.code, note, req.label_id || false);
+        else if ((note || "").trim()) await this.call("set_request", member.id, day.date, "note", note);
     }
     async onRequestKey(member, day, ev) {
         const key = ev.key.toLowerCase();
@@ -382,6 +397,10 @@ export class Planner extends Component {
         ev.preventDefault();
         await this.call("set_request", member.id, day.date, code, null);
         document.querySelector(`[data-req="${member.id}|${day.date}"]`)?.focus();
+    }
+    requestStyle(member, day) {
+        const req = this.request(member.id, day.date);
+        return req && req.code === "label" ? this.labelStyle(req.color) : "";
     }
     requestClass(member, day) {
         const req = this.request(member.id, day.date);

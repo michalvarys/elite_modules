@@ -8,6 +8,7 @@
                 <field name="date"/>
                 <field name="member_id"/>
                 <field name="code"/>
+                <field name="label_id" required="code == 'label'" invisible="code != 'label'"/>
                 <field name="note"/>
                 <field name="entered_by_member" optional="show"/>
             </list>
@@ -33,5 +34,30 @@
         <field name="name">Availability and absences</field>
         <field name="res_model">elite.vet.staff.request</field>
         <field name="view_mode">list</field>
+    </record>
+
+    <!-- Request 3. 12.: labels of the requests table (also created right in the cell dialog). -->
+    <record id="view_staff_label_list" model="ir.ui.view">
+        <field name="name">elite.vet.staff.label.list</field>
+        <field name="model">elite.vet.staff.label</field>
+        <field name="arch" type="xml">
+            <list string="Labels" editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="short"/>
+                <field name="color" widget="color"/>
+                <field name="active" widget="boolean_toggle" optional="show"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_staff_label" model="ir.actions.act_window">
+        <field name="name">Labels</field>
+        <field name="res_model">elite.vet.staff.label</field>
+        <field name="view_mode">list</field>
+        <field name="context">{'active_test': False}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No labels yet</p>
+            <p>Create a label right in Planning: click a cell of Shift requests, type the name under Labels and click Add.</p>
+        </field>
     </record>
 </odoo>

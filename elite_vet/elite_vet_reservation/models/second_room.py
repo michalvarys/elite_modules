@@ -5,6 +5,9 @@ Both reservations are linked (linked_reservation_id on both sides):
 - cancelled / done / no-show on the main reservation applies to the second one too,
 - cancelling only the second room keeps the main reservation (the second doctor is no longer needed),
 - the client receives e-mails only from the main reservation.
+
+Request 3. 12.: "Odpárovat" breaks the link - both become ordinary independent reservations
+(own time, own cancellation, deleting one keeps the other, e-mails from each).
 """
 from odoo import _, api, models
 from odoo.exceptions import UserError
@@ -73,6 +76,18 @@ class VetReservationSecondRoom(models.Model):
             if upd:
                 second.with_context(ev_linked_sync=True).write(upd)
         return res
+
+    def action_unpair_second_room(self):
+        """Break the two-doctor link from either side; also tidies a copy whose main was deleted."""
+        for rec in self:
+            pair = rec | rec.linked_reservation_id | self.search([("linked_reservation_id", "=", rec.id)])
+            if not (rec.linked_reservation_id or rec.is_second_room):
+                raise UserError(_("Rezervace %s není spárovaná s druhou ordinací.") % rec.name)
+            names = ", ".join(pair.mapped("name"))
+            pair.with_context(ev_linked_sync=True).write({"linked_reservation_id": False, "is_second_room": False})
+            for r in pair:
+                r._message_log(body=_("Odpárováno od druhé ordinace (%s). Rezervace je teď samostatná.") % names)
+        return True
 
     def action_add_second_room(self):
         self.ensure_one()

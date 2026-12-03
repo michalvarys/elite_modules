@@ -172,7 +172,8 @@
                                         </th>
                                         <t t-foreach="days" t-as="day" t-key="day.date">
                                             <td t-att-class="dayClass(day, 'evp-pcell')">
-                                                <div t-foreach="personDay(m, day)" t-as="p" t-key="p_index" t-attf-class="evp-pill evp-p-#{p.kind} #{p.code ? 'evp-p-absence-' + p.code : ''}">
+                                                <div t-foreach="personDay(m, day)" t-as="p" t-key="p_index" t-attf-class="evp-pill evp-p-#{p.kind} #{p.code ? 'evp-p-absence-' + p.code : ''}"
+                                                     t-att-style="p.color ? labelStyle(p.color) : null" t-att-title="p.title or null">
                                                     <t t-esc="p.label"/><small t-if="p.sub" t-esc="p.sub"/>
                                                 </div>
                                             </td>
@@ -270,6 +271,18 @@
                             </button>
                         </t>
                     </div>
+                    <div class="evp-labels">
+                        <div class="evp-labels-title">Labels</div>
+                        <button t-foreach="state.data.labels" t-as="lb" t-key="lb.id" class="btn btn-sm evp-label-btn"
+                                t-att-style="labelStyle(lb.color)" t-on-click="() => this.pickLabel(lb.id)">
+                            <b t-esc="lb.short"/> <t t-esc="lb.name"/>
+                        </button>
+                        <div class="input-group input-group-sm evp-label-new">
+                            <input class="form-control" t-model="state.picker.newLabel" placeholder="New label, e.g. Wedding"
+                                   t-on-keydown="(ev) => ev.key === 'Enter' and this.addLabel()"/>
+                            <button class="btn btn-outline-primary" t-att-disabled="!state.picker.newLabel.trim()" t-on-click="addLabel">Add</button>
+                        </div>
+                    </div>
                     <div class="evp-modal-foot">
                         <button class="btn btn-sm btn-outline-danger" t-on-click="() => this.pickCode(false)">Delete record</button>
                         <button class="btn btn-sm btn-secondary" t-on-click="saveNoteOnly">Save the note only</button>
@@ -310,7 +323,8 @@
                             <t t-foreach="days" t-as="day" t-key="day.date">
                                 <t t-set="req" t-value="request(m.id, day.date)"/>
                                 <td t-att-class="requestClass(m, day)" tabindex="0" t-att-data-req="m.id + '|' + day.date"
-                                    t-att-title="req and req.note or null"
+                                    t-att-title="req and ((req.label ? req.label + (req.note ? ' – ' : '') : '') + req.note) or null"
+                                    t-att-style="requestStyle(m, day)"
                                     t-on-click="() => this.openPicker(m, day)"
                                     t-on-keydown="(ev) => this.onRequestKey(m, day, ev)">
                                     <t t-if="req"><t t-esc="req.short"/><i t-if="req.self" class="evp-self">•</i><i t-if="req.note" class="evp-has-note">✎</i></t>

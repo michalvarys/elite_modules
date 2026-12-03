@@ -16,7 +16,9 @@ Nastavení lékařek, ordinací a rezervací popisuje
 | **Rozpis služeb → Personál** | Správce rozpisu | Role, zkratka, úvazek, barva, dovolená, účet |
 | **Rozpis služeb → Dostupnost a absence** | Správce rozpisu | Seznam všech záznamů o dostupnosti a absencích |
 | **Rozpis služeb → Úseky plánu** | Správce rozpisu | Úseky (Recepce, Ordinace 1…), jejich směny a časy |
+| **Rozpis služeb → Štítky** | Správce rozpisu | Vlastní štítky Požadavků na směny: název, zkratka, barva |
 | **Moje směny → Moje dostupnost** | Každý člen týmu s účtem | Vlastní dostupnost a naplánované směny |
+| **Moje směny → Rozpis služeb** | Každý zaměstnanec | Rozpis celého týmu jen pro čtení, vlastní poznámky |
 
 Právo **Správce rozpisu** se nastavuje v **Nastavení → Uživatelé**, část **Rozpis služeb**.
 
@@ -151,7 +153,8 @@ Panel nad plánem: v řádcích lidé podle role, ve sloupcích dny. Rozbalíte 
 na název, velikost změníte tažením za spodní okraj. Prohlížeč si obojí pamatuje.
 
 Klik do políčka otevře volbu záznamu. Můžete přidat **Poznámku ke dni**, záznam odebrat tlačítkem
-**Smazat záznam**, nebo u existujícího záznamu změnit jen poznámku (**Uložit jen poznámku**).
+**Smazat záznam**, nebo změnit jen poznámku (**Uložit jen poznámku**). U prázdného dne se uloží
+samotná poznámka a v políčku je **✎**.
 Rychlejší je klávesnice: šipkami se pohybujete mezi políčky, písmenem zapíšete záznam,
 **Del** ho smaže, **Enter** otevře volbu.
 
@@ -166,6 +169,14 @@ Rychlejší je klávesnice: šipkami se pohybujete mezi políčky, písmenem zap
 | L | Lékař | L | jen vedení |
 | PN | Nemoc (PN) | P | jen vedení |
 | Š | Školení / kongres | S | jen vedení |
+
+**Štítky.** Pro všechno ostatní (svatba, kurz RTG, stáž…) jsou vlastní štítky. V okně políčka
+je pod záznamy část **Štítky**: klikněte na existující štítek, nebo napište nový název do pole
+**Nový štítek** a klikněte **Přidat** (nebo Enter). Štítek se založí a hned zapíše do políčka.
+V políčku a v Přehledu po lidech je vidět zkratka štítku v jeho barvě, celý název v bublině.
+Zkratku (výchozí jsou první písmena slov) a barvu upravíte v **Rozpis služeb → Štítky**,
+nepotřebný štítek tam archivujete. Štítek se do bilance hodin nepočítá a člen týmu ho
+v Moje dostupnost nezmění.
 
 Tečka **•** v políčku znamená, že si to člověk zadal sám, tužka **✎**, že je u dne poznámka.
 Na konci řádku jsou součty **D** a **NV** za měsíc a pole **Poznámka k měsíci**. Šipkami **▲ ▼**
@@ -306,3 +317,19 @@ opravit výjimky.
 **Moje směny.** Naplánované směny vidíte v modrém štítku u dne, s úsekem a časem. Mění je jen
 vedení. Do **Naplánováno** se počítají i služby zadané v Rozpisu lékařů a dny D a L, takže
 číslo může být vyšší než součet štítků.
+
+## 13. Rozpis služeb (pro celý tým)
+
+Otevřete **Moje směny → Rozpis služeb**. Uvidíte rozpis celého týmu na měsíc: směny, absence
+a štítky po lidech a dnech, stejně jako v Přehledu po lidech. Nic tu nejde změnit. Dokud vedení
+měsíc nezveřejní, je nahoře upozornění, že jde o návrh.
+
+Do **svého řádku** (je podbarvený) si můžete psát poznámky:
+
+- **Ke dni:** klikněte na den, napište poznámku a klikněte **Uložit** (nebo Enter). Prázdný text
+  poznámku smaže. Záznam dne (např. dovolená) zůstane, jen se k němu přidá poznámka.
+- **K měsíci:** pole na konci řádku, uloží se po opuštění pole.
+
+Vaše poznámky vidíte jen vy a vedení. Vedení je má v Požadavcích na směny (✎ u dne a Poznámka
+k měsíci). Poznámky ostatních tu nevidíte. Bez propojeného účtu (Personál → Účet) rozpis
+uvidíte, ale poznámky psát nejde.
