@@ -16,6 +16,7 @@ elite-company.cz/imi-jack fungují dál.
   na více rozcestnících; teď jsou Elite Arena, Elite Trafika a Elite Vet na obou.
 - **Karty** vedou na weby firem nebo restaurací. Na počítači jsou vedle sebe (až čtyři v řadě), na mobilu pod sebou.
   Karta bez fotky má barvu pozadí a jemnou záři v barvě firmy; když logo obsahuje název, jde název vypnout.
+  Rozcestník Elite má všechny karty v jednom stylu: bez fotky a loga, jen záře v barvě firmy a texty.
 - **Medailon partnera** (logo a odkaz, který dodá partner) je uprostřed mezi dvěma kartami.
 - **V horní liště** tlačítka jídelních lístků (karty s vyplněným odkazem na lístek, otevřou PDF v novém okně)
   a přepínač jazyků **CS · EN · DE · RU**.
