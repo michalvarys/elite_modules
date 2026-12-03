@@ -1,6 +1,6 @@
 {
     "name": "Elite Vet - Plánování služeb",
-    "version": "18.0.1.2.0",
+    "version": "18.0.1.3.0",
     "category": "Website",
     "summary": "Měsíční plán služeb po úsecích, dostupnost a absence personálu, bilance hodin.",
     "description": """
@@ -37,6 +37,7 @@ Rozšiřuje Rozpis služeb (elite_vet_calendar) a Rezervace (elite_vet_reservati
         "web.assets_backend": [
             "elite_vet_planning/static/src/planner/*",
             "elite_vet_planning/static/src/my_availability/*",
+            "elite_vet_planning/static/src/roster_view/*",
         ],
         "web.report_assets_common": [
             "elite_vet_planning/static/src/report/roster_report.scss",

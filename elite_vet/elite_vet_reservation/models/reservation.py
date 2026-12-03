@@ -204,7 +204,7 @@ class VetReservation(models.Model):
     # Two-doctor procedure: a copy of the reservation in a second room (logic in second_room.py).
     linked_reservation_id = fields.Many2one("elite.vet.reservation", string="Společně s", copy=False, readonly=True,
                                  ondelete="set null",
-                                 help="Druhá rezervace téhož zákroku v jiné ordinaci. Přesun a zrušení platí pro obě.")
+                                 help="Druhá rezervace téhož zákroku v jiné ordinaci. Přesun a zrušení platí pro obě, dokud je neodpárujete.")
     is_second_room = fields.Boolean(string="Druhá ordinace", copy=False, readonly=True,
                                     help="Kopie pro druhou lékařku. Klientovi se z ní neposílají e-maily.")
 
@@ -858,7 +858,8 @@ class VetReservation(models.Model):
                 {"id": a.id, "doctor_id": a.doctor_id.id, "name": a.doctor_id.name,
                  "initials": name_initials(a.doctor_id.name), "color": doctor_color(a.doctor_id),
                  "from": int(round(a.hour_from * 60)), "to": int(round(a.hour_to * 60)),
-                 "from_roster": bool(a.shift_id), "shift_id": a.shift_id.id or False}
+                 "from_roster": bool(a.shift_id), "shift_id": a.shift_id.id or False,
+                 "note": a.note or ""}
                 for a in assignments if a.room_id == room])
             for d in shifts:
                 d["time_label"] = "%s–%s" % (minutes_label(d["from"]), minutes_label(d["to"]))
@@ -935,6 +936,8 @@ class VetReservation(models.Model):
         return {"date": day_str, "step": s.booking_slot_step,
                 # Rozpis služeb managers edit shifts from the board (click on a doctor, + Služba)
                 "can_edit_shifts": self.env.user.has_group("elite_vet_calendar.group_calendar_manager"),
+                # Request 3. 12.: Recepce writes the note to a doctor's service (click on the doctor)
+                "can_edit_shift_notes": self.env.user.has_group(RECEPTION_GROUP),
                 # Nová blokace, dragging and editing blocks: Správce rezervací only
                 "can_edit_blocks": self._can_edit_blocks(),
                 "axis": {"from": axis_from, "to": axis_to},

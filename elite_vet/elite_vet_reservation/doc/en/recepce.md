@@ -458,6 +458,11 @@ The two reservations are linked:
 - cancelling only the copy leaves the main reservation – the second doctor is no longer needed,
 - the client gets e-mails only once (from the main reservation).
 
+When each reservation should go its own way (a different time, cancel or delete only one), open
+either of them and click **Odpárovat** (Unpair). Both reservations are then independent: moving,
+cancelling or deleting one does not touch the other, and the client may get e-mails from both. The
+unpairing is written to the history of both reservations.
+
 ### Extending
 
 You **cannot** change the length by dragging the edge of a card. Instead:
@@ -815,8 +820,9 @@ her. On the website the client chooses a doctor on the **Podle lékaře** (By do
    her shifts (to the one standing in) or delete the room / shift; it carries over to reservations by
    itself. Services entered by hand (without the mark **Z rozpisu služeb**, From the shift roster) are
    edited directly in **Rozpis lékařů** (Doctors' roster). Rozpis služeb is edited by Správce rozpisu
-   (Roster manager), manual services by Správce rezervací (Reservation manager); reception can only
-   view Rozpis lékařů. A service can also be deleted in the calendar: click the doctor's name or stripe
+   (Roster manager), manual services by Správce rezervací (Reservation manager); reception can change only
+   the **note** of a service (in Rozpis lékařů or by clicking the doctor's name in the calendar). The
+   note shows in the calendar next to the doctor's name. A service can also be deleted in the calendar: click the doctor's name or stripe
    and then **Smazat službu** (Delete the service).
 2. From that moment the website stops offering times that need her.
 3. **Reschedule** – reservations already booked with her stay. You find them in the calendar by her

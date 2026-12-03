@@ -418,6 +418,11 @@ Obě rezervace jsou propojené:
 - zrušení jen kopie hlavní rezervaci nechá – druhá lékařka už není potřeba,
 - klient dostává e-maily jen jednou (z hlavní rezervace).
 
+Když má každá rezervace jít vlastní cestou (jiný čas, zrušit nebo smazat jen jednu), otevřete
+kteroukoli z nich a klikněte **Odpárovat**. Obě rezervace jsou pak samostatné: přesun, zrušení
+i smazání jedné se druhé nedotkne a klient může dostávat e-maily z obou. Odpárování se zapíše
+do historie obou rezervací.
+
 ### Prodloužení
 
 Přetažením okraje karty délku změnit **nejde**. Postup:
@@ -743,7 +748,8 @@ Na webu si klient lékařku vybírá v záložce **Podle lékaře**.
    (na zastupující) nebo smažte ordinaci / směnu; do rezervací se to propíše samo.
    Ručně zadané služby (bez označení **Z rozpisu služeb**) se upravují přímo
    v **Rozpis lékařů**. Rozpis služeb upravuje Správce rozpisu, ruční služby Správce rezervací;
-   recepce Rozpis lékařů jen vidí. Službu jde smazat i v kalendáři: klik na jméno nebo pruh
+   recepce u služby mění jen **poznámku** (v Rozpisu lékařů nebo klikem na jméno lékařky
+   v kalendáři). Poznámka je vidět v kalendáři u jména lékařky. Službu jde smazat i v kalendáři: klik na jméno nebo pruh
    lékařky a **Smazat službu**.
 2. Web od té chvíle přestane nabízet časy, které vyžadují právě ji.
 3. **Přeplánovat** – rezervace, které už na ni byly, zůstávají. Najdete je v kalendáři

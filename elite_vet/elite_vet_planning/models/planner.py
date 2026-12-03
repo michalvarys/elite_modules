@@ -15,7 +15,7 @@ from odoo.addons.elite_vet_reservation.models.live import notify_board
 from odoo.addons.elite_vet_reservation.models.shift import roster_hours
 
 from .doctor import STAFF_ROLES
-from .staff_request import ABSENCE_CODES, CREDITED_CODES, SELF_CODES, SHORT
+from .staff_request import ABSENCE_CODES, CREDITED_CODES, LABEL_COLOR, PICKER_CODES, SELF_CODES, SHORT, request_short
 
 ROLE_ORDER = {key: i for i, (key, _label) in enumerate(STAFF_ROLES)}
 MANAGER_GROUP = "elite_vet_calendar.group_calendar_manager"
@@ -151,7 +151,7 @@ class Planner(models.AbstractModel):
                 "vacation_left": member.vacation_left}
 
     @api.model
-    def _shift_vals(self, shift, slot=None):
+    def _shift_vals(self, shift, slot=None, booking=True):
         slot = slot if slot is not None else shift.planning_slot_id
         return {"id": shift.id, "date": fields.Date.to_string(shift.date), "slot_id": slot.id or 0,
                 "row_id": slot.row_id.id or 0, "member_id": shift.doctor_id.id,
@@ -159,7 +159,8 @@ class Planner(models.AbstractModel):
                 "room": shift.room_id.name or "", "type": shift.type_id.name or "",
                 "role": shift.doctor_id.staff_role if shift.doctor_id else "helper",
                 "hide_on_web": shift.hide_on_web, "web_visible": shift.web_visible,
-                "from_roster": not shift.planning_slot_id, "booking": self._booking_status(shift, slot)}
+                "from_roster": not shift.planning_slot_id,
+                "booking": self._booking_status(shift, slot) if booking else {"ok": None, "text": ""}}
 
     @api.model
     def _type_for_hours(self, slot, hour_from, hour_to):
@@ -211,11 +212,29 @@ class Planner(models.AbstractModel):
                                       "kind": "other"})
             out[member_id][day] = cells
         for req in requests:
-            if req.code in ABSENCE_CODES and req.member_id.id in member_ids:
-                day = fields.Date.to_string(req.date)
+            if req.member_id.id not in member_ids:
+                continue
+            day = fields.Date.to_string(req.date)
+            if req.code in ABSENCE_CODES:
                 out[req.member_id.id].setdefault(day, []).insert(0, {"label": SHORT[req.code], "sub": "",
                                                                       "kind": "absence", "code": req.code})
+            elif req.code == "label":   # request 3. 12.: the management's own labels too
+                out[req.member_id.id].setdefault(day, []).insert(0, {
+                    "label": request_short(req), "sub": "", "kind": "label", "title": req.label_id.name,
+                    "color": req.label_id.color or LABEL_COLOR})
         return out
+
+    @api.model
+    def _request_vals(self, req):
+        return {"member_id": req.member_id.id, "date": fields.Date.to_string(req.date), "code": req.code,
+                "short": request_short(req), "note": req.note or "", "self": req.entered_by_member,
+                "label_id": req.label_id.id or False, "label": req.label_id.name or "",
+                "color": (req.label_id.color or LABEL_COLOR) if req.code == "label" else ""}
+
+    @api.model
+    def _labels(self):
+        return [{"id": lb.id, "name": lb.name, "short": lb.short or "", "color": lb.color or LABEL_COLOR}
+                for lb in self.env["elite.vet.staff.label"].sudo().search([])]
 
     @api.model
     def _booking_status(self, shift, slot):
@@ -282,25 +301,31 @@ class Planner(models.AbstractModel):
 
     # ---------- management ----------
     @api.model
-    def load_month(self, month):
-        self._check_manager()
-        first, last = month_bounds(month)
-        members = self._members()
+    def _month_data(self, first, last, booking=True):
+        """What both Plánování and the read-only Rozpis služeb read (sudo: the latter is for everyone)."""
         Shift = self.env["elite.vet.shift"].sudo()
         shifts = Shift.search([("date", ">=", first), ("date", "<=", last)])
         day_notes = {}
         for note in shifts.filtered("type_id.is_note"):
             day_notes[note.date] = ", ".join(filter(None, [day_notes.get(note.date), note.display_name]))
         requests = self.env["elite.vet.staff.request"].sudo().search([("date", ">=", first), ("date", "<=", last)])
-        notes = self.env["elite.vet.staff.month.note"].sudo().search([("month", "=", first)])
         rows = self.env["elite.vet.planning.row"].sudo().search([])
         manual = self._manual_assignments(first, last)
-        balance = month_balance(members, shifts.filtered(lambda s: s.doctor_id in members), requests, first, last,
-                                manual.filtered(lambda a: a.doctor_id in members))
         shift_vals = []
         for shift in shifts.filtered(lambda x: not x.type_id.is_note and (x.doctor_id or x.helper_name)):
             slot = shift.planning_slot_id or self._roster_slot(shift, rows)
-            shift_vals.append(self._shift_vals(shift, slot))
+            shift_vals.append(self._shift_vals(shift, slot, booking=booking))
+        return shifts, day_notes, requests, rows, manual, shift_vals
+
+    @api.model
+    def load_month(self, month):
+        self._check_manager()
+        first, last = month_bounds(month)
+        members = self._members()
+        shifts, day_notes, requests, rows, manual, shift_vals = self._month_data(first, last)
+        notes = self.env["elite.vet.staff.month.note"].sudo().search([("month", "=", first)])
+        balance = month_balance(members, shifts.filtered(lambda s: s.doctor_id in members), requests, first, last,
+                                manual.filtered(lambda a: a.doctor_id in members))
         # Services entered straight in Rezervace › Rozpis lékařů (no shift): shown with a negative id.
         Slot = self.env["elite.vet.planning.slot"]
         for a in manual:
@@ -330,11 +355,10 @@ class Planner(models.AbstractModel):
             "roles": [{"key": k, "label": label} for k, label in self._selection("elite.vet.doctor", "staff_role")],
             # planned shifts and the ones entered in Rozpis služeb (shown in their slot, from_roster)
             "shifts": shift_vals,
-            "requests": [{"member_id": r.member_id.id, "date": fields.Date.to_string(r.date), "code": r.code,
-                          "short": SHORT[r.code], "note": r.note or "", "self": r.entered_by_member}
-                         for r in requests],
+            "requests": [self._request_vals(r) for r in requests],
             "codes": [{"key": k, "label": label, "short": SHORT[k], "absence": k in ABSENCE_CODES}
-                      for k, label in self._code_labels()],
+                      for k, label in self._code_labels() if k in PICKER_CODES],
+            "labels": self._labels(),
             "notes": {n.member_id.id: n.note or "" for n in notes},
             "balance": balance,
         }
@@ -492,9 +516,23 @@ class Planner(models.AbstractModel):
         return result
 
     @api.model
-    def set_request(self, month, member_id, day, code=False, note=None):
+    def set_request(self, month, member_id, day, code=False, note=None, label_id=False, new_label=False):
+        """label_id / new_label (request 3. 12.): put a label in the cell; a new name creates the
+        label first (or reuses one of the same name). code "note" = only the note."""
         self._check_manager()
-        self._write_request(self.env["elite.vet.doctor"].browse(member_id), day, code, note, by_member=False)
+        if new_label:
+            Label = self.env["elite.vet.staff.label"]
+            name = new_label.strip()
+            label = Label.with_context(active_test=False).search([("name", "=ilike", name)], limit=1)
+            if label and not label.active:
+                label.active = True
+            label_id = (label or Label.create({"name": name})).id
+        if label_id:
+            code = "label"
+        elif code == "label":
+            raise UserError(_("Choose the label."))
+        self._write_request(self.env["elite.vet.doctor"].browse(member_id), day, code, note, by_member=False,
+                            label_id=label_id)
         return self.load_month(month)
 
     @api.model
@@ -526,14 +564,14 @@ class Planner(models.AbstractModel):
         return self.load_month(month)
 
     @api.model
-    def _write_request(self, member, day, code, note, by_member):
+    def _write_request(self, member, day, code, note, by_member, label_id=False):
         Request = self.env["elite.vet.staff.request"].sudo()
         day = fields.Date.to_date(day)
         rec = Request.search([("member_id", "=", member.id), ("date", "=", day)])
-        if not code:
+        if not code or (code == "note" and note is not None and not note.strip()):
             rec.unlink()
             return
-        vals = {"code": code, "entered_by_member": by_member}
+        vals = {"code": code, "entered_by_member": by_member, "label_id": label_id if code == "label" else False}
         if note is not None:
             vals["note"] = note
         if rec:
@@ -567,9 +605,10 @@ class Planner(models.AbstractModel):
         result.update({
             "member": self._member_vals(member),
             "shifts": [dict(self._shift_vals(s), row=s.planning_slot_id.display_name or s.type_id.name or "") for s in shifts],
-            "requests": {fields.Date.to_string(r.date): {"code": r.code, "short": SHORT[r.code],
-                                                         "label": labels[r.code], "note": r.note or "",
-                                                         "locked": r.code not in SELF_CODES}
+            "requests": {fields.Date.to_string(r.date): {"code": r.code, "short": request_short(r),
+                                                         "label": r.label_id.name if r.code == "label" else labels[r.code],
+                                                         "note": r.note or "",
+                                                         "locked": r.code not in SELF_CODES + ("note",)}
                          for r in requests},
             "balance": month_balance(member, shifts, requests, first, last, self.env["elite.vet.doctor.assignment"].sudo().search(
                 [("doctor_id", "=", member.id), ("date", ">=", first), ("date", "<=", last),
@@ -589,9 +628,10 @@ class Planner(models.AbstractModel):
             raise UserError(_("Vacation, time off, doctor's visits, sick leave and training are entered by the management."))
         current = self.env["elite.vet.staff.request"].sudo().search([("member_id", "=", member.id),
                                                                      ("date", "=", day)])
-        if current and current.code not in SELF_CODES:
+        if current and current.code not in SELF_CODES + ("note",):
             raise UserError(_("The management has entered an absence for this day (%s). Agree on any change with them.")
-                            % dict(self._code_labels())[current.code])
+                            % (current.label_id.name if current.code == "label"
+                               else dict(self._code_labels())[current.code]))
         self._write_request(member, day, code, note, by_member=True)
         return self.my_month(month)
 
@@ -610,3 +650,66 @@ class Planner(models.AbstractModel):
                          "entered_by_member": True}
                         for i in range((last - start).days + 1) if start + timedelta(days=i) not in taken])
         return self.my_month(month)
+
+    # ---------- Rozpis služeb, read-only for the whole team (request 3. 12.) ----------
+    @api.model
+    def view_month(self, month):
+        """The month's shifts and absences of everybody, read-only; the logged-in member's own
+        day notes and month note (only hers - the others' notes stay with the management)."""
+        if not self.env.user._is_internal():
+            raise AccessError(_("Only staff can see the roster."))
+        first, last = month_bounds(month)
+        members = self._members()
+        _shifts, day_notes, requests, rows, _manual, shift_vals = self._month_data(first, last, booking=False)
+        # manual services of Rozpis lékařů (no shift) belong to the overview too
+        for a in self._manual_assignments(first, last):
+            slot = self._slot_for(rows, a.date, a.room_id, "doctor", False, a.hour_from)
+            shift_vals.append({"id": -a.id, "date": fields.Date.to_string(a.date), "slot_id": slot.id or 0,
+                               "row_id": slot.row_id.id or 0, "member_id": a.doctor_id.id, "helper_name": "",
+                               "hour_from": a.hour_from, "hour_to": a.hour_to, "room": a.room_id.name or ""})
+        me = self.env.user.sudo().elite_vet_doctor_id
+        mine = requests.filtered(lambda r: me and r.member_id == me and r.note)
+        month_note = self.env["elite.vet.staff.month.note"].sudo().search(
+            [("member_id", "=", me.id), ("month", "=", first)]) if me else False
+        return {
+            "month": fields.Date.to_string(first),
+            "published": self.env["elite.vet.roster.month"].is_published(first),
+            "days": self._days(first, last, day_notes),
+            "staff": [{"id": m.id, "name": m.name, "initials": m.initials or "?", "role": m.staff_role,
+                       "color": m.planning_color} for m in members],
+            "roles": [{"key": k, "label": label} for k, label in self._selection("elite.vet.doctor", "staff_role")],
+            "people": self._people_overview(members, shift_vals, requests, rows),
+            "me": me.id if me and me in members else False,
+            "my_notes": {fields.Date.to_string(r.date): r.note for r in mine},
+            "my_month_note": month_note.note or "" if month_note else "",
+        }
+
+    @api.model
+    def set_my_day_note(self, month, day, note):
+        """The logged-in member's note to one day of her row. A day without a record gets
+        a "Note only" record; the code of an existing one (also an absence) stays."""
+        member = self._my_member()
+        note = (note or "").strip()
+        Request = self.env["elite.vet.staff.request"].sudo()
+        day = fields.Date.to_date(day)
+        rec = Request.search([("member_id", "=", member.id), ("date", "=", day)])
+        if rec and rec.code == "note" and not note:
+            rec.unlink()
+        elif rec:
+            rec.note = note
+        elif note:
+            Request.create({"member_id": member.id, "date": day, "code": "note", "note": note,
+                            "entered_by_member": True})
+        return self.view_month(month)
+
+    @api.model
+    def set_my_month_note(self, month, note):
+        member = self._my_member()
+        first, _last = month_bounds(month)
+        Note = self.env["elite.vet.staff.month.note"].sudo()
+        rec = Note.search([("member_id", "=", member.id), ("month", "=", first)])
+        if rec:
+            rec.note = note
+        elif note:
+            Note.create({"member_id": member.id, "month": first, "note": note})
+        return self.view_month(month)

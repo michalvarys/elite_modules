@@ -175,6 +175,12 @@
     .evp-hint { color: #64748b; }
     .evp-helper { display: flex; gap: 6px; margin-top: 6px; }
     .evp-codes { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    // request 3. 12.: labels of the management in the request picker
+    .evp-labels { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; align-items: center; }
+    .evp-labels-title { width: 100%; font-weight: 600; font-size: 12px; color: #475569; }
+    .evp-label-btn { border: 1px solid; }
+    .evp-label-new { width: 100%; }
+    .evp-code-note { color: #64748b; }
     .evp-code-btn { text-align: left; border: 1px solid var(--evp-line); background: #fff; }
 
     // Moje dostupnost

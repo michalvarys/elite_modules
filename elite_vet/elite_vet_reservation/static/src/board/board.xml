@@ -165,10 +165,11 @@
                                     WinVet · <t t-esc="n.label"/>
                                 </span>
                                 <span t-foreach="room.doctors" t-as="d" t-key="d.id" class="badge evb-doctor-chip"
-                                      t-att-class="{'evb-editable': state.data.can_edit_shifts}"
+                                      t-att-class="{'evb-editable': canEditShiftNote}"
                                       t-att-style="'background:' + d.color" t-att-title="bandEditTitle(d)"
                                       t-on-click="() => this.editShift(d)">
                                     <t t-esc="d.name"/> <t t-esc="d.time_label"/>
+                                    <span t-if="d.note" class="evb-doctor-note">· <t t-esc="d.note"/></span>
                                 </span>
 
                             </div>

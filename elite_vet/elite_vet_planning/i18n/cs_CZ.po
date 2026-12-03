@@ -681,6 +681,7 @@ msgstr ""
 #. module: elite_vet_planning
 #: model:ir.model.fields,field_description:elite_vet_planning.field_elite_vet_planning_row__name
 #: model:ir.model.fields,field_description:elite_vet_planning.field_elite_vet_planning_slot__name
+#: model:ir.model.fields,field_description:elite_vet_planning.field_elite_vet_staff_label__name
 msgid "Name"
 msgstr "Název"
 
@@ -1039,6 +1040,8 @@ msgstr "Požadavky na směny"
 #. module: elite_vet_planning
 #. odoo-javascript
 #: code:addons/elite_vet_planning/static/src/planner/planner.js:0
+#: model:ir.actions.client,name:elite_vet_planning.action_roster_view
+#: model:ir.ui.menu,name:elite_vet_planning.menu_roster_view
 msgid "Shift roster"
 msgstr "Rozpis služeb"
 
@@ -1400,3 +1403,120 @@ msgstr ""
 #: code:addons/elite_vet_planning/static/src/planner/planner.xml:0
 msgid "No doctor"
 msgstr "Bez lékaře"
+
+#. module: elite_vet_planning
+#: model:ir.model.fields.selection,name:elite_vet_planning.selection__elite_vet_staff_request__code__label
+#: model:ir.model.fields,field_description:elite_vet_planning.field_elite_vet_staff_request__label_id
+msgid "Label"
+msgstr "Štítek"
+
+#. module: elite_vet_planning
+#: model:ir.model.fields.selection,name:elite_vet_planning.selection__elite_vet_staff_request__code__note
+msgid "Note only"
+msgstr "Jen poznámka"
+
+#. module: elite_vet_planning
+#: model:ir.model,name:elite_vet_planning.model_elite_vet_staff_label
+msgid "Request label"
+msgstr "Štítek požadavku"
+
+#. module: elite_vet_planning
+#: model:ir.model.fields,field_description:elite_vet_planning.field_elite_vet_staff_label__short
+msgid "Short"
+msgstr "Zkratka"
+
+#. module: elite_vet_planning
+#: model:ir.model.fields,field_description:elite_vet_planning.field_elite_vet_staff_label__color
+msgid "Colour"
+msgstr "Barva"
+
+#. module: elite_vet_planning
+#: model:ir.model.fields,help:elite_vet_planning.field_elite_vet_staff_label__short
+msgid "What the cell shows; empty = the first letters of the name."
+msgstr "Co se ukáže v buňce; prázdné = první písmena názvu."
+
+#. module: elite_vet_planning
+#: model:ir.model.fields,help:elite_vet_planning.field_elite_vet_staff_label__color
+msgid "Hex colour, e.g. #0ea5e9."
+msgstr "Barva v hex zápisu, např. #0ea5e9."
+
+#. module: elite_vet_planning
+#: model:ir.model.constraint,message:elite_vet_planning.constraint_elite_vet_staff_label_name_unique
+msgid "A label with this name already exists."
+msgstr "Štítek s tímto názvem už existuje."
+
+#. module: elite_vet_planning
+#. odoo-python
+#: code:addons/elite_vet_planning/models/planner.py:0
+#: code:addons/elite_vet_planning/models/staff_request.py:0
+msgid "Choose the label."
+msgstr "Vyberte štítek."
+
+#. module: elite_vet_planning
+#. odoo-python
+#: code:addons/elite_vet_planning/models/planner.py:0
+msgid "Only staff can see the roster."
+msgstr "Rozpis služeb vidí jen zaměstnanci."
+
+#. module: elite_vet_planning
+#: model:ir.actions.act_window,name:elite_vet_planning.action_staff_label
+#: model:ir.ui.menu,name:elite_vet_planning.menu_staff_label
+#: model_terms:ir.ui.view,arch_db:elite_vet_planning.view_staff_label_list
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/planner/planner.xml:0
+msgid "Labels"
+msgstr "Štítky"
+
+#. module: elite_vet_planning
+#: model_terms:ir.actions.act_window,help:elite_vet_planning.action_staff_label
+msgid "No labels yet"
+msgstr "Zatím žádné štítky"
+
+#. module: elite_vet_planning
+#: model_terms:ir.actions.act_window,help:elite_vet_planning.action_staff_label
+msgid "Create a label right in Planning: click a cell of Shift requests, type the name under Labels and click Add."
+msgstr "Štítek založíte přímo v Plánování: klikněte na buňku v Požadavcích na směny, pod Štítky napište název a klikněte Přidat."
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/planner/planner.xml:0
+msgid "New label, e.g. Wedding"
+msgstr "Nový štítek, např. Svatba"
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid "This month's roster is a draft that has not been published yet – shifts may still change."
+msgstr "Rozpis tohoto měsíce je zatím návrh, ještě není zveřejněný – směny se můžou změnit."
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid ""
+"Read-only. In your own row click a day to write a note to it; the month "
+"note is at the end of the row. Only you and the management see your notes."
+msgstr "Jen pro čtení. Ve svém řádku klikněte na den a napište k němu poznámku; poznámka k měsíci je na konci řádku. Vaše poznámky vidíte jen vy a vedení."
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid "Your account is not linked to a team member, so you cannot write notes. Ask the management to link it in Rozpis služeb › Lékařky › Účet."
+msgstr "Váš účet není propojený se zaměstnancem, poznámky proto psát nejde. Požádejte vedení o propojení v Rozpis služeb › Lékařky › Účet."
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid "Note for the day, e.g. until 14:00"
+msgstr "Poznámka ke dni, např. do 14:00"
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid "Cancel"
+msgstr "Zrušit"
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid "Save"
+msgstr "Uložit"

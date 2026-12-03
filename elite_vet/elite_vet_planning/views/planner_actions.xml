@@ -8,4 +8,8 @@
         <field name="name">My availability</field>
         <field name="tag">elite_vet_planning.my_availability</field>
     </record>
+    <record id="action_roster_view" model="ir.actions.client">
+        <field name="name">Shift roster</field>
+        <field name="tag">elite_vet_planning.roster_view</field>
+    </record>
 </odoo>

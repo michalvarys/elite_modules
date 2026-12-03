@@ -1,0 +1,10 @@
+// Rozpis služeb read-only (request 3. 12.); the rest comes from planner.scss (.evp).
+.evp .evp-roster-view {
+    .evp-me th.evp-head-row, .evp-me td { background-color: #f0f9ff; }
+    .evp-mine { cursor: pointer; }
+    .evp-mine:hover { box-shadow: inset 0 0 0 2px #7dd3fc; }
+    .evp-my-note {
+        margin-top: 2px; font-size: 10px; line-height: 1.15; color: #0369a1; font-style: italic;
+        max-width: 90px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+    }
+}
