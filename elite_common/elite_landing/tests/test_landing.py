@@ -24,6 +24,7 @@ class TestLandingData(TransactionCase):
             self.assertEqual(landing.banner_ids.mapped("name"), ["Elite Arena", "Elite Trafika", "Elite Vet"])
             self.assertEqual(self.env["elite.landing"]._for_website(landing.website_id), landing)
         self.assertTrue(imi_jack.partner_active)
+        self.assertTrue(imi_jack.partner_logo)
         self.assertFalse(company.partner_active)
         self.assertEqual(imi_jack.card_ids.mapped("url"), ["https://www.imi-restaurant.cz/en", "https://www.jackgrillbar.cz/en"])
         self.assertEqual(company.card_ids.mapped("name"), ["IMI & JACK", "Elite Arena", "Elite Trafika", "Elite Vet"])
@@ -155,12 +156,13 @@ class TestLandingPage(HttpCase):
         html = self._html()
         for text in ("Kde výkon potkává zážitek.", "Jak když tě trefí na bradu.", "https://www.imi-restaurant.cz/",
                      "https://www.jackgrillbar.cz/", "Steaky · Burgery · Whiskey bar", "o_lp_partner",
-                     "Coca-Cola", "o_lp_prev"):
+                     'alt="Coca-Cola Zero Zero"', "o_lp_prev"):
             self.assertIn(text, html)
         self.assertNotIn("o_lp_cards_many", html)
         # Without a link the medallion is not clickable; the page's own header and footer replace the website ones.
         self.assertNotIn('rel="sponsored noopener"', html)
         self.assertNotIn('id="top"', html)
+        self.assertIn("/web/image/elite.landing/%s/partner_logo" % self.imi_jack.id, html)
 
     def test_partner_logo_and_link(self):
         with file_open("elite_landing/static/src/img/arena-logo.png", "rb") as f:
