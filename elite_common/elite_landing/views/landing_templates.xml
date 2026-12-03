@@ -119,8 +119,18 @@
                     </div>
                 </main>
 
-                <footer class="o_lp_foot" t-if="landing.footer_text">
-                    <p t-out="landing.footer_text"/>
+                <!-- Way back to the main landing page (IMI & Jack -> Elite), the card there leads here. -->
+                <nav t-if="parent_url" class="o_lp_back">
+                    <a class="o_lp_back_link" t-att-href="parent_url">
+                        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+                        <span t-out="landing.parent_label or landing.parent_id.name"/>
+                    </a>
+                </nav>
+
+                <!-- Same footer as the restaurant websites (imi-restaurant.cz). -->
+                <footer class="o_lp_foot">
+                    <p class="o_lp_foot_copy" t-if="landing.footer_text">© <t t-out="landing.footer_text"/></p>
+                    <p class="o_lp_foot_credit">Created by <a href="https://www.michalvarys.eu/chytil-jste-se-do-site" target="_blank" rel="noopener">Michal Varys</a> · runs on <a href="https://www.varyshop.cz/jak-vypada-nas-system" target="_blank" rel="noopener">Varyshop</a></p>
                 </footer>
             </div>
         </t>

@@ -24,11 +24,16 @@ class TestLandingData(TransactionCase):
             self.assertEqual(landing.banner_ids.mapped("name"), ["Elite Arena", "Elite Trafika", "Elite Vet"])
             self.assertEqual(self.env["elite.landing"]._for_website(landing.website_id), landing)
         self.assertTrue(imi_jack.partner_active)
+        self.assertTrue(imi_jack.partner_logo)
         self.assertFalse(company.partner_active)
         self.assertEqual(imi_jack.card_ids.mapped("url"), ["https://www.imi-restaurant.cz/en", "https://www.jackgrillbar.cz/en"])
         self.assertEqual(company.card_ids.mapped("name"), ["IMI & JACK", "Elite Arena", "Elite Trafika", "Elite Vet"])
-        for card in imi_jack.card_ids | company.card_ids:
-            self.assertTrue(card.photo or card.logo, card.name)
+        for card in imi_jack.card_ids:
+            self.assertTrue(card.photo and card.logo, card.name)
+        # The company landing has one style for all cards: no photo, no logo, the name as text.
+        for card in company.card_ids:
+            self.assertFalse(card.photo or card.logo, card.name)
+            self.assertTrue(card.show_name, card.name)
 
     def test_company_domain_only_when_free(self):
         website = self.env.ref("elite_landing.website_company")
@@ -155,12 +160,35 @@ class TestLandingPage(HttpCase):
         html = self._html()
         for text in ("Kde výkon potkává zážitek.", "Jak když tě trefí na bradu.", "https://www.imi-restaurant.cz/",
                      "https://www.jackgrillbar.cz/", "Steaky · Burgery · Whiskey bar", "o_lp_partner",
-                     "Coca-Cola", "o_lp_prev"):
+                     'alt="Coca-Cola Zero Zero"', "o_lp_prev"):
             self.assertIn(text, html)
         self.assertNotIn("o_lp_cards_many", html)
         # Without a link the medallion is not clickable; the page's own header and footer replace the website ones.
         self.assertNotIn('rel="sponsored noopener"', html)
         self.assertNotIn('id="top"', html)
+        self.assertIn("/web/image/elite.landing/%s/partner_logo" % self.imi_jack.id, html)
+
+    def test_back_link_and_footer(self):
+        """IMI & Jack leads back to the Elite landing on its domain, in the visitor's language; both have the
+        footer of the restaurant websites."""
+        html = self._html()
+        self.assertIn('<a class="o_lp_back_link" href="%s/">' % COMPANY_DOMAIN, html)
+        self.assertIn("Zpět na rozcestník Elite", html)
+        self.assertIn("© IMI &amp; Jack · Zeyerova 952/1, Karlovy Vary", html)
+        self.assertIn('href="https://www.michalvarys.eu/chytil-jste-se-do-site"', html)
+        self.assertIn('href="https://www.varyshop.cz/jak-vypada-nas-system"', html)
+        self.assertIn("běží na", html)
+        html = self._html("/de")
+        self.assertIn('<a class="o_lp_back_link" href="%s/de">' % COMPANY_DOMAIN, html)
+        self.assertIn("läuft auf", html)
+        # The Elite landing is the top one: footer, no way back.
+        self._visit(self.company)
+        html = self._html()
+        self.assertNotIn("o_lp_back_link", html)
+        self.assertIn("© Elite · Karlovy Vary", html)
+        self.assertIn('href="https://www.varyshop.cz/jak-vypada-nas-system"', html)
+        with self.assertRaises(ValidationError):
+            self.company.parent_id = self.company
 
     def test_partner_logo_and_link(self):
         with file_open("elite_landing/static/src/img/arena-logo.png", "rb") as f:
@@ -190,13 +218,16 @@ class TestLandingPage(HttpCase):
         self.assertIn("--lp-cols: 4", html)
         for text in ('href="https://imi-jack.elite-company.cz/"', 'href="https://www.elite-arena.cz/"',
                      'href="https://www.elite-trafika.cz/"', 'href="https://www.elite-vet.cz/"',
-                     "Vybrat restauraci", "Kde výkon potkává zážitek.", 'alt="Elite Arena"'):
+                     "Vybrat restauraci", "Kde výkon potkává zážitek."):
             self.assertIn(text, html)
-        # No partner and no menu buttons; the logos carry the names of Arena, Trafika and Vet.
+        # No partner and no menu buttons. All cards in one style: name as text on a glow, no photo, no logo.
         self.assertNotIn('class="o_lp_partner"', html)
         self.assertNotIn("o_lp_menus", html)
-        self.assertNotIn('<p class="o_lp_card_name">Elite Arena</p>', html)
-        self.assertIn('<p class="o_lp_card_name">IMI &amp; JACK</p>', html)
+        for name in ("IMI &amp; JACK", "Elite Arena", "Elite Trafika", "Elite Vet"):
+            self.assertIn('<p class="o_lp_card_name">%s</p>' % name, html)
+        self.assertEqual(html.count("o_lp_card o_lp_card_plain"), 4)
+        self.assertNotIn("o_lp_card_bg", html)
+        self.assertNotIn("o_lp_card_logo", html)
         html = self._html("/de")
         for text in ('href="https://imi-jack.elite-company.cz/de"', 'href="https://www.elite-arena.cz/de"',
                      'href="https://www.elite-trafika.cz/"', 'href="https://www.elite-vet.cz/de"', "Tierklinik"):

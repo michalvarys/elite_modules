@@ -104,7 +104,11 @@ class EliteLanding(models.Model):
         help="Rozcestník je domovská stránka (/) tohoto webu, ve všech jeho jazycích.")
     title = fields.Char("Titulek stránky", translate=True, help="Název v záložce prohlížeče a ve vyhledávačích.")
     meta_description = fields.Char("Popis pro vyhledávače", translate=True)
-    footer_text = fields.Char("Text v patičce", translate=True)
+    footer_text = fields.Char("Text v patičce", translate=True, help="Ukáže se za © v patičce, např. IMI & Jack · Zeyerova 952/1.")
+    parent_id = fields.Many2one(
+        "elite.landing", "Hlavní rozcestník", ondelete="set null",
+        help="Nad patičkou se ukáže odkaz zpět na tento rozcestník (IMI & Jack → Elite).")
+    parent_label = fields.Char("Text odkazu zpět", translate=True, help="Prázdné = název hlavního rozcestníku.")
     banner_interval = fields.Integer("Střídání bannerů (s)", default=5, required=True)
     card_ids = fields.One2many("elite.landing.card", "landing_id", "Karty")
     banner_ids = fields.Many2many("elite.landing.banner", "elite_landing_banner_rel", "landing_id", "banner_id", "Bannery")
@@ -130,6 +134,20 @@ class EliteLanding(models.Model):
     @api.constrains("partner_background", "partner_border", "partner_url")
     def _check_values(self):
         _check(self, ("partner_background", "partner_border"), ("partner_url",))
+
+    @api.constrains("parent_id")
+    def _check_parent(self):
+        if any(landing.parent_id == landing for landing in self):
+            raise ValidationError(_("Rozcestník nemůže odkazovat sám na sebe."))
+
+    def _home_url(self, lang_code):
+        """The address of this landing page in the given language: its website's domain + the language prefix,
+        as Odoo builds it (no prefix for the default language, Czech if the language is not on that website)."""
+        self.ensure_one()
+        website = self.website_id
+        lang = website.language_ids.filtered(lambda l: l.code == lang_code)
+        path = "/%s" % lang.url_code if lang and lang != website.default_lang_id else "/"
+        return (website.domain or "") + path
 
     @api.model
     def _for_website(self, website):

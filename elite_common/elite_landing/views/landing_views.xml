@@ -41,6 +41,8 @@
                         <group>
                             <field name="footer_text"/>
                             <field name="banner_interval"/>
+                            <field name="parent_id" domain="[('id', '!=', id)]"/>
+                            <field name="parent_label" invisible="not parent_id"/>
                         </group>
                     </group>
                     <notebook>
