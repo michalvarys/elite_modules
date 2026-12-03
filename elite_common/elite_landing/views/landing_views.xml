@@ -125,6 +125,7 @@
                         </group>
                     </group>
                     <group string="Fotka">
+                        <field name="photo_background" widget="boolean_toggle"/>
                         <field name="photo" widget="image" options="{'size': [320, 0]}"/>
                     </group>
                 </sheet>
@@ -177,6 +178,7 @@
                             Hotový banner (třeba od Coca-Coly) stačí nahrát jako Obrázek a texty nechat prázdné.
                             Když texty vyplníte, obrázek se pod nimi ztmaví, aby byly čitelné.
                         </div>
+                        <field name="image_background" widget="boolean_toggle"/>
                         <field name="image" widget="image" options="{'size': [320, 0]}"/>
                         <field name="image_mobile" widget="image" options="{'size': [160, 0]}"/>
                         <field name="logo" widget="image" options="{'size': [160, 0]}"/>

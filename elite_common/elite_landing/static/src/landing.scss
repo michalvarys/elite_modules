@@ -555,10 +555,18 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     }
 }
 
-// A card without a photo: no edge, a lamp at the top centre that lights the card from above. Its light is a
-// cone starting at the top edge (not a blob cut off by it); on hover the lamp turns up.
+// A card without a photo: the card colour, no edge, lit by a lamp (below).
 .o_lp_card_plain {
     background: var(--lp-card-bg, #111);
+}
+
+// The lamp: a short glowing bar in the middle of the top edge and the cone of light under it, in the accent
+// colour. The light starts at the top edge, so it is never a glow cut off by it. Dimmed at rest, on hover it
+// turns up. Used by cards without a photo and banners without a picture.
+.o_lp_lamp {
+    --lp-lamp-w: 75%;
+    --lp-lamp-h: 85%;
+    --lp-lamp-bar: 30%;
     isolation: isolate;
 
     &::before,
@@ -569,33 +577,40 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
         z-index: -1;
         transition: opacity 0.45s ease;
     }
-    // The light: an ellipse whose centre lies on the top edge, so it fades downwards like a lamp's beam.
     &::before {
         inset: 0;
-        background: radial-gradient(ellipse 75% 85% at 50% 0%,
+        background: radial-gradient(ellipse var(--lp-lamp-w) var(--lp-lamp-h) at 50% 0%,
                         color-mix(in srgb, var(--lp-accent) 34%, transparent) 0%,
                         color-mix(in srgb, var(--lp-accent) 12%, transparent) 45%,
                         transparent 100%);
         opacity: 0.45;
     }
-    // The lamp itself: a short glowing bar on the top edge.
     &::after {
         top: 0;
-        left: 30%;
-        right: 30%;
+        left: var(--lp-lamp-bar);
+        right: var(--lp-lamp-bar);
         height: 2px;
         border-radius: 0 0 2px 2px;
         background: linear-gradient(90deg, transparent, var(--lp-accent), transparent);
         box-shadow: 0 0 18px 2px color-mix(in srgb, var(--lp-accent) 70%, transparent);
         opacity: 0.35;
     }
+}
 
-    &:hover::before,
-    &:focus-visible::before,
-    &:hover::after,
-    &:focus-visible::after {
+a.o_lp_lamp:hover,
+a.o_lp_lamp:focus-visible,
+.o_lp_banners:hover .o_lp_lamp {
+    &::before,
+    &::after {
         opacity: 1;
     }
+}
+
+// A banner is much wider than tall: a narrower, deeper cone and a longer bar.
+.o_lp_slide.o_lp_lamp {
+    --lp-lamp-w: 45%;
+    --lp-lamp-h: 120%;
+    --lp-lamp-bar: 35%;
 }
 
 // More than two cards (the company landing): all in one row on wide screens, smaller type.
@@ -693,5 +708,5 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
 
 @media (prefers-reduced-motion: reduce) {
     .o_lp_slide, .o_lp_slide.is-active, .o_lp_card_bg, .o_lp_dot span,
-    .o_lp_card_plain::before, .o_lp_card_plain::after { transition: none; }
+    .o_lp_lamp::before, .o_lp_lamp::after { transition: none; }
 }

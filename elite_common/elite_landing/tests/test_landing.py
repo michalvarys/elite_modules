@@ -210,6 +210,23 @@ class TestLandingPage(HttpCase):
         self.assertNotIn("o_lp_prev", html)  # one banner left: no arrows
         self.assertNotIn('class="o_lp_partner"', html)
 
+    def test_lamp_instead_of_photo(self):
+        """Switching the photo off keeps it stored, the card or banner then shines like a lamp."""
+        html = self._html()
+        self.assertEqual(html.count("o_lp_card_bg"), 2)
+        self.assertNotIn("o_lp_card_plain o_lp_lamp", html)
+        imi_card = self.imi_jack.card_ids[0]
+        imi_card.photo_background = False
+        trafika = self.env.ref("elite_landing.banner_trafika")
+        trafika.image_background = False
+        html = self._html()
+        self.assertTrue(imi_card.photo)
+        self.assertEqual(html.count("o_lp_card_bg"), 1)
+        self.assertEqual(html.count("o_lp_card o_lp_card_plain o_lp_lamp"), 1)
+        self.assertNotIn("/web/image/elite.landing.card/%s/photo" % imi_card.id, html)
+        self.assertNotIn("/web/image/elite.landing.banner/%s/image" % trafika.id, html)
+        self.assertIn('class="o_lp_slide  o_lp_slide_text o_lp_lamp" aria-label="Elite Trafika"', html)
+
     def test_company_landing(self):
         self._visit(self.company)
         html = self._html()
@@ -225,7 +242,7 @@ class TestLandingPage(HttpCase):
         self.assertNotIn("o_lp_menus", html)
         for name in ("IMI &amp; JACK", "Elite Arena", "Elite Trafika", "Elite Vet"):
             self.assertIn('<p class="o_lp_card_name">%s</p>' % name, html)
-        self.assertEqual(html.count("o_lp_card o_lp_card_plain"), 4)
+        self.assertEqual(html.count("o_lp_card o_lp_card_plain o_lp_lamp"), 4)
         self.assertNotIn("o_lp_card_bg", html)
         self.assertEqual(html.count('class="o_lp_card_logo"'), 4)
         html = self._html("/de")

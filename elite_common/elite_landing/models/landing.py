@@ -41,6 +41,8 @@ class EliteLandingBanner(models.Model):
     image_mobile = fields.Image("Obrázek na mobil", max_width=1440, max_height=1600,
                                 help="Nepovinné. Na úzkém displeji se ukáže místo hlavního obrázku. "
                                      "Doporučeno 800 × 860 px.")
+    image_background = fields.Boolean("Obrázek jako pozadí", default=True,
+                                      help="Vypnuto = obrázek se schová a banner svítí jako lampička v barvě zvýraznění.")
     logo = fields.Image("Logo", max_width=1000, max_height=1000, help="Nepovinné. Ukáže se vpravo, na mobilu nahoře.")
     eyebrow = fields.Char("Nadtitulek", translate=True, help="Malý text nad nadpisem, např. Herní aréna v Karlových Varech.")
     headline = fields.Char("Nadpis", translate=True)
@@ -81,7 +83,9 @@ class EliteLandingCard(models.Model):
     info = fields.Char("Doplňující řádek", translate=True, help="Např. otevírací doba nebo adresa.")
     button_label = fields.Char("Text tlačítka", translate=True)
     photo = fields.Image("Fotka na pozadí", max_width=1920, max_height=1920,
-                         help="Bez fotky má karta barvu pozadí.")
+                         help="Bez fotky karta svítí jako lampička v barvě podtitulku.")
+    photo_background = fields.Boolean("Fotka jako pozadí", default=True,
+                                      help="Vypnuto = fotka se schová a karta svítí jako lampička v barvě podtitulku.")
     logo = fields.Image("Logo", max_width=1000, max_height=512)
     background_color = fields.Char("Barva pozadí", default="#111111", required=True)
     accent_color = fields.Char("Barva podtitulku", default="#C8E85E", required=True)
