@@ -30,10 +30,10 @@ class TestLandingData(TransactionCase):
         self.assertEqual(company.card_ids.mapped("name"), ["IMI & JACK", "Elite Arena", "Elite Trafika", "Elite Vet"])
         for card in imi_jack.card_ids:
             self.assertTrue(card.photo and card.logo, card.name)
-        # The company landing has one style for all cards: no photo, no logo, the name as text.
+        # The company landing has one style for all cards: no photo, the logo above the name.
         for card in company.card_ids:
-            self.assertFalse(card.photo or card.logo, card.name)
-            self.assertTrue(card.show_name, card.name)
+            self.assertFalse(card.photo, card.name)
+            self.assertTrue(card.logo and card.show_name, card.name)
 
     def test_company_domain_only_when_free(self):
         website = self.env.ref("elite_landing.website_company")
@@ -220,14 +220,14 @@ class TestLandingPage(HttpCase):
                      'href="https://www.elite-trafika.cz/"', 'href="https://www.elite-vet.cz/"',
                      "Vybrat restauraci", "Kde výkon potkává zážitek."):
             self.assertIn(text, html)
-        # No partner and no menu buttons. All cards in one style: name as text on a glow, no photo, no logo.
+        # No partner and no menu buttons. All cards in one style: logo and name on a glow, no photo.
         self.assertNotIn('class="o_lp_partner"', html)
         self.assertNotIn("o_lp_menus", html)
         for name in ("IMI &amp; JACK", "Elite Arena", "Elite Trafika", "Elite Vet"):
             self.assertIn('<p class="o_lp_card_name">%s</p>' % name, html)
         self.assertEqual(html.count("o_lp_card o_lp_card_plain"), 4)
         self.assertNotIn("o_lp_card_bg", html)
-        self.assertNotIn("o_lp_card_logo", html)
+        self.assertEqual(html.count('class="o_lp_card_logo"'), 4)
         html = self._html("/de")
         for text in ('href="https://imi-jack.elite-company.cz/de"', 'href="https://www.elite-arena.cz/de"',
                      'href="https://www.elite-trafika.cz/"', 'href="https://www.elite-vet.cz/de"', "Tierklinik"):
