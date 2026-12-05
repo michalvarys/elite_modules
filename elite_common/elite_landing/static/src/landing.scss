@@ -54,21 +54,16 @@ $lp-display: 'Barlow Condensed', 'Roboto Condensed', 'Arial Narrow', sans-serif;
     padding: 0 16px;
     box-sizing: border-box;
     border-radius: 999px;
-    // Outlined at rest, filled on hover or press (same as the buttons on cards and banners).
-    background: transparent;
-    box-shadow: inset 0 0 0 1.5px var(--lp-btn);
-    color: var(--lp-btn) !important;
+    // Always filled (unlike the outlined buttons on cards and banners), a touch brighter on hover.
+    background: var(--lp-btn);
+    color: var(--lp-on-btn) !important;
     font-weight: 600;
     font-size: 15px;
     white-space: nowrap;
-    transition: background-color 0.25s ease, color 0.25s ease;
+    transition: filter 0.2s ease;
 
     &:hover,
-    &:active,
-    &:focus-visible {
-        background: var(--lp-btn);
-        color: var(--lp-on-btn) !important;
-    }
+    &:focus-visible { filter: brightness(1.1); }
 
     svg {
         width: 18px;
