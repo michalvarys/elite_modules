@@ -182,12 +182,15 @@ class TestPlanner(ReservationCase):
         P = self.P.with_user(user)
         data = P.view_month(self.month)
         self.assertEqual(data["me"], self.nurse.id)
+        self.assertEqual(data["editable"], [self.nurse.id], "a plain account writes only to itself")
+        with self.assertRaises(AccessError):
+            P.set_my_day_note(self.month, fields.Date.to_string(self.day), "cizí", self.dr_a.id)
         day = fields.Date.to_string(self.day)
         self.assertTrue(data["people"][self.dr_a.id][day])
         self.assertNotIn("balance", data)
         self.assertNotIn("tajná poznámka vedení", str(data), "the others' notes are not shown")
         data = P.set_my_day_note(self.month, day, "do 14:00")
-        self.assertEqual(data["my_notes"][day], "do 14:00")
+        self.assertEqual(data["notes"][self.nurse.id][day], "do 14:00")
         req = self.env["elite.vet.staff.request"].search([("member_id", "=", self.nurse.id)])
         self.assertEqual((req.code, req.note, req.entered_by_member), ("note", "do 14:00", True))
         self.assertIn(("note", "do 14:00"), [(r["code"], r["note"]) for r in self.P.load_month(self.month)["requests"]])
@@ -199,7 +202,7 @@ class TestPlanner(ReservationCase):
         req = self.env["elite.vet.staff.request"].search([("member_id", "=", self.nurse.id)])
         self.assertEqual((req.code, req.note), ("D", "svatba"))
         data = P.set_my_month_note(self.month, "v lednu nemůžu ve středy")
-        self.assertEqual(data["my_month_note"], "v lednu nemůžu ve středy")
+        self.assertEqual(data["month_notes"][self.nurse.id], "v lednu nemůžu ve středy")
         self.assertEqual(self.P.load_month(self.month)["notes"][self.nurse.id], "v lednu nemůžu ve středy")
         with self.assertRaises(AccessError):
             P.load_month(self.month)
@@ -208,3 +211,32 @@ class TestPlanner(ReservationCase):
         portal = new_test_user(self.env, "portal_rozpis", groups="base.group_portal")
         with self.assertRaises(AccessError):
             self.P.with_user(portal).view_month(self.month)
+
+    def test_reception_writes_notes_for_people_without_account(self):
+        """Request 6. 12.: nurses without an account write their notes at the reception; people with
+        an account stay locked to themselves."""
+        reception = new_test_user(self.env, "recepce_rozpis", groups="base.group_user")
+        reception.groups_id |= self.env.ref("elite_vet_reservation.group_reservation_reception")
+        doctor_user = new_test_user(self.env, "lekarka_rozpis", groups="base.group_user")
+        self.dr_a.user_id = doctor_user
+        P = self.P.with_user(reception)
+        data = P.view_month(self.month)
+        self.assertFalse(data["me"])
+        self.assertIn(self.nurse.id, data["editable"])
+        self.assertNotIn(self.dr_a.id, data["editable"])
+        day = fields.Date.to_string(self.day)
+        data = P.set_my_day_note(self.month, day, "do 12:00", self.nurse.id)
+        self.assertEqual(data["notes"][self.nurse.id][day], "do 12:00")
+        req = self.env["elite.vet.staff.request"].search([("member_id", "=", self.nurse.id)])
+        self.assertEqual((req.code, req.note, req.entered_by_member), ("note", "do 12:00", False))
+        data = P.set_my_month_note(self.month, "v lednu jen ranní", self.nurse.id)
+        self.assertEqual(data["month_notes"][self.nurse.id], "v lednu jen ranní")
+        with self.assertRaises(AccessError):
+            P.set_my_day_note(self.month, day, "přepsáno", self.dr_a.id)
+        with self.assertRaises(AccessError):
+            P.set_my_month_note(self.month, "přepsáno", self.dr_a.id)
+        # once the nurse gets her own account, the reception can no longer write for her
+        self.nurse.user_id = new_test_user(self.env, "sestra_s_uctem", groups="base.group_user")
+        self.assertNotIn(self.nurse.id, P.view_month(self.month)["editable"])
+        with self.assertRaises(AccessError):
+            P.set_my_day_note(self.month, day, "", self.nurse.id)

@@ -351,6 +351,12 @@ In **your own row** (it is highlighted) you can write notes:
   deletes the note. The day's record (e.g. holiday) stays; the note is only added to it.
 - **To the month:** the field at the end of the row, saved when you leave the field.
 
+**The reception for nurses without an account.** People without their own account (Personál → Účet is
+empty) write their notes at the reception: the reception account can write day and month notes into the rows
+of all team members without an account (the rows are highlighted yellow and marked “bez účtu”, no account).
+The reception cannot write into the rows of people with their own account; they write their notes themselves.
+As soon as a person gets an account, their row is locked for the reception.
+
 Only you and the management see your notes. The management has them in Požadavky na směny (✎ on the day
 and Poznámka k měsíci). You do not see other people's notes here. Without a linked account (Personál →
 Účet) you see the roster but cannot write notes.

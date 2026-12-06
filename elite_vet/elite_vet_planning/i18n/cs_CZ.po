@@ -1520,3 +1520,29 @@ msgstr "Zrušit"
 #: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
 msgid "Save"
 msgstr "Uložit"
+
+#. module: elite_vet_planning
+#. odoo-python
+#: code:addons/elite_vet_planning/models/planner.py:0
+msgid ""
+"You cannot write notes for this team member. People with their own account "
+"write their notes themselves."
+msgstr ""
+"K tomuto zaměstnanci poznámky psát nemůžete. Kdo má vlastní účet, píše si "
+"poznámky sám."
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid ""
+"At the reception you also write notes for team members without their own "
+"account (highlighted rows marked “no account”)."
+msgstr ""
+"Na recepci píšete poznámky i zaměstnancům bez vlastního účtu (podbarvené "
+"řádky s označením „bez účtu“)."
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/roster_view/roster_view.xml:0
+msgid "· no account"
+msgstr "· bez účtu"

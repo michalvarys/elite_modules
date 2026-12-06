@@ -330,6 +330,12 @@ Do **svého řádku** (je podbarvený) si můžete psát poznámky:
   poznámku smaže. Záznam dne (např. dovolená) zůstane, jen se k němu přidá poznámka.
 - **K měsíci:** pole na konci řádku, uloží se po opuštění pole.
 
+**Recepce za sestřičky bez účtu.** Kdo nemá vlastní účet (Personál → Účet je prázdný), zapisuje
+poznámky na recepci: účet recepce může psát poznámky ke dni i k měsíci do řádků všech zaměstnanců
+bez účtu (řádky jsou žlutě podbarvené a u role je „bez účtu“). Do řádků lidí s vlastním účtem
+recepce psát nemůže, ty si poznámky píšou sami. Jakmile člověk dostane účet, jeho řádek se pro
+recepci zamkne.
+
 Vaše poznámky vidíte jen vy a vedení. Vedení je má v Požadavcích na směny (✎ u dne a Poznámka
 k měsíci). Poznámky ostatních tu nevidíte. Bez propojeného účtu (Personál → Účet) rozpis
 uvidíte, ale poznámky psát nejde.
