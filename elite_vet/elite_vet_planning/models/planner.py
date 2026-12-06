@@ -19,6 +19,7 @@ from .staff_request import ABSENCE_CODES, CREDITED_CODES, LABEL_COLOR, PICKER_CO
 
 ROLE_ORDER = {key: i for i, (key, _label) in enumerate(STAFF_ROLES)}
 MANAGER_GROUP = "elite_vet_calendar.group_calendar_manager"
+RECEPTION_GROUP = "elite_vet_reservation.group_reservation_reception"
 
 
 def month_bounds(month):
@@ -668,9 +669,12 @@ class Planner(models.AbstractModel):
                                "row_id": slot.row_id.id or 0, "member_id": a.doctor_id.id, "helper_name": "",
                                "hour_from": a.hour_from, "hour_to": a.hour_to, "room": a.room_id.name or ""})
         me = self.env.user.sudo().elite_vet_doctor_id
-        mine = requests.filtered(lambda r: me and r.member_id == me and r.note)
-        month_note = self.env["elite.vet.staff.month.note"].sudo().search(
-            [("member_id", "=", me.id), ("month", "=", first)]) if me else False
+        editable = self._note_members(members)
+        month_notes = self.env["elite.vet.staff.month.note"].sudo().search(
+            [("member_id", "in", editable.ids), ("month", "=", first)])
+        notes = {m.id: {} for m in editable}
+        for r in requests.filtered(lambda r: r.member_id in editable and r.note):
+            notes[r.member_id.id][fields.Date.to_string(r.date)] = r.note
         return {
             "month": fields.Date.to_string(first),
             "published": self.env["elite.vet.roster.month"].is_published(first),
@@ -680,15 +684,41 @@ class Planner(models.AbstractModel):
             "roles": [{"key": k, "label": label} for k, label in self._selection("elite.vet.doctor", "staff_role")],
             "people": self._people_overview(members, shift_vals, requests, rows),
             "me": me.id if me and me in members else False,
-            "my_notes": {fields.Date.to_string(r.date): r.note for r in mine},
-            "my_month_note": month_note.note or "" if month_note else "",
+            # rows the user may write notes to: her own; Recepce also people without an account
+            "editable": editable.ids,
+            "notes": notes,
+            "month_notes": {n.member_id.id: n.note or "" for n in month_notes},
         }
 
     @api.model
-    def set_my_day_note(self, month, day, note):
-        """The logged-in member's note to one day of her row. A day without a record gets
-        a "Note only" record; the code of an existing one (also an absence) stays."""
-        member = self._my_member()
+    def _note_members(self, members=None):
+        """Request 6. 12.: nurses without an account write their notes at the reception, so the
+        Recepce account may write to every team member without a linked account. Members with
+        an account are locked to themselves (nobody rewrites a doctor's note)."""
+        members = self._members() if members is None else members
+        me = self.env.user.sudo().elite_vet_doctor_id
+        editable = members.filtered(lambda m: m == me)
+        if self.env.user.has_group(RECEPTION_GROUP):
+            editable |= members.filtered(lambda m: not m.user_id)
+        return editable
+
+    @api.model
+    def _note_member(self, member_id):
+        if not member_id:
+            return self._my_member()
+        member = self._note_members().filtered(lambda m: m.id == member_id)
+        if not member:
+            raise AccessError(_("You cannot write notes for this team member. People with their own account "
+                                "write their notes themselves."))
+        return member
+
+    @api.model
+    def set_my_day_note(self, month, day, note, member_id=False):
+        """The logged-in member's note to one day of her row (member_id: a row the Recepce account
+        writes to, see _note_members). A day without a record gets a "Note only" record; the code
+        of an existing one (also an absence) stays."""
+        member = self._note_member(member_id)
+        own = member == self.env.user.sudo().elite_vet_doctor_id
         note = (note or "").strip()
         Request = self.env["elite.vet.staff.request"].sudo()
         day = fields.Date.to_date(day)
@@ -699,12 +729,12 @@ class Planner(models.AbstractModel):
             rec.note = note
         elif note:
             Request.create({"member_id": member.id, "date": day, "code": "note", "note": note,
-                            "entered_by_member": True})
+                            "entered_by_member": own})
         return self.view_month(month)
 
     @api.model
-    def set_my_month_note(self, month, note):
-        member = self._my_member()
+    def set_my_month_note(self, month, note, member_id=False):
+        member = self._note_member(member_id)
         first, _last = month_bounds(month)
         Note = self.env["elite.vet.staff.month.note"].sudo()
         rec = Note.search([("member_id", "=", member.id), ("month", "=", first)])

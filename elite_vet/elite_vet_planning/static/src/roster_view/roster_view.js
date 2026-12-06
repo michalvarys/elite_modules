@@ -60,23 +60,34 @@ export class RosterView extends Component {
         return [extra, day.weekend ? "evp-we" : "", day.holiday ? "evp-hol" : "", day.today ? "evp-today" : ""].join(" ");
     }
     isMe(member) { return member.id === this.state.data.me; }
+    // own row, and for the Recepce account also people without an account (request 6. 12.)
+    canNote(member) { return this.state.data.editable.includes(member.id); }
     personDay(member, day) {
         const person = this.state.data.people[member.id] || this.state.data.people[String(member.id)] || {};
         return person[day.date] || [];
     }
     pillStyle(p) { return p.color ? `background:${p.color};color:${textOn(p.color)};border-color:${p.color}` : null; }
-    myNote(day) { return this.state.data.my_notes[day.date] || ""; }
+    note(member, day) {
+        const notes = this.state.data.notes[member.id] || this.state.data.notes[String(member.id)] || {};
+        return notes[day.date] || "";
+    }
+    monthNote(member) {
+        const notes = this.state.data.month_notes;
+        return notes[member.id] || notes[String(member.id)] || "";
+    }
 
     openNote(member, day) {
-        if (!this.isMe(member)) return;
-        this.state.edit = { day, note: this.myNote(day) };
+        if (!this.canNote(member)) return;
+        this.state.edit = { member, day, note: this.note(member, day) };
     }
     async saveNote() {
-        const { day, note } = this.state.edit;
+        const { member, day, note } = this.state.edit;
         this.state.edit = null;
-        await this.call("set_my_day_note", day.date, note);
+        await this.call("set_my_day_note", day.date, note, this.isMe(member) ? false : member.id);
     }
-    async saveMonthNote(ev) { await this.call("set_my_month_note", ev.target.value); }
+    async saveMonthNote(member, ev) {
+        await this.call("set_my_month_note", ev.target.value, this.isMe(member) ? false : member.id);
+    }
 }
 
 registry.category("actions").add("elite_vet_planning.roster_view", RosterView);

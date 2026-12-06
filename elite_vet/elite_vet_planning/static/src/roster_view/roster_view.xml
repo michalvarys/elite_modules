@@ -17,7 +17,9 @@
                     This month's roster is a draft that has not been published yet – shifts may still change.
                 </div>
                 <p class="text-muted evp-help">
-                    Read-only. In your own row click a day to write a note to it; the month note is at the end of the row. Only you and the management see your notes.
+                    Read-only. In your own row click a day to write a note to it; the month note is at the end of the row. Only you and the management see your notes.</p>
+                <p t-if="state.data.editable.some((id) => id !== state.data.me)" class="text-muted evp-help">
+                    At the reception you also write notes for team members without their own account (highlighted rows marked “no account”).
                 </p>
                 <div class="evp-scroll">
                     <table class="evp-grid evp-people evp-roster-view">
@@ -37,28 +39,28 @@
                         <tbody>
                             <t t-foreach="staffGroups" t-as="group" t-key="group.key">
                                 <t t-foreach="group.staff" t-as="m" t-key="m.id">
-                                    <tr t-attf-class="#{m_first ? 'evp-row-first' : ''} #{isMe(m) ? 'evp-me' : ''}">
+                                    <tr t-attf-class="#{m_first ? 'evp-row-first' : ''} #{isMe(m) ? 'evp-me' : ''} #{canNote(m) and !isMe(m) ? 'evp-noted' : ''}">
                                         <th class="evp-head-row">
                                             <span class="evp-chip" t-attf-style="background:#{m.color};color:#{textOn(m.color)}" t-esc="m.initials"/>
                                             <span class="evp-member-name" t-esc="m.name"/>
-                                            <small class="d-block text-muted" t-esc="group.label"/>
+                                            <small class="d-block text-muted"><t t-esc="group.label"/><t t-if="canNote(m) and !isMe(m)"> · no account</t></small>
                                         </th>
                                         <t t-foreach="state.data.days" t-as="day" t-key="day.date">
-                                            <td t-att-class="dayClass(day, 'evp-pcell' + (isMe(m) ? ' evp-mine' : ''))"
-                                                t-att-title="isMe(m) and myNote(day) or null"
+                                            <td t-att-class="dayClass(day, 'evp-pcell' + (canNote(m) ? ' evp-mine' : ''))"
+                                                t-att-title="note(m, day) or null"
                                                 t-on-click="() => this.openNote(m, day)">
                                                 <div t-foreach="personDay(m, day)" t-as="p" t-key="p_index"
                                                      t-attf-class="evp-pill evp-p-#{p.kind} #{p.code ? 'evp-p-absence-' + p.code : ''}"
                                                      t-att-style="pillStyle(p)" t-att-title="p.title or null">
                                                     <t t-esc="p.label"/><small t-if="p.sub" t-esc="p.sub"/>
                                                 </div>
-                                                <div t-if="isMe(m) and myNote(day)" class="evp-my-note" t-esc="myNote(day)"/>
+                                                <div t-if="note(m, day)" class="evp-my-note" t-esc="note(m, day)"/>
                                             </td>
                                         </t>
                                         <td class="evp-note-col">
-                                            <input t-if="isMe(m)" class="form-control form-control-sm"
-                                                   t-att-value="state.data.my_month_note" placeholder="Note…"
-                                                   t-on-change="saveMonthNote"/>
+                                            <input t-if="canNote(m)" class="form-control form-control-sm"
+                                                   t-att-value="monthNote(m)" placeholder="Note…"
+                                                   t-on-change="(ev) => this.saveMonthNote(m, ev)"/>
                                         </td>
                                     </tr>
                                 </t>
@@ -66,7 +68,7 @@
                         </tbody>
                     </table>
                 </div>
-                <div t-if="!state.data.me" class="alert alert-warning mt-3">
+                <div t-if="!state.data.me and !state.data.editable.length" class="alert alert-warning mt-3">
                     Your account is not linked to a team member, so you cannot write notes. Ask the management to link it in Rozpis služeb › Lékařky › Účet.
                 </div>
             </div>
@@ -74,7 +76,7 @@
             <div t-if="state.edit" class="evp-modal-back" t-on-click.self="() => this.state.edit = null">
                 <div class="evp-modal evp-modal-sm" role="dialog">
                     <div class="evp-modal-head">
-                        <b t-esc="dayTitle(state.edit.day)"/>
+                        <b><t t-esc="state.edit.member.name"/> · <t t-esc="dayTitle(state.edit.day)"/></b>
                         <button class="btn-close" t-on-click="() => this.state.edit = null" aria-label="Close"/>
                     </div>
                     <input class="form-control mb-2" t-model="state.edit.note" placeholder="Note for the day, e.g. until 14:00"
