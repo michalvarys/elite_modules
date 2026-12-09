@@ -1,7 +1,9 @@
 import datetime
+import json
 from unittest.mock import patch
 
 from odoo.tests import TransactionCase
+from odoo.tools.misc import file_path
 
 from ..models import setup as setup_module
 
@@ -28,6 +30,23 @@ class RestaurantPosCase(TransactionCase):
 
     def tax(self, rate):
         return self.setup.sale_tax(self.root, rate)
+
+    def layout(self):
+        if not self.SETUP.get("floors"):
+            return {"floors": []}
+        with open(file_path("%s/floors.json" % self.MODULE), encoding="utf-8") as f:
+            return json.load(f)
+
+    def linked_floors(self):
+        floors = self.env["restaurant.floor"]
+        for xmlid in self.layout().get("linked_floors") or []:
+            floors |= self.env.ref(xmlid, raise_if_not_found=False) or floors
+        return floors
+
+    def module_floor(self, plan):
+        if plan.get("shared"):
+            return self.env.ref("elite_restaurant_pos.restaurant_floor_%s" % plan["shared"])
+        return self.env.ref("%s.restaurant_floor_%s" % (self.MODULE, plan["key"]))
 
     def test_company(self):
         self.assertEqual(len(self.company), 1)
@@ -70,7 +89,7 @@ class RestaurantPosCase(TransactionCase):
         config = self.config
         self.assertEqual(config.company_id, self.company)
         self.assertTrue(config.module_pos_restaurant)
-        self.assertEqual(len(config.floor_ids.table_ids), self.TABLES)
+        self.assertEqual(len((config.floor_ids - self.linked_floors()).table_ids), self.TABLES)
         self.assertEqual(set(config.payment_method_ids.mapped("name")), {"Hotově", "Kartou"})
         warehouse = config.picking_type_id.warehouse_id
         self.assertEqual(warehouse.company_id, self.company)
@@ -106,3 +125,42 @@ class RestaurantPosCase(TransactionCase):
         self.config.invalidate_recordset(["has_active_session"])
         self.setup.ensure_setup(self.SETUP)
         self.assertIn(group, self.config.iface_available_categ_ids)
+
+    def test_floor_prefixes_and_links(self):
+        """Each floor of floors.json is in the till with its "Označení stolů"; so are the linked floors of
+        the other restaurants installed."""
+        for plan in self.layout()["floors"]:
+            floor = self.module_floor(plan)
+            self.assertIn(floor, self.config.floor_ids)
+            self.assertTrue(floor.active)
+            self.assertEqual(floor.elite_table_prefix or False, plan.get("prefix", False))
+        self.assertLessEqual(self.linked_floors(), self.config.floor_ids)
+        self.assertIn("elite_table_prefix", self.env["restaurant.floor"]._load_pos_data_fields(self.config.id))
+
+    def test_copy_of_shared_floor_retired(self):
+        """A restaurant's own copy of a shared floor (made before the floor was shared) leaves its till
+        for the shared one and is archived, once the till is closed."""
+        plan = next((plan for plan in self.layout()["floors"] if plan.get("shared")), None)
+        if not plan:
+            return
+        shared = self.module_floor(plan)
+        copy = self.env["restaurant.floor"].create({"name": plan["name"], "pos_config_ids": [(4, self.config.id)]})
+        self.env["ir.model.data"]._update_xmlids([{"xml_id": "%s.restaurant_floor_%s" % (self.MODULE, plan["key"]),
+                                                   "record": copy, "noupdate": True}])
+        session = self.env["pos.session"].create({"config_id": self.config.id})
+        self.setup.ensure_setup(self.SETUP)
+        self.assertIn(copy, self.config.floor_ids)  # nothing changes while the till is open
+        self.assertTrue(copy.active)
+        session.state = "closed"
+        self.config.invalidate_recordset(["has_active_session"])
+        self.setup.ensure_setup(self.SETUP)
+        self.assertNotIn(copy, self.config.floor_ids)
+        self.assertIn(shared, self.config.floor_ids)
+        self.assertFalse(copy.active)
+        self.assertEqual(self.env.ref("elite_restaurant_pos.restaurant_floor_%s" % plan["shared"]), shared)
+
+    def test_removed_floor_stays_removed(self):
+        floor = self.config.floor_ids[-1:]
+        self.config.floor_ids = [(3, floor.id)]
+        self.setup.ensure_setup(self.SETUP)
+        self.assertNotIn(floor, self.config.floor_ids)

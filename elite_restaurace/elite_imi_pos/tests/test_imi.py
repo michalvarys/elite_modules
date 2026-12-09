@@ -26,7 +26,7 @@ class TestImiPos(RestaurantPosCase):
         self.assertFalse(item.is_storable)
 
     def test_floors(self):
-        floors = self.config.floor_ids.sorted("sequence")
+        floors = (self.config.floor_ids - self.linked_floors()).sorted("sequence")
         self.assertEqual(floors.mapped("name"), ["IMI", "Zahrada"])
         restaurant, garden = floors
         self.assertEqual(sorted(restaurant.table_ids.mapped("table_number")), list(range(1, 16)))

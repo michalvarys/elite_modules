@@ -11,6 +11,17 @@ Společný kód restauračních pokladen. Restaurace jsou datové moduly ve slo�
   a velikost v pixelech, počet míst). Pozadí pater `static/img/floor_<key>.png` nakreslí
   `scripts/gen_floors.py <složka modulu>` (Pillow). Patro se založí jednou; patro přidané do
   `floors.json` později se při `-u` založí a přidá k pokladně.
+  - `prefix` u patra = **označení stolů** (pole „Označení stolů“ na patře v Odoo). Pokladna ho
+    píše před číslo stolu všude, kde stůl jmenuje: v horní liště, na bonech do kuchyně, na účtence
+    i v seznamu objednávek („IMI 1“, „JACK 1“, „ZAHRADA 21“). Modul ho nastaví, jen když patro žádné
+    označení nemá; v Odoo jde změnit.
+  - `shared` u patra = společné patro více restaurací v jedné budově (Zahrada IMI a Jacku). Založí
+    ho první restaurace; vlastní kopii, kterou restaurace měla dřív, z pokladny vyřadí a archivuje
+    (s otevřenými objednávkami na jejích stolech počká).
+  - `linked_floors` = xml id pater druhé restaurace v budově; pokladny si je nabízejí navzájem.
+  - Patra pokladně modul dává jednou (patro, které obsluha z pokladny odebere, už nevrací).
+    S otevřenou směnou Odoo patra pokladny měnit nedovolí: změna proběhne při `-u` se zavřenou
+    pokladnou (v logu je varování „floors will change“).
 
 `data/*_data.xml` se generuje ze CSV:
 

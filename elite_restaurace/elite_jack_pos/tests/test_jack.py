@@ -24,7 +24,7 @@ class TestJackPos(RestaurantPosCase):
         self.assertTrue(self.product("jd_sinatra_century").is_storable)
 
     def test_floors(self):
-        floors = self.config.floor_ids.sorted("sequence")
+        floors = (self.config.floor_ids - self.linked_floors()).sorted("sequence")
         self.assertEqual(floors.mapped("name"), ["Jack Grill Bar", "Zahrada"])
         restaurant, garden = floors
         self.assertEqual(sorted(restaurant.table_ids.mapped("table_number")), list(range(1, 15)) + list(range(90, 97)))

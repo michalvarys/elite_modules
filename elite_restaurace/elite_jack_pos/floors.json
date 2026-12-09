@@ -1,10 +1,14 @@
 {
- "_comment": "Patra pokladny podle rKeeperu (fotky z 29. 11. 2026). box = [x, y, šířka, výška] v pixelech plánu, seats = počet míst. Patra bez sekcí mají jen barvu pozadí. rKeeper značí zahrádku Z21–Z32; v Odoo jsou čísla stolů jen čísla, proto 21–32 na patře Zahrada.",
+ "_comment": "Patra pokladny podle rKeeperu (fotky z 29. 11. 2026). box = [x, y, šířka, výška] v pixelech plánu, seats = počet míst. Patra bez sekcí mají jen barvu pozadí. rKeeper značí zahrádku Z21–Z32; v Odoo jsou čísla stolů jen čísla, proto 21–32 na patře Zahrada. prefix = označení stolů na bonech a účtenkách (IMI 1, JACK 1). Zahrada je jedna společná pro IMI i Jack (shared); pokladna nabízí i patro druhé restaurace (linked_floors).",
  "table_color": "#2C3E50",
+ "linked_floors": [
+  "elite_imi_pos.restaurant_floor_imi"
+ ],
  "floors": [
   {
    "key": "jack",
    "name": "Jack Grill Bar",
+   "prefix": "JACK",
    "background": "#A9D2F0",
    "tables": [
     {
@@ -243,6 +247,8 @@
   {
    "key": "zahrada",
    "name": "Zahrada",
+   "prefix": "ZAHRADA",
+   "shared": "imi_jack_zahrada",
    "background": "#BDE5A4",
    "tables": [
     {

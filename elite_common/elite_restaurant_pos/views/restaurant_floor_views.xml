@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="view_restaurant_floor_form_table_prefix" model="ir.ui.view">
+        <field name="name">restaurant.floor.form.elite.table.prefix</field>
+        <field name="model">restaurant.floor</field>
+        <field name="inherit_id" ref="pos_restaurant.view_restaurant_floor_form"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="elite_table_prefix" placeholder="např. IMI"/>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_restaurant_floor_tree_table_prefix" model="ir.ui.view">
+        <field name="name">restaurant.floor.list.elite.table.prefix</field>
+        <field name="model">restaurant.floor</field>
+        <field name="inherit_id" ref="pos_restaurant.view_restaurant_floor_tree"/>
+        <field name="arch" type="xml">
+            <field name="name" position="after">
+                <field name="elite_table_prefix"/>
+            </field>
+        </field>
+    </record>
+
+</odoo>
