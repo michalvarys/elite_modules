@@ -183,12 +183,20 @@ class EliteRestaurantPosSetup(models.AbstractModel):
 
     def _ensure_pos(self, module, company, config):
         pos_name = config.get("pos_name") or company.name
-        floors, new_floors = self._floors(module, config, pos_name)
+        floors, linked, retired = self._floors(module, config, pos_name)
+        # restaurants in one building offer each other's floors: the tills already there get ours too
+        for other in linked:
+            other_module = self.env["ir.model.data"].sudo().search(
+                [("model", "=", "restaurant.floor"), ("res_id", "=", other.id),
+                 ("name", "=like", "restaurant_floor_%")], limit=1).module
+            other_till = other_module and self.env.ref("%s.pos_config" % other_module, raise_if_not_found=False)
+            if other_till:
+                self._give_floors(other_module, other_till.sudo(), floors, floors.browse())
+        floors |= linked
         till = self.env.ref("%s.pos_config" % module, raise_if_not_found=False)
         if till:
             # the till's settings belong to the staff now; only what the module adds later is added to it
-            if new_floors:
-                till.sudo().floor_ids = [(4, floor.id) for floor in new_floors]
+            self._give_floors(module, till.sudo(), floors, retired)
             self._link_new(module, till.sudo(), config)
             return
         code = config["code"]
@@ -218,7 +226,43 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             "module_pos_restaurant": True, "floor_ids": [(6, 0, floors.ids)],
             "iface_printbill": True, "iface_splitbill": True,
             "limit_categories": True, "iface_available_categ_ids": [(6, 0, categories.ids)]})
-        self._link_new(module, self.env.ref("%s.pos_config" % module).sudo(), config)
+        till = self.env.ref("%s.pos_config" % module).sudo()
+        self._give_floors(module, till, floors, retired)
+        self._link_new(module, till, config)
+
+    def _give_floors(self, module, till, floors, retired):
+        """Gives the till each of `floors` once (marked by the xml id `<module>.till_restaurant_floor_<id>`,
+        so a floor the staff removes stays removed) and takes away the `retired` ones, which an archived
+        copy of a shared floor replaces. Odoo does not change the floors of a till with an open session;
+        the change waits for an update made while the till is closed."""
+        IrData = self.env["ir.model.data"].sudo()
+        missing = floors.browse()
+        for floor in floors:
+            marker = "%s.till_restaurant_floor_%d" % (module, floor.id)
+            if self.env.ref(marker, raise_if_not_found=False):
+                continue
+            if floor not in till.floor_ids:
+                missing |= floor
+                continue
+            IrData._update_xmlids([{"xml_id": marker, "record": floor, "noupdate": True}])
+        leaving = retired & till.floor_ids
+        if (missing or leaving) and till.has_active_session:
+            _logger.warning("Elite restaurace: till %s has an open session; floors will change (add %s, remove %s) "
+                            "by a module update made while it is closed", till.name,
+                            ", ".join(missing.mapped("name")) or "-", ", ".join(leaving.mapped("name")) or "-")
+            return
+        if missing or leaving:
+            till.floor_ids = [(4, floor.id) for floor in missing] + [(3, floor.id) for floor in leaving]
+        for floor in missing:
+            IrData._update_xmlids([{"xml_id": "%s.till_restaurant_floor_%d" % (module, floor.id),
+                                    "record": floor, "noupdate": True}])
+        for floor in retired.filtered(lambda f: f.active and not f.pos_config_ids):
+            if self.env["pos.order"].sudo().search_count(
+                    [("table_id", "in", floor.with_context(active_test=False).table_ids.ids), ("state", "=", "draft")]):
+                _logger.warning("Elite restaurace: floor %s (%d) has open orders; archived by a later update",
+                                floor.name, floor.id)
+                continue
+            floor.active = False
 
     def _link_new(self, module, till, config):
         """Adds to the till the top till groups and the notes of the module it has not been given yet.
@@ -257,28 +301,46 @@ class EliteRestaurantPosSetup(models.AbstractModel):
                                  "partner_id": company.partner_id.id})
 
     def _floors(self, module, config, pos_name):
-        """Floors of the till and those of them created now. Each floor is created once (known by its
-        xml id); tables moved or added in Odoo stay as they are."""
+        """Floors of the till and the floors it no longer uses. Each floor is created once (known by its
+        xml id); tables moved or added in Odoo stay as they are.
+
+        In floors.json a floor may have "prefix" (its "Označení stolů", set when the floor has none) and
+        "shared": the key of a floor several restaurants use (one garden for two restaurants in one
+        building); the first restaurant to set it up creates it, or gives its own copy of the floor for
+        it, and the copies of the others are retired. "linked_floors" lists xml ids of floors of other
+        restaurants in the building, when they exist: the tills offer each other's floors.
+
+        Returns the restaurant's floors, the linked floors and the floors its till no longer uses."""
         if not config.get("floors"):
             floor = self.env.ref("%s.restaurant_floor" % module, raise_if_not_found=False)
             if floor:
-                return floor, floor.browse()
+                return floor, floor.browse(), floor.browse()
             floor = self._create_floor(module, "restaurant_floor", {"name": config.get("floor") or pos_name}, [{
                 "table_number": number, "seats": 4, "shape": "square",
                 "position_h": 50 + ((number - 1) % TABLES_PER_ROW) * 180,
                 "position_v": 50 + ((number - 1) // TABLES_PER_ROW) * 180,
                 "width": 120, "height": 120,
             } for number in range(1, int(config.get("tables") or 0) + 1)])
-            return floor, floor
+            return floor, floor.browse(), floor.browse()
         with open(file_path("%s/floors.json" % module), encoding="utf-8") as f:
             layout = json.load(f)
         Floor = self.env["restaurant.floor"].sudo()
-        floors = new_floors = Floor.browse()
+        floors = retired = Floor.browse()
         for sequence, plan in enumerate(layout["floors"], start=1):
             xmlid = "restaurant_floor_%s" % plan["key"]
             floor = self.env.ref("%s.%s" % (module, xmlid), raise_if_not_found=False)
+            owner = module
+            if plan.get("shared"):
+                owner, xmlid = MODULE, "restaurant_floor_%s" % plan["shared"]
+                shared = self.env.ref("%s.%s" % (owner, xmlid), raise_if_not_found=False)
+                if shared and floor and floor != shared:
+                    retired |= floor
+                elif floor and not shared:
+                    self.env["ir.model.data"].sudo()._update_xmlids(
+                        [{"xml_id": "%s.%s" % (owner, xmlid), "record": floor, "noupdate": True}])
+                floor = shared or floor
             if not floor:
-                floor = self._create_floor(module, xmlid, {
+                floor = self._create_floor(owner, xmlid, {
                     "name": plan["name"], "sequence": sequence, "background_color": plan.get("background"),
                     "floor_background_image": self._module_file(module, "static/img/floor_%s.png" % plan["key"]),
                 }, [{
@@ -287,9 +349,15 @@ class EliteRestaurantPosSetup(models.AbstractModel):
                     "position_h": table["box"][0], "position_v": table["box"][1],
                     "width": table["box"][2], "height": table["box"][3],
                 } for table in plan["tables"]])
-                new_floors |= floor
+            # the retired copy as well: its till may keep it until the till is closed
+            for named in (floor | retired) if plan.get("shared") else floor:
+                if plan.get("prefix") and not named.elite_table_prefix:
+                    named.elite_table_prefix = plan["prefix"]
             floors |= floor
-        return floors, new_floors
+        linked = Floor.browse()
+        for xmlid in layout.get("linked_floors") or []:
+            linked |= self.env.ref(xmlid, raise_if_not_found=False) or Floor
+        return floors, linked - floors, retired
 
     def _create_floor(self, module, xmlid, vals, tables):
         floor = self.env["restaurant.floor"].sudo().create(vals)
