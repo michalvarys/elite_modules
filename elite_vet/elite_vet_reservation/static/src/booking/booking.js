@@ -126,6 +126,29 @@
         });
         return box;
     }
+    // Request 9. 12.: a doctor booked only by the reception - when she is on duty, no procedures
+    function renderReceptionOnly(container, d) {
+        container.innerHTML = "";
+        var box = el("div", "evbk-reception-only");
+        box.appendChild(el("p", "evbk-reception-only-text", T("reception-only", d.name)));
+        var phone = state.options.settings.phone;
+        if (phone) {
+            var a = el("a", "evbk-reception-only-phone", T("reception-call", phone));
+            a.href = "tel:" + phone.replace(/\s+/g, "");
+            box.appendChild(a);
+        }
+        box.appendChild(el("h4", "evbk-group-title", T("reception-services")));
+        if (!d.services.length) box.appendChild(el("p", "evbk-empty", T("reception-none")));
+        var ul = el("ul", "evbk-reception-services");
+        d.services.forEach(function (sv) {
+            var p = sv.date.split("-").map(Number);
+            var wd = (new Date(p[0], p[1] - 1, p[2]).getDay() + 6) % 7;
+            ul.appendChild(el("li", "", days[wd] + " " + p[2] + ". " + p[1] + ". · " + sv.time));
+        });
+        if (d.services.length) box.appendChild(ul);
+        container.appendChild(box);
+        container.hidden = false;
+    }
     function renderStep1() {
         var o = state.options;
         filterProcedures();
@@ -138,9 +161,11 @@
             if (d.photo) { var img = el("img"); img.src = d.photo; img.alt = ""; c.appendChild(img); }
             c.appendChild(el("span", "", d.name));
             if (d.specialization_ids.length) c.appendChild(specChips(d));
+            if (d.reception_only) c.appendChild(el("span", "evbk-card-badge", T("reception-badge")));
             c.addEventListener("click", function () {
                 state.doctor = d; state.spec = null;
                 qa('[data-list="doctors"] .evbk-card').forEach(function (x) { x.classList.toggle("is-active", x === c); });
+                if (d.reception_only) { renderReceptionOnly(q('[data-list="procedures-for-doctor"]'), d); return; }
                 // only procedures this doctor performs
                 renderProcedures(q('[data-list="procedures-for-doctor"]'), o.procedures.filter(function (p) { return p.doctor_ids.indexOf(d.id) !== -1; }), false);
             });
@@ -154,11 +179,10 @@
             c.addEventListener("click", function () {
                 state.spec = s; state.doctor = null;
                 qa('[data-list="specializations"] .evbk-card').forEach(function (x) { x.classList.toggle("is-active", x === c); });
-                // procedures of this specialization, then general ones (any doctor performs them;
-                // slots are then limited to doctors with this specialization)
+                // only the procedures of this specialization (request 9. 12.: the general ones of
+                // its doctors had nothing to do with it); the server offers only fields that have some
                 renderGroups(q('[data-list="procedures-for-spec"]'), [
-                    { title: T("spec-procedures", s.name), items: o.procedures.filter(function (p) { return p.specialization_ids.indexOf(s.id) !== -1; }) },
-                    { title: T("spec-general"), items: o.procedures.filter(function (p) { return p.specialization_ids.length === 0; }) }
+                    { title: T("spec-procedures", s.name), items: o.procedures.filter(function (p) { return p.specialization_ids.indexOf(s.id) !== -1; }) }
                 ]);
             });
             sl.appendChild(c);

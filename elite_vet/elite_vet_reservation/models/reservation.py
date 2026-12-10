@@ -838,6 +838,31 @@ class VetReservation(models.Model):
 
     # ---------- board ----------
     @api.model
+    def _staff_shift_room(self, shift):
+        """Room of a nurse's shift for the board header: the shift's own room (planning adds
+        the room of its plan section)."""
+        return shift.room_id
+
+    @api.model
+    def _board_room_staff(self, day):
+        """Request 10. 12.: {room id: [{name, initials, color, time_label}]} - shifts of the roster
+        of people who do not take reservations (nurses) in a room that day. Only shown, they change
+        nothing in booking."""
+        shifts = self.env["elite.vet.shift"].sudo().search([("date", "=", day), ("doctor_id", "!=", False)])
+        fmt = self.env["elite.vet.shift.type"]._format_hour
+        out = {}
+        for shift in shifts.sorted(lambda s: (s.hour_from, s.doctor_id.name or "")):
+            if shift.type_id.is_note or shift.doctor_id.accepts_bookings:
+                continue
+            room = self._staff_shift_room(shift)
+            if room:
+                out.setdefault(room.id, []).append({
+                    "id": shift.id, "name": shift.doctor_id.name, "initials": name_initials(shift.doctor_id.name),
+                    "color": doctor_color(shift.doctor_id),
+                    "time_label": "%s–%s" % (fmt(shift.hour_from), fmt(shift.hour_to))})
+        return out
+
+    @api.model
     def board_data(self, day_str):
         day = fields.Date.from_string(day_str)
         A = self.env["elite.vet.availability"]
@@ -849,6 +874,7 @@ class VetReservation(models.Model):
         # sudo: the till's board reads the day without the Reception group
         room_notes = self.env["elite.vet.room.note"].sudo().search([("date", "=", day)])
         rooms_out, axis_from, axis_to = [], 8 * 60, 20 * 60
+        room_staff = self._board_room_staff(day)
         for room in rooms:
             open_iv = A.open_minutes(room, day)
             for f, t in open_iv:
@@ -867,6 +893,8 @@ class VetReservation(models.Model):
                 "id": room.id, "name": room.name, "color_hex": room.color_hex, "online": room.online,
                 "open": [[f, t] for f, t in open_iv],
                 "doctors": shifts, "lanes": lanes, "overlaps": overlaps,
+                # request 10. 12. (Lucie): nurses on duty next to the doctor, for information
+                "staff": room_staff.get(room.id, []),
                 "notes": [{"id": n.id, "text": n.text} for n in room_notes if n.room_id == room],
             })
         events = []

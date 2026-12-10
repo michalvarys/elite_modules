@@ -75,6 +75,21 @@ class VetShift(models.Model):
                                         ("type_id.is_note", "=", True)]).mapped("date"))
         return {day: name for day, name in holidays_between(start, stop).items() if day not in noted}
 
+    def _roster_time(self):
+        """Time of one shift on /rozpis-lekaru; the type's time here, the shift's own time
+        where the shift has one (elite_vet_reservation)."""
+        self.ensure_one()
+        return self.type_id.time_display or ""
+
+    def roster_groups(self):
+        """Shifts of one day of /rozpis-lekaru grouped into rows: [(type, shifts, time)].
+        One row per type and time, so two doctors of the same shift share a row and a doctor
+        with another time (Ranní 9–18 next to Ranní 8–14) gets her own (request 10. 12.)."""
+        groups = {}
+        for shift in self:
+            groups.setdefault((shift.type_id, shift._roster_time()), []).append(shift.id)
+        return [(shift_type, self.browse(ids), time) for (shift_type, time), ids in groups.items()]
+
     @api.depends("date", "doctor_id", "type_id", "note")
     def _compute_display_name(self):
         for shift in self:

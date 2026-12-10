@@ -129,3 +129,10 @@
 .vet-page > .evbk-page ~ .ev-footer-credit{padding:18px 24px 20px;text-align:center;font-size:13px;font-weight:700;letter-spacing:.02em;color:#fff;background:linear-gradient(135deg,var(--ev-primary,#1a2744),var(--ev-primary-dark,#111b30));border-top:3px solid var(--ev-accent,#2b7870)}
 .vet-page > .evbk-page ~ .ev-footer-credit a{color:var(--ev-accent,#2b7870);font-weight:800;border-bottom:1.5px solid var(--ev-accent,#2b7870)}
 @media (max-width:600px){.vet-page > .evbk-page{padding-top:24px}.evbk-page-title{font-size:24px}.evbk-bar-logo{font-size:18px}}
+/* request 9. 12.: a doctor booked only by the reception */
+.evbk-reception-only{grid-column:1/-1;padding:14px 16px;border:1px solid #cbd5e1;border-radius:10px;background:#f8fafc}
+.evbk-reception-only-text{margin:0 0 6px;font-weight:600}
+.evbk-reception-only-phone{display:inline-block;margin-bottom:10px;font-weight:600}
+.evbk-reception-services{list-style:none;padding:0;margin:4px 0 0;display:flex;flex-wrap:wrap;gap:6px}
+.evbk-reception-services li{padding:4px 10px;border-radius:999px;background:#e2e8f0;font-size:14px}
+.evbk-card-badge{font-size:11px;color:#64748b;text-transform:uppercase;letter-spacing:.03em}

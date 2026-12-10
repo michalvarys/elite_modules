@@ -8,6 +8,7 @@ from odoo.http import request
 
 from ..models.holidays import czech_holidays
 from ..models.pet import SPECIES
+from ..models.room import format_hour
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]{2,}$")
 # Simple per-process limit: 5 submissions per 10 minutes from one IP. With more workers
@@ -96,20 +97,37 @@ class BookingController(http.Controller):
         horizon = fields.Date.add(today, days=s.booking_max_days_ahead)
         assignments = env["elite.vet.doctor.assignment"].sudo().search([("date", ">=", today), ("date", "<=", horizon),
                                                                        ("hide_on_web", "=", False)])
-        doctors = assignments.mapped("doctor_id").filtered("accepts_bookings").sorted("name")
-        # Offer only specializations that at least one doctor has - otherwise the
-        # client could pick a field nobody can be booked for.
-        all_doctors = env["elite.vet.doctor"].sudo().search([("accepts_bookings", "=", True)])
-        specs = all_doctors.mapped("specialization_ids").sorted(lambda s: (s.sequence, s.name))
+        doctors = assignments.mapped("doctor_id").filtered(
+            lambda d: d.accepts_bookings and not d.booking_via_reception)
+        # Request 9. 12.: doctors booked only by the reception are listed with their services
+        # (the roster) instead of procedures, and never offered online.
+        reception_only = assignments.mapped("doctor_id").filtered(
+            lambda d: d.accepts_bookings and d.booking_via_reception)
+        all_doctors = env["elite.vet.doctor"].sudo().search([("accepts_bookings", "=", True),
+                                                               ("booking_via_reception", "=", False)])
         procs = env["elite.vet.procedure"].sudo().search([("online", "=", True)])
+        # Offer only specializations that at least one bookable doctor has and that have their own
+        # online procedures (request 9. 12.: a field without its procedures listed unrelated ones).
+        specs = (all_doctors.mapped("specialization_ids") & procs.mapped("specialization_ids")).sorted(
+            lambda s: (s.sequence, s.name))
+
+        def doctor_vals(d):
+            vals = {"id": d.id, "name": d.name,
+                    "photo": "/web/image/elite.vet.team.member/%s/image_128" % d.member_id.id if d.member_id else "",
+                    "specialization_ids": d.specialization_ids.ids, "reception_only": d.booking_via_reception}
+            if d.booking_via_reception:
+                vals["services"] = [{"date": fields.Date.to_string(a.date),
+                                     "time": "%s–%s" % (format_hour(a.hour_from), format_hour(a.hour_to))}
+                                    for a in assignments.filtered(lambda a: a.doctor_id == d).sorted(
+                                        lambda a: (a.date, a.hour_from))[:12]]
+            return vals
         return {
             "procedures": [{"id": p.id, "name": p.name, "duration": p.duration, "client_note": p.client_note or "",
                             "deposit": p.deposit_amount if (s.booking_deposits_enabled and p.deposit_required) else 0,
                             "specialization_ids": p.specialization_ids.ids,
-                            "doctor_ids": p.doctors_for_booking().ids} for p in procs],
-            "doctors": [{"id": d.id, "name": d.name,
-                         "photo": "/web/image/elite.vet.team.member/%s/image_128" % d.member_id.id if d.member_id else "",
-                         "specialization_ids": d.specialization_ids.ids} for d in doctors],
+                            "doctor_ids": p.doctors_for_booking().filtered(
+                                lambda d: not d.booking_via_reception).ids} for p in procs],
+            "doctors": [doctor_vals(d) for d in (doctors | reception_only).sorted("name")],
             "specializations": [{"id": sp.id, "name": sp.name,
                                  "icon": "/web/image/elite.vet.team.icon/%s/image/24x24" % sp.icon_id.id if sp.icon_id else ""}
                                 for sp in specs],

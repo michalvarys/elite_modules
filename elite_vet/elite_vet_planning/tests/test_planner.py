@@ -240,3 +240,15 @@ class TestPlanner(ReservationCase):
         self.assertNotIn(self.nurse.id, P.view_month(self.month)["editable"])
         with self.assertRaises(AccessError):
             P.set_my_day_note(self.month, day, "", self.nurse.id)
+
+    def test_board_shows_nurses_on_duty(self):
+        """Request 10. 12. (Lucie): nurses of the plan next to the doctor in the board header -
+        the room comes from the plan section (a nurse's shift has no room of its own)."""
+        self.P.add_shift(self.month, self.morning.id, self.day, self.nurse.id)
+        rooms = {r["id"]: r for r in self.env["elite.vet.reservation"].board_data(
+            fields.Date.to_string(self.day))["rooms"]}
+        self.assertEqual([(n["name"], n["time_label"]) for n in rooms[self.room1.id]["staff"]],
+                         [("Sestra Plánová", "8:00–16:00")])
+        self.assertEqual(rooms[self.room2.id]["staff"], [])
+        self.assertFalse(self.assignments(self.nurse), "a nurse never becomes a doctor's service")
+

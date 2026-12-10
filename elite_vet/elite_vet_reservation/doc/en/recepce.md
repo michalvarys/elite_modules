@@ -78,8 +78,7 @@ stays WEB in both columns).
 | Very pale, struck-through card with the **nedorazil** (no-show) tag | The client did not come. The card stays in the calendar so you can see which reservations did not happen, but the time is free and another client can be booked into it. It cannot be moved. A cancelled reservation leaves the calendar. |
 | Red outline and the tag **ZRUŠIT?** (Cancel?) | The client asks to cancel, reception decides (see "Cancellation requests from the client"). |
 | Cards side by side | Reservations that overlap in the room (see "A reservation over a taken time"). |
-| Tags in the column header | Who is on duty in the room and from when to when, e.g. "MVDr. Georgiana Chihaia 8:15–14:00", in the doctor's colour. |
-| Yellow tag "2 lékařky 10:00–14:00" (2 doctors) | Two doctors are on duty in the room at the same time. |
+| Tags in the column header | Who is on duty in the room and from when to when, e.g. "MVDr. Georgiana Chihaia 8:15–14:00", in the doctor's colour. White tags with a coloured border are nurses on duty in this room's section of Plánování (Planning), for information only. |
 | Red tag by the day heading | "Státní svátek: Den vzniku samostatného československého státu" (public holiday and its name) – always shown on a holiday. If the website does not book on holidays, it is followed by "· web neobjednává" (website not booking). Reception books as usual. |
 | Yellow tag by the day heading | "Víkend – web neobjednává" (weekend, website not booking). The website offers nothing that day, reception books as usual. |
 | "interní" (internal) by the name | A room clients cannot book from the website (e.g. Sál, the operating room). |
@@ -103,8 +102,7 @@ roster), the calendar shows it like this:
 
 - on the left of the column there are **two coloured stripes side by side** – each with the
   initials and service time of one doctor,
-- in the column header there is a yellow tag **"2 lékařky 10:00–14:00"** (the period when both are
-  on duty).
+- the column header has the tags of both doctors with the times of their services.
 
 The room still has **only one place**: normally there can be only one patient there at a time. A
 second doctor does not mean twice as many slots – only that either of them can do the procedure.

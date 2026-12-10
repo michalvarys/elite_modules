@@ -66,6 +66,12 @@ U každé veterinární lékařky:
 6. Vyplňte **Účet** – přihlašovací účet tohoto člověka. Podle něj systém pozná, kdo je
    přihlášený (např. Moje dostupnost). Jeden účet patří jen jednomu členovi týmu.
 7. Případně vyplňte **Číslo KVL**. Tiskne se u jména ošetřující lékařky ve zprávě z vyšetření.
+8. U specialistů, ke kterým se objednává jen přes recepci (např. kardiologie, ortopedie),
+   zaškrtněte **Objednání jen přes recepci**. Web u nich nenabízí úkony ani volné termíny;
+   v záložce **Podle lékaře** se po kliknutí na lékaře ukáže, kdy slouží (služby z rozpisu, které
+   nejsou skryté na webu), telefon na recepci a text, že objednání je jen přes recepci. Recepce je
+   objednává jako dřív a na webovém rozpisu služeb zůstávají. Služby už pak není potřeba skrývat
+   přes **Skryto na webu**.
 
 Co příznak dělá:
 
@@ -82,8 +88,10 @@ Specializace se nastavují **na kartě lékařky v Náš tým → Členové tým
 
 Specializace mají dva účely:
 
-- na webu se podle nich řadí záložka **Podle specializace** (nabízí se jen obor,
-  který má aspoň jedna lékařka),
+- na webu se podle nich řadí záložka **Podle specializace**. Nabízí se jen obor, který má
+  aspoň jedna lékařka objednávaná online **a aspoň jeden online úkon s touto specializací**
+  (Rezervace → Úkony, pole Specializace). Po výběru oboru se ukážou jen jeho úkony. Obor bez
+  vlastních úkonů se v záložce neobjeví – když ho tam chcete, přiřaďte mu úkony,
 - podle nich systém pozná, **kdo který úkon dělá** (viz Úkony).
 
 Nová specializace se zakládá v **Náš tým → Specializace** (nebo Rozpis služeb → Specializace),

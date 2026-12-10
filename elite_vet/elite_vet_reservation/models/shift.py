@@ -36,7 +36,7 @@ class VetShift(models.Model):
              "nepropíše (např. sestra). Předvyplní se výchozí ordinace lékařky.")
     accepts_bookings = fields.Boolean(related="doctor_id.accepts_bookings")
     # The shift's own time: prefilled from the shift type (again when the type changes),
-    # changeable per shift. The website keeps showing the type's time.
+    # changeable per shift. The website shows it too (request 10. 12., _roster_time).
     hour_from = fields.Float(string="Od", compute="_compute_hours", store=True, readonly=False,
                              precompute=True, aggregator=None)
     hour_to = fields.Float(string="Do", compute="_compute_hours", store=True, readonly=False,
@@ -48,6 +48,14 @@ class VetShift(models.Model):
              "/rozpis-lekaru, ani online objednávání (lékařka se tam nenabízí). Např. druhá lékařka "
              "na víkend.")
     assignment_ids = fields.One2many("elite.vet.doctor.assignment", "shift_id", string="Služba v rezervacích")
+
+    def _roster_time(self):
+        """/rozpis-lekaru: the shift's own time (9:00–18:00), not its type's (Polední 10:00–18:00)."""
+        self.ensure_one()
+        if self.type_id.is_note:
+            return super()._roster_time()
+        fmt = self.env["elite.vet.shift.type"]._format_hour
+        return "%s–%s" % (fmt(self.hour_from), fmt(self.hour_to))
 
     # ---------- defaults and validation ----------
     @api.depends("type_id")

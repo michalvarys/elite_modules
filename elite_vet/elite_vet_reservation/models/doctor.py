@@ -15,6 +15,13 @@ class VetDoctor(models.Model):
              "lékařů a jen ty se klientům nabízejí na webu. Které úkony dělá, plyne "
              "ze specializací na její kartě v Náš tým.")
 
+    # Request 9. 12. (Lucie): specialists (cardiology, orthopedics …) are booked only by the reception.
+    booking_via_reception = fields.Boolean(
+        string="Objednání jen přes recepci",
+        help="Web u ní nenabízí úkony ani volné termíny. V Rezervačním systému (Podle lékaře) se u ní "
+             "ukáže, kdy slouží, a že objednání je jen přes recepci. Recepce ji objednává jako dřív "
+             "a v rozpisu služeb na webu zůstává.")
+
     calendar_color = fields.Char(
         string="Barva v kalendáři",
         help="Barva jejího proužku na kartách rezervací a její služby v kalendáři. Když ji nevyberete, "

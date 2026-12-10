@@ -134,7 +134,11 @@
                     <div class="evbk-texts" hidden="hidden">
                         <div data-text="loading">Loading…</div>
                         <div data-text="spec-procedures">Examinations in {name}</div>
-                        <div data-text="spec-general">Other examinations with doctors of this specialization</div>
+                        <div data-text="reception-only">{name} sees clients by appointment through the reception only.</div>
+                        <div data-text="reception-call">Call the reception: {name}</div>
+                        <div data-text="reception-services">On duty</div>
+                        <div data-text="reception-none">No duties are planned in the coming weeks.</div>
+                        <div data-text="reception-badge">via reception</div>
                         <div data-text="done-by">Done by: {name}</div>
                     </div>
 

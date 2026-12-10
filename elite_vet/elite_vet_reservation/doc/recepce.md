@@ -70,8 +70,7 @@ v obou sloupcích).
 | Hodně bledá, přeškrtnutá karta se štítkem **nedorazil** | Klient nedorazil. Karta v kalendáři zůstává, aby bylo při procházení vidět, která rezervace neproběhla, ale čas je volný a jde do něj objednat jiného klienta. Přesunout ji nejde. Zrušená rezervace z kalendáře zmizí. |
 | Červený obrys a štítek **ZRUŠIT?** | Klient žádá o zrušení, rozhoduje recepce (viz „Žádosti o zrušení od klienta“). |
 | Karty vedle sebe | Rezervace, které se v ordinaci překrývají (viz „Rezervace přes obsazený termín“). |
-| Štítky v hlavičce sloupce | Kdo v ordinaci slouží a od kdy do kdy, např. „MVDr. Georgiana Chihaia 8:15–14:00“, v barvě lékařky. |
-| Žlutý štítek „2 lékařky 10:00–14:00“ | V tomto čase slouží v ordinaci dvě lékařky současně. |
+| Štítky v hlavičce sloupce | Kdo v ordinaci slouží a od kdy do kdy, např. „MVDr. Georgiana Chihaia 8:15–14:00“, v barvě lékařky. Bílé štítky s barevným okrajem jsou sestry, které mají v Plánování službu v úseku této ordinace (jen pro informaci). |
 | Červený štítek u nadpisu dne | „Státní svátek: Den vzniku samostatného československého státu“ – ukáže se ve svátek vždy. Když web ve svátky neobjednává, je za ním „· web neobjednává“. Recepce objednává normálně. |
 | Žlutý štítek u nadpisu dne | „Víkend – web neobjednává“. Web ten den nic nenabízí, recepce objednává normálně. |
 | „interní“ u názvu | Ordinace, kam se klienti z webu objednat nemohou (např. Sál). |
@@ -94,7 +93,7 @@ to ukáže takto:
 
 - vlevo ve sloupci jsou **dva barevné proužky vedle sebe** – každý s iniciálami a časem
   služby jedné lékařky,
-- v hlavičce sloupce je žlutý štítek **„2 lékařky 10:00–14:00“** (úsek, kdy slouží obě).
+- v hlavičce sloupce jsou štítky obou lékařek s časem jejich služby.
 
 Ordinace má pořád **jen jedno místo**: běžně tam v jednu chvíli může být jen jeden pacient.
 Druhá lékařka tedy neznamená dvojnásobek termínů – jen to, že úkon může dělat kterákoli
