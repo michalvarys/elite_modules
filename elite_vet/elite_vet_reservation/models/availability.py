@@ -80,11 +80,12 @@ class VetAvailability(models.AbstractModel):
     @api.model
     def assignment_minutes(self, day, procedure, doctor=None, specialization=None, scope="internal"):
         """{room_id: [(from, to, doctor_id)]} of the day's services that do the procedure.
-        scope="web": without services hidden on the website (hide_on_web) - the website must not
-        offer such a doctor; reception (scope="internal") books her as usual."""
+        scope="web": without services hidden on the website (hide_on_web) and without doctors
+        booked only by the reception (booking_via_reception) - the website must not offer such
+        a doctor; reception (scope="internal") books her as usual."""
         domain = [("date", "=", day)]
         if scope == "web":
-            domain.append(("hide_on_web", "=", False))
+            domain += [("hide_on_web", "=", False), ("doctor_id.booking_via_reception", "=", False)]
         if doctor:
             domain.append(("doctor_id", "=", doctor.id))
         if specialization:

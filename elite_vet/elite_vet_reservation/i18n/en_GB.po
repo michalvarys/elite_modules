@@ -4042,3 +4042,20 @@ msgid ""
 msgstr ""
 "Reception can change only the <b>note</b> of the duty here. The booking "
 "manager edits the rest."
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_doctor__booking_via_reception
+msgid "Objednání jen přes recepci"
+msgstr "Booking through the reception only"
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_doctor__booking_via_reception
+msgid ""
+"Web u ní nenabízí úkony ani volné termíny. V Rezervačním systému (Podle "
+"lékaře) se u ní ukáže, kdy slouží, a že objednání je jen přes recepci. "
+"Recepce ji objednává jako dřív a v rozpisu služeb na webu zůstává."
+msgstr ""
+"The website offers no procedures or free times for her. In the booking system "
+"(By doctor) it shows when she is on duty and that booking is through the "
+"reception only. The reception books her as before and she stays on the web roster."
+

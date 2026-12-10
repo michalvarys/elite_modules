@@ -79,6 +79,12 @@ For each veterinary doctor:
    team member only.
 7. Fill in **Číslo KVL** (Veterinary Chamber number) if you wish. It is printed next to the treating
    doctor's name on the visit report.
+8. For specialists who are booked only through the reception (e.g. cardiology, orthopedics), tick
+   **Objednání jen přes recepci** (Booking through the reception only). The website offers no
+   procedures or free times for them; in the **Podle lékaře** (By doctor) tab a click on the doctor
+   shows when they are on duty (roster duties not hidden on the website), the reception's phone and
+   a note that booking is through the reception only. The reception books them as before and they
+   stay on the web roster. Their duties then no longer need **Skryto na webu** (Hidden on the website).
 
 What the tick does:
 
@@ -97,8 +103,11 @@ visible and cannot be changed.
 
 Specializations have two purposes:
 
-- the **Podle specializace** (By specialization) tab on the website is sorted by them (a field is
-  offered only if at least one doctor has it),
+- the **Podle specializace** (By specialization) tab on the website is sorted by them. A field is
+  offered only if at least one doctor booked online has it **and at least one online procedure has
+  this specialization** (Rezervace → Úkony, field Specializace). After choosing a field only its
+  procedures are shown. A field without procedures of its own is not in the tab – to have it there,
+  give it procedures,
 - they tell the system **who does which procedure** (see Procedures).
 
 A new specialization is created in **Náš tým → Specializace** (or Rozpis služeb → Specializace),

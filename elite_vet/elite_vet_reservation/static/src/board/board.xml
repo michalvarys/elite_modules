@@ -156,9 +156,10 @@
                                 <t t-esc="n.text"/>
                             </div>
                             <div class="evb-doctors">
-                                <span t-foreach="room.overlaps" t-as="o" t-key="o.from" class="badge evb-overlap"
-                                      title="Dvě lékařky v jedné ordinaci: pacient je ale vždy jen jeden naráz.">
-                                    <t t-esc="o.label"/>
+                                <span t-foreach="room.staff or []" t-as="n" t-key="'n' + n.id" class="badge evb-staff-chip"
+                                      t-att-style="'border-color:' + n.color + ';color:' + n.color"
+                                      t-att-title="n.name + ' ' + n.time_label">
+                                    <t t-esc="n.name"/> <t t-esc="n.time_label"/>
                                 </span>
                                 <span t-foreach="room.winvet_notes or []" t-as="n" t-key="'wn' + n.id" class="badge evb-wv-note"
                                       t-att-style="'border-left-color:' + (n.color or '#94a3b8')" t-att-title="winvetNoteTitle(n)">

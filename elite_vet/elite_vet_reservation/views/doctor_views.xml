@@ -12,6 +12,7 @@
                 <field name="calendar_color" widget="color" optional="show"/>
                 <field name="default_room_id" invisible="not accepts_bookings" optional="show"
                        options="{'no_create': True}"/>
+                <field name="booking_via_reception" invisible="not accepts_bookings" optional="show"/>
             </field>
         </field>
     </record>
@@ -24,6 +25,7 @@
                 <field name="accepts_bookings"/>
                 <field name="calendar_color" widget="color" invisible="not accepts_bookings"/>
                 <field name="default_room_id" invisible="not accepts_bookings" options="{'no_create': True}"/>
+                <field name="booking_via_reception" invisible="not accepts_bookings"/>
             </field>
         </field>
     </record>

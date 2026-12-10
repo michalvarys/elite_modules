@@ -74,7 +74,12 @@
                             <div t-foreach="room.notes or []" t-as="n" t-key="n.id" class="o_ev_board_room_note"
                                  t-att-title="n.text" t-esc="n.text"/>
                             <div class="o_ev_board_doctors">
-                                <span t-foreach="room.overlaps" t-as="o" t-key="o.from" class="badge o_ev_board_overlap" t-esc="o.label"/>
+                                <!-- request 10. 12.: nurses on duty instead of the "two doctors" pill -->
+                                <span t-foreach="room.staff or []" t-as="n" t-key="'n' + n.id" class="badge o_ev_board_staff_chip"
+                                      t-att-style="'border-color:' + n.color + ';color:' + n.color"
+                                      t-att-title="n.name + ' ' + n.time_label">
+                                    <t t-esc="n.name"/> <t t-esc="n.time_label"/>
+                                </span>
                                 <span t-foreach="room.winvet_notes or []" t-as="n" t-key="'wn' + n.id" class="badge o_ev_board_wv_note"
                                       t-att-style="'border-left-color:' + (n.color or '#94a3b8')" t-att-title="winvetNoteTitle(n)">
                                     WinVet · <t t-esc="n.label"/>
