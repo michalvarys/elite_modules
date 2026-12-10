@@ -91,7 +91,9 @@ Specializace mají dva účely:
 - na webu se podle nich řadí záložka **Podle specializace**. Nabízí se jen obor, který má
   aspoň jedna lékařka objednávaná online **a aspoň jeden online úkon s touto specializací**
   (Rezervace → Úkony, pole Specializace). Po výběru oboru se ukážou jen jeho úkony. Obor bez
-  vlastních úkonů se v záložce neobjeví – když ho tam chcete, přiřaďte mu úkony,
+  vlastních úkonů se v záložce neobjeví – když ho tam chcete, přiřaďte mu úkony.
+  Výjimka: obor lékařky s **Objednání jen přes recepci** (např. kardiologie, ortopedie) se
+  nabízí vždy – po výběru se ukáže text „objednání jen přes recepci“, telefon a její služby,
 - podle nich systém pozná, **kdo který úkon dělá** (viz Úkony).
 
 Nová specializace se zakládá v **Náš tým → Specializace** (nebo Rozpis služeb → Specializace),

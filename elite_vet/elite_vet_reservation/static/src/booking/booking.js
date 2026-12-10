@@ -129,6 +129,10 @@
     // Request 9. 12.: a doctor booked only by the reception - when she is on duty, no procedures
     function renderReceptionOnly(container, d) {
         container.innerHTML = "";
+        container.appendChild(receptionBox(d));
+        container.hidden = false;
+    }
+    function receptionBox(d) {
         var box = el("div", "evbk-reception-only");
         box.appendChild(el("p", "evbk-reception-only-text", T("reception-only", d.name)));
         var phone = state.options.settings.phone;
@@ -146,8 +150,7 @@
             ul.appendChild(el("li", "", days[wd] + " " + p[2] + ". " + p[1] + ". · " + sv.time));
         });
         if (d.services.length) box.appendChild(ul);
-        container.appendChild(box);
-        container.hidden = false;
+        return box;
     }
     function renderStep1() {
         var o = state.options;
@@ -181,9 +184,15 @@
                 qa('[data-list="specializations"] .evbk-card').forEach(function (x) { x.classList.toggle("is-active", x === c); });
                 // only the procedures of this specialization (request 9. 12.: the general ones of
                 // its doctors had nothing to do with it); the server offers only fields that have some
-                renderGroups(q('[data-list="procedures-for-spec"]'), [
+                var box = q('[data-list="procedures-for-spec"]');
+                renderGroups(box, [
                     { title: T("spec-procedures", s.name), items: o.procedures.filter(function (p) { return p.specialization_ids.indexOf(s.id) !== -1; }) }
                 ]);
+                // request 10. 12.: doctors of this field booked only by the reception (cardiology,
+                // orthopedics) - the call-the-reception note with their duties
+                o.doctors.forEach(function (d) {
+                    if (d.reception_only && d.specialization_ids.indexOf(s.id) !== -1) box.appendChild(receptionBox(d));
+                });
             });
             sl.appendChild(c);
         });

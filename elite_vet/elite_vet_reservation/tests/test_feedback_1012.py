@@ -102,4 +102,14 @@ class TestFeedback1012Options(HttpCase):
         self.assertTrue(all(specialist.id not in p["doctor_ids"] for p in data["procedures"]))
         spec_ids = [s["id"] for s in data["specializations"]]
         self.assertIn(dental.id, spec_ids, "a field with its own procedure")
-        self.assertNotIn(cardio.id, spec_ids, "only a reception-only doctor, no own procedure")
+        # request 10. 12.: the field of a reception-only doctor is offered (the tab says to call)
+        self.assertIn(cardio.id, spec_ids, "reception-only doctor's field, no own procedure")
+        ortho = Spec.create({"name": "Orto 1012", "icon_id": icon.id})
+        no_duty = Doctor.create({"name": "MVDr. Bez služby 1012", "accepts_bookings": True,
+                                 "booking_via_reception": True, "member_id": Member.create(
+            {"name": "MVDr. Bez služby 1012", "section_id": section.id,
+             "specialization_ids": [(6, 0, ortho.ids)]}).id})
+        data = self.options()
+        doctors = {d["id"]: d for d in data["doctors"]}
+        self.assertEqual(doctors[no_duty.id]["services"], [], "listed even without a planned duty")
+        self.assertIn(ortho.id, [s["id"] for s in data["specializations"]])
