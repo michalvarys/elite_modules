@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: Odoo Server 18.0\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-12-10 09:57+0000\n"
-"PO-Revision-Date: 2026-12-10 09:57+0000\n"
+"POT-Creation-Date: 2026-12-10 10:48+0000\n"
+"PO-Revision-Date: 2026-12-10 10:48+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
@@ -15,6 +15,13 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.res_config_settings_view_form
+msgid ""
+"Applies to preparation printers of type \"Varyshop POS app (print queue)\". "
+"Reload the POS on the devices after a change."
+msgstr "Platí pro tiskárny přípravy typu „Aplikace Varyshop POS (tisková fronta)“. Po změně obnovte pokladnu na zařízeních."
 
 #. module: varyshop_pos_print_queue
 #: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__attempts
@@ -46,6 +53,11 @@ msgstr "Společnost"
 #: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__config_id
 msgid "Config"
 msgstr "Pokladna"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model,name:varyshop_pos_print_queue.model_res_config_settings
+msgid "Config Settings"
+msgstr "Nastavení konfigurace"
 
 #. module: varyshop_pos_print_queue
 #: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__create_uid
@@ -100,6 +112,14 @@ msgid ""
 msgstr "Tady se objeví bony do kuchyně a baru pro tiskárny typu „Aplikace Varyshop POS (tisková fronta)“. Tiskne je aplikace Varyshop POS na pokladně."
 
 #. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.res_config_settings_view_form
+msgid ""
+"Kitchen tickets from any device (phone, tablet, another till) are printed by"
+" the Varyshop POS app on the till. Off: only the till with the app prints, "
+"directly."
+msgstr "Bony z jakéhokoli zařízení (telefon, tablet, jiná pokladna) tiskne aplikace Varyshop POS na pokladně. Vypnuto: tiskne jen pokladna s aplikací, přímo."
+
+#. module: varyshop_pos_print_queue
 #: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__write_uid
 msgid "Last Updated by"
 msgstr "Naposledy upravil(a)"
@@ -149,6 +169,16 @@ msgid "Note changed"
 msgstr "Změna poznámky"
 
 #. module: varyshop_pos_print_queue
+#: model:ir.model.fields,help:varyshop_pos_print_queue.field_pos_config__varyshop_print_queue
+#: model:ir.model.fields,help:varyshop_pos_print_queue.field_res_config_settings__pos_varyshop_print_queue
+msgid ""
+"On: kitchen tickets for print queue printers go through the server and the "
+"Varyshop POS app on the till prints them, whichever device sent the order. "
+"Off: the till with the app prints them directly, like other preparation "
+"printers; other devices do not print."
+msgstr "Zapnuto: bony pro tiskárny tiskové fronty jdou přes server a tiskne je aplikace Varyshop POS na pokladně, ať objednávku poslalo jakékoli zařízení. Vypnuto: tiskne je přímo pokladna s aplikací jako ostatní tiskárny přípravy; ostatní zařízení netisknou."
+
+#. module: varyshop_pos_print_queue
 #: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__order_id
 msgid "Order"
 msgstr "Objednávka"
@@ -162,6 +192,11 @@ msgstr "Tisková úloha pokladny"
 #: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__payload
 msgid "Payload"
 msgstr "Data bonu"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model,name:varyshop_pos_print_queue.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr "Nastavení prodejního místa"
 
 #. module: varyshop_pos_print_queue
 #: model:ir.model,name:varyshop_pos_print_queue.model_pos_printer
@@ -190,6 +225,13 @@ msgstr "Vytisknout znovu"
 #: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_printer__print_job_ids
 msgid "Print jobs"
 msgstr "Tiskové úlohy"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_config__varyshop_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_res_config_settings__pos_varyshop_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.res_config_settings_view_form
+msgid "Print queue"
+msgstr "Tisková fronta"
 
 #. module: varyshop_pos_print_queue
 #: model:ir.model.fields.selection,name:varyshop_pos_print_queue.selection__pos_print_job__state__done
@@ -234,8 +276,10 @@ msgid "Printing"
 msgstr "Tiskne se"
 
 #. module: varyshop_pos_print_queue
+#. odoo-javascript
 #. odoo-python
 #: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+#: code:addons/varyshop_pos_print_queue/static/src/app/print_queue.js:0
 msgid "Printing failed"
 msgstr "Tisk selhal"
 
@@ -312,3 +356,16 @@ msgid ""
 "192.168.1.50:9100 or the name of a printer installed in Windows, optionally "
 "prefixed with star: or escpos:. Empty: the kitchen printer set in the app."
 msgstr "Kam aplikace Varyshop POS na pokladně pošle bon: COM3, 192.168.1.50:9100 nebo název tiskárny ve Windows, případně s předponou star: nebo escpos:. Prázdné: kuchyňská tiskárna nastavená v aplikaci."
+
+#. module: varyshop_pos_print_queue
+#. odoo-javascript
+#: code:addons/varyshop_pos_print_queue/static/src/app/print_queue.js:0
+msgid "With the print queue off, kitchen tickets are printed only by the till with the Varyshop POS app."
+msgstr "Tisková fronta je vypnutá: bony do kuchyně tiskne jen pokladna s aplikací Varyshop POS."
+
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "The print queue is off for %s."
+msgstr "Tisková fronta je u pokladny %s vypnutá."

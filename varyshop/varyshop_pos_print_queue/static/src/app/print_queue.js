@@ -3,6 +3,7 @@
  * is stored on the server (pos.print.job) and printed by the Varyshop POS app on the till.
  * Works from any device that can reach Odoo (phone on mobile data, tablet, another till).
  */
+import { _t } from "@web/core/l10n/translation";
 import { patch } from "@web/core/utils/patch";
 import { PosStore } from "@point_of_sale/app/store/pos_store";
 import { BasePrinter } from "@point_of_sale/app/printer/base_printer";
@@ -14,6 +15,24 @@ export const QUEUE_PRINTER_TYPE = "varyshop_queue";
 export class QueuePrinter extends BasePrinter {
     async printReceipt() {
         return { successful: true };
+    }
+    openCashbox() {}
+}
+
+/**
+ * Queue printer while the print queue is off: only the till with the Varyshop POS app prints
+ * (it takes over printReceipts before this printer is reached). Other devices get a clear error
+ * instead of Odoo sending IoT Box requests to whatever stale address the record holds.
+ */
+export class TillOnlyPrinter extends BasePrinter {
+    async printReceipt() {
+        return {
+            successful: false,
+            message: {
+                title: _t("Printing failed"),
+                body: _t("With the print queue off, kitchen tickets are printed only by the till with the Varyshop POS app."),
+            },
+        };
     }
     openCashbox() {}
 }
@@ -67,8 +86,17 @@ function deviceLabel() {
 }
 
 patch(PosStore.prototype, {
+    /** The print queue switch of this point of sale (POS settings). */
+    get printQueueOn() {
+        return this.config.varyshop_print_queue === true;
+    },
+
+    isQueuePrinter(config) {
+        return this.printQueueOn && config?.printer_type === QUEUE_PRINTER_TYPE;
+    },
+
     get hasQueuePrinters() {
-        return (this.unwatched.printers || []).some((p) => p.config?.printer_type === QUEUE_PRINTER_TYPE);
+        return (this.unwatched.printers || []).some((p) => this.isQueuePrinter(p.config));
     },
 
     /**
@@ -92,14 +120,18 @@ patch(PosStore.prototype, {
     },
 
     create_printer(config) {
-        if (config.printer_type === QUEUE_PRINTER_TYPE) {
+        if (this.isQueuePrinter(config)) {
             return new QueuePrinter();
+        }
+        if (config.printer_type === QUEUE_PRINTER_TYPE) {
+            return new TillOnlyPrinter();
         }
         return super.create_printer(...arguments);
     },
 
     async printReceipts(order, printer, title, lines, fullReceipt = false, diningModeUpdate) {
-        if (printer?.config?.printer_type !== QUEUE_PRINTER_TYPE) {
+        if (!this.isQueuePrinter(printer?.config)) {
+            // Queue off: like any other preparation printer (the Varyshop POS app prints it directly).
             return super.printReceipts(...arguments);
         }
         const payload = ticketPayload(order, printer, title, lines, fullReceipt, diningModeUpdate);

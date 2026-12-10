@@ -13,6 +13,7 @@ class TestPrintJob(TransactionCase):
     def setUpClass(cls):
         super().setUpClass()
         cls.config = cls.env["pos.config"].search([], limit=1)
+        cls.config.varyshop_print_queue = True
         cls.queue_printer = cls.env["pos.printer"].create({
             "name": "Kuchyň",
             "printer_type": "varyshop_queue",
@@ -92,3 +93,25 @@ class TestPrintJob(TransactionCase):
     def test_printer_in_pos_data(self):
         fields_loaded = self.env["pos.printer"]._load_pos_data_fields(self.config.id)
         self.assertIn("printer_type", fields_loaded)
+        self.assertIn("queue_address", fields_loaded)
+
+    def test_queue_off_by_default(self):
+        config = self.config.copy({"name": "Nová pokladna"})
+        self.assertFalse(config.varyshop_print_queue, "installing the module or adding a POS must not turn the queue on")
+        self.assertFalse(self.env["pos.config"].new({}).varyshop_print_queue)
+
+    def test_queue_switch(self):
+        settings = self.env["res.config.settings"].create({"pos_config_id": self.config.id})
+        self.assertTrue(settings.pos_varyshop_print_queue)
+        settings.pos_varyshop_print_queue = False
+        settings.execute()
+        self.assertFalse(self.config.varyshop_print_queue)
+
+    def test_queue_off_no_jobs(self):
+        job = self._create()
+        self.config.varyshop_print_queue = False
+        self.assertEqual(self.Job.claim([self.config.id], "A"), [], "a POS with the queue off hands out nothing")
+        with self.assertRaises(UserError):
+            self._create()
+        self.config.varyshop_print_queue = True
+        self.assertEqual([c["id"] for c in self.Job.claim([self.config.id], "A")], [job.id])
