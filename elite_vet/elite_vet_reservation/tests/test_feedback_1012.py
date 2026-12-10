@@ -47,6 +47,23 @@ class TestFeedback1012(ReservationCase):
 
 
 @tagged("post_install", "-at_install")
+class TestFillTranslations(ReservationCase):
+
+    def test_new_view_texts_get_translated_hand_made_stay(self):
+        """A new text of an existing view stays in English after -u (the view already has a
+        translation); the migration helper fills it from the PO, a text edited by hand stays."""
+        from odoo.addons.elite_vet_reservation.i18n_fill import fill_missing_term_translations
+        self.env["res.lang"]._activate_lang("de_DE")
+        view = self.env.ref("elite_vet_reservation.booking_widget")
+        new, edited = "via reception", "On duty"
+        view.update_field_translations("arch_db", {"de_DE": {new: new, edited: "Dienst (von Hand)"}})
+        fill_missing_term_translations(self.env, "elite_vet_reservation")
+        german = {t["source"]: t["value"] for t in view.get_field_translations("arch_db", langs=["de_DE"])[0]}
+        self.assertEqual(german[new], "über die Rezeption")
+        self.assertEqual(german[edited], "Dienst (von Hand)")
+
+
+@tagged("post_install", "-at_install")
 class TestFeedback1012Options(HttpCase):
 
     def options(self):

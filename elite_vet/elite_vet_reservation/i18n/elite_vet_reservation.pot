@@ -4,16 +4,24 @@
 #
 msgid ""
 msgstr ""
-"Project-Id-Version: Odoo Server 18.0-20260926\n"
+"Project-Id-Version: Odoo Server 18.0-20261112\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-05 09:02+0000\n"
-"PO-Revision-Date: 2026-11-05 09:02+0000\n"
+"POT-Creation-Date: 2026-12-10 13:58+0000\n"
+"PO-Revision-Date: 2026-12-10 13:58+0000\n"
 "Last-Translator: \n"
 "Language-Team: \n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: \n"
 "Plural-Forms: \n"
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/reservation.py:0
+msgid ""
+"%(doctor)s má v tu dobu jinou rezervaci v ordinaci %(room)s: %(other)s "
+"(%(time)s)."
+msgstr ""
 
 #. module: elite_vet_reservation
 #. odoo-python
@@ -45,6 +53,20 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/wizard/reservation_wizard.py:0
 msgid "%(time)s v %(room)s není pro tento úkon volný – vyberte jiný čas."
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/wizard/second_room_wizard.py:0
+msgid ""
+"%s Pokud ji chcete přidat přesto, zaškrtněte „Přesto uložit přes tuto "
+"rezervaci“ a klikněte znovu na Přidat."
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/wizard/second_room_wizard.py:0
+msgid "%s Přes blokaci rezervace uložit nejde – vyberte jinou ordinaci."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -81,6 +103,12 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.xml:0
 msgid "+ poznámka"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
+msgid "+ poznámka ke dni"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -275,6 +303,11 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_wizard_form
+msgid "<i class=\"fa fa-user-md me-1\" title=\"Lékařka\" aria-hidden=\"true\"/>"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_wizard_form
 msgid "<i class=\"fa fa-user-times me-1\" title=\"Nedorazil\" aria-hidden=\"true\"/>"
 msgstr ""
 
@@ -361,6 +394,11 @@ msgid ""
 "                            <span invisible=\"repeat_rule != 'weekly'\">týden / týdnů (2 = každý druhý, sudý / lichý)</span>\n"
 "                            <span invisible=\"repeat_rule != 'monthly'\">měsíc / měsíců, stejný den v měsíci</span>\n"
 "                            <span invisible=\"repeat_rule != 'yearly'\">rok / let, stejné datum</span>"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_wizard_form
+msgid "<span invisible=\"step != 'summary'\"> Rezervaci jde i tak uložit.</span>"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -532,7 +570,11 @@ msgstr ""
 #. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/reservation.py:0
+#: model:ir.actions.act_window,name:elite_vet_reservation.action_block_list
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_reservation__kind__block
+#: model:ir.ui.menu,name:elite_vet_reservation.menu_reservation_blocks
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_list
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
 msgid "Blokace"
 msgstr ""
 
@@ -555,6 +597,13 @@ msgid ""
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.actions.act_window,help:elite_vet_reservation.action_block_list
+msgid ""
+"Blokace zakládáte v Kalendáři. Tady je můžete označit a smazat najednou "
+"(Akce → Smazat)."
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
 msgid "By doctor"
 msgstr ""
@@ -567,6 +616,16 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
 msgid "By specialization"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
+msgid "Call the reception: {name}"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_doctor_assignment__can_edit_service
+msgid "Can Edit Service"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -592,6 +651,11 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model:mail.template,subject:elite_vet_reservation.mail_cancel_requested
 msgid "Cancellation request received – {{ object.start_display }}"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_room_note_form
+msgid "Celý den (všechny ordinace)"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -648,6 +712,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_procedure__create_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__create_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__create_uid
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__create_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__create_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__create_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__create_uid
@@ -665,6 +730,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_procedure__create_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__create_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__create_date
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__create_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__create_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__create_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__create_date
@@ -697,6 +763,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_doctor_assignment__date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_exception__date
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
 msgid "Datum"
 msgstr ""
 
@@ -719,6 +786,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_hours__weekday
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_note__date
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_assignment_search
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_history_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
 msgid "Den"
@@ -751,6 +819,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_procedure__display_name
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__display_name
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__display_name
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__display_name
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__display_name
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__display_name
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__display_name
@@ -785,6 +854,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_exception__hour_to
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_hours__hour_to
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_shift__hour_to
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_list
 msgid "Do"
 msgstr ""
 
@@ -803,6 +873,16 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.cancel_page
 msgid "Do you really want to cancel this appointment?"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__doctor_clash_ok
+msgid "Doctor Clash Ok"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__doctor_warning
+msgid "Doctor Warning"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -846,13 +926,7 @@ msgstr ""
 #: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_reservation__linked_reservation_id
 msgid ""
 "Druhá rezervace téhož zákroku v jiné ordinaci. Přesun a zrušení platí pro "
-"obě."
-msgstr ""
-
-#. module: elite_vet_reservation
-#. odoo-javascript
-#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
-msgid "Dvě lékařky v jedné ordinaci: pacient je ale vždy jen jeden naráz."
+"obě, dokud je neodpárujete."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -876,6 +950,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/procedure.py:0
 msgid "Délka úkonu musí být kladný násobek 5 minut."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
+msgid "Důvod"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -988,6 +1067,16 @@ msgid "Free day"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__gclid
+msgid "Google Ads klik (gclid)"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model,name:elite_vet_reservation.model_ir_http
+msgid "HTTP Routing"
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__has_message
 msgid "Has Message"
 msgstr ""
@@ -1000,6 +1089,16 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__has_pet
 msgid "Has Pet"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__has_tracking
+msgid "Has Tracking"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_shift__hide_on_web
+msgid "Hidden on the website"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1046,6 +1145,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_procedure__id
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__id
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__id
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__id
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__id
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__id
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__id
@@ -1103,6 +1203,12 @@ msgid "Interní poznámka recepce"
 msgstr ""
 
 #. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.js:0
+msgid "Interní poznámka: %s"
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__message_is_follower
 msgid "Is Follower"
 msgstr ""
@@ -1118,12 +1224,6 @@ msgid "It is too late to cancel online. Please call the reception:"
 msgstr ""
 
 #. module: elite_vet_reservation
-#. odoo-javascript
-#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
-msgid "JN"
-msgstr ""
-
-#. module: elite_vet_reservation
 #: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_procedure__custom_color
 msgid ""
 "Jakákoli barva podle přání. Když je vybraná, má přednost před barvou ze "
@@ -1134,6 +1234,16 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__lang
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__lang
 msgid "Jazyk rezervace"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__is_future_day
+msgid "Je v dalších dnech"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_reservation_wizard__partner_mode__winvet
+msgid "Je ve WinVetu"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1194,6 +1304,7 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_reservation__block_scope__web
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
 msgid "Jen web"
 msgstr ""
 
@@ -1247,6 +1358,12 @@ msgstr ""
 msgid ""
 "Kam dojde odpověď, když klient na e-mail k rezervaci odpoví. Prázdné = na "
 "odesílatele."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__campaign_id
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
+msgid "Kampaň"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1329,8 +1446,18 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/cancel_dialog/cancel_dialog.xml:0
 #: code:addons/elite_vet_reservation/static/src/move_dialog/move_dialog.xml:0
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_cancel_wizard_form
 msgid "Klient e-mail nedostane – v historii rezervace zůstane poznámka."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_res_partner__winvet_pairing_pending
+#: model:ir.model.fields,help:elite_vet_reservation.field_res_users__winvet_pairing_pending
+msgid ""
+"Klient je ve WinVetu, ale do kartotéky ještě nepřišel. Synchronizace ho "
+"spáruje podle jména a zvířete a doplní kontakt."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1354,6 +1481,18 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/mailing.py:0
 msgid "Klient nebyl o změně informován."
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/mailing.py:0
+msgid "Klient nebyl o zrušení informován."
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
+msgid "Klient nedorazil – čas je volný"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1394,12 +1533,6 @@ msgid "Klienti"
 msgstr ""
 
 #. module: elite_vet_reservation
-#. odoo-javascript
-#: code:addons/elite_vet_reservation/static/src/board/board.js:0
-msgid "Klientovi odejde e-mail o zrušení."
-msgstr ""
-
-#. module: elite_vet_reservation
 #: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__send_confirmation
 msgid "Klientovi odejde e-mail s potvrzením rezervace (jako u nové)."
 msgstr ""
@@ -1425,6 +1558,12 @@ msgstr ""
 #. module: elite_vet_reservation
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.js:0
+msgid "Klik = poznámka ke službě"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.js:0
 msgid "Klik = upravit službu"
 msgstr ""
 
@@ -1434,6 +1573,11 @@ msgstr ""
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_reservation__cancel_reason__clinic
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_reservation__source__internal
 msgid "Klinika"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__utm_term
+msgid "Klíčové slovo (utm_term)"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1572,6 +1716,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_procedure__write_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__write_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__write_uid
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__write_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__write_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__write_uid
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__write_uid
@@ -1589,6 +1734,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_procedure__write_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__write_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__write_date
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__write_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__write_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__write_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_wizard__write_date
@@ -1598,6 +1744,11 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_hours__write_date
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_note__write_date
 msgid "Last Updated on"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__lead_event_id
+msgid "Lead Event"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1626,6 +1777,15 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_vet_doctor_list_reservation
 msgid "Lékařka (rezervace)"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_doctor_assignment__hide_on_web
+msgid ""
+"Lékařka se k této službě nenabízí v online objednávání (ani v seznamu "
+"lékařů, ani ve volných termínech); objednat k ní jde jen přes recepci. "
+"Služba z Rozpisu služeb to přebírá ze směny (např. druhá lékařka na víkend, "
+"kterou klienti nemají vidět)."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1691,11 +1851,21 @@ msgid "Messages"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__fbclid
+msgid "Meta klik (fbclid)"
+msgstr ""
+
+#. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/wizard/reservation_wizard.py:0
 msgid ""
 "Mimo běžnou ordinační dobu – vkládáte ručně (%(time)s, %(room)s). "
 "Zkontrolujte čas a pokračujte tlačítkem „Použít ruční čas“."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
+msgid "Minulé"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1732,6 +1902,17 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_procedure__color__light_teal
 msgid "Mátová"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__medium_id
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
+msgid "Médium"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
+msgid "Měsíc"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1830,6 +2011,12 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/no_show.py:0
 msgid "Nedorazil – %s"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.js:0
+msgid "Nedorazil – čas je volný"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -1960,6 +2147,11 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
+msgid "No duties are planned in the coming weeks."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
 msgid "No free appointments in this month. Try the next one."
 msgstr ""
 
@@ -1983,7 +2175,7 @@ msgstr ""
 #. module: elite_vet_reservation
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.js:0
-msgid "Nová poznámka k ordinaci"
+msgid "Nová poznámka ke dni"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2067,6 +2259,11 @@ msgid "Název rezervace"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_doctor__booking_via_reception
+msgid "Objednání jen přes recepci"
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form_history
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_restore_wizard_form
 msgid "Obnovit"
@@ -2075,18 +2272,21 @@ msgstr ""
 #. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/wizard/restore_wizard.py:0
-msgid "Obnovit jde jen zrušenou rezervaci (tato je teď ve stavu %s)."
+msgid ""
+"Obnovit jde jen zrušenou rezervaci nebo rezervaci se stavem Nedorazil (tato "
+"je teď ve stavu %s)."
 msgstr ""
 
 #. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/history.py:0
-msgid "Obnovit jde jen zrušenou rezervaci."
+msgid "Obnovit jde jen zrušenou rezervaci nebo rezervaci se stavem Nedorazil."
 msgstr ""
 
 #. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/history.py:0
+#: model:ir.model,name:elite_vet_reservation.model_elite_vet_reservation_restore_wizard
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_restore_wizard_form
 msgid "Obnovit rezervaci"
 msgstr ""
@@ -2099,8 +2299,14 @@ msgid "Obnovit rezervaci může jen správce rezervací."
 msgstr ""
 
 #. module: elite_vet_reservation
-#: model:ir.model,name:elite_vet_reservation.model_elite_vet_reservation_restore_wizard
-msgid "Obnovit zrušenou rezervaci"
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__utm_content
+msgid "Obsah (utm_content)"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/move_dialog/move_dialog.xml:0
+msgid "Obě rezervace pak budou ve stejném čase v jedné ordinaci."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2110,11 +2316,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_exception__hour_from
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_room_hours__hour_from
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_shift__hour_from
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_list
 msgid "Od"
 msgstr ""
 
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_assignment_search
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_room_exception_search
 msgid "Od dneška"
@@ -2123,6 +2331,11 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_setting__booking_email_from
 msgid "Odesílatel e-mailů"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
+msgid "Odkud přišel (web)"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2150,9 +2363,33 @@ msgid "Odpovědi klientů na"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
+msgid "Odpárovat"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
+msgid ""
+"Odpárovat od druhé ordinace? Obě rezervace pak budou samostatné: čas, "
+"zrušení i smazání jedné se druhé nedotkne a klient může dostávat e-maily z "
+"obou."
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/second_room.py:0
+msgid "Odpárováno od druhé ordinace (%s). Rezervace je teď samostatná."
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_room__online
 msgid ""
 "Odškrtněte u sálu nebo místnosti, kam se klienti nemají objednávat sami."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
+msgid "On duty"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2209,13 +2446,9 @@ msgid "Opakování"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_cancel_wizard_form
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
 msgid "Opravdu zrušit tuto rezervaci?"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_cancel_wizard_form
-msgid "Opravdu zrušit? Klientovi odejde e-mail o zrušení na"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2242,6 +2475,7 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_shift__room_id
 #: model:ir.ui.menu,name:elite_vet_reservation.menu_reservation_room
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_assignment_search
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_history_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_room_exception_search
@@ -2301,12 +2535,8 @@ msgid "Other"
 msgstr ""
 
 #. module: elite_vet_reservation
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
-msgid "Other examinations with doctors of this specialization"
-msgstr ""
-
-#. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__overlap_can_override
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__overlap_can_override
 msgid "Overlap Can Override"
 msgstr ""
 
@@ -2351,6 +2581,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/room.py:0
 msgid "Platnost „od“ je později než „do“."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
+msgid "Platné"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2424,6 +2659,13 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/cancel_dialog/cancel_dialog.xml:0
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__send_email
+msgid "Poslat klientovi e-mail o zrušení"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.js:0
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__send_confirmation
 msgid "Poslat klientovi potvrzení"
@@ -2454,6 +2696,20 @@ msgstr ""
 #: code:addons/elite_vet_reservation/static/src/board/board.js:0
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
 msgid "Potvrdit"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/reservation.py:0
+#: model:ir.model,name:elite_vet_reservation.model_elite_vet_reservation_confirm_wizard
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_confirm_wizard_form
+msgid "Potvrdit do obsazeného termínu"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
+msgid "Potvrdit do obsazeného →"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2535,18 +2791,20 @@ msgstr ""
 #. module: elite_vet_reservation
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.js:0
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_room_note_form
-msgid "Poznámka k ordinaci"
-msgstr ""
-
-#. module: elite_vet_reservation
 #: model:ir.model,name:elite_vet_reservation.model_elite_vet_room_note
-msgid "Poznámka k ordinaci na den"
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_room_note_form
+msgid "Poznámka ke dni"
 msgstr ""
 
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_pet_form
 msgid "Poznámka pro recepci"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.js:0
+msgid "Poznámka: %s"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2565,6 +2823,14 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.xml:0
 msgid "Požadovaný čas (obsazeno) ·"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
+msgid ""
+"Požadovaný čas je obsazený – potvrďte do obsazeného termínu, nebo otevřete a"
+" přeplánujte."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2617,6 +2883,11 @@ msgid "Proč se předvyplněný čas z kalendáře nepoužil."
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_room_note__room_id
+msgid "Prázdné = poznámka k celému dni (ukáže se u data v kalendáři)."
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_doctor_assignment__procedure_ids
 msgid "Prázdné = všechny úkony, které se v ordinaci dělají."
 msgstr ""
@@ -2652,6 +2923,18 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/move_dialog/move_dialog.js:0
 msgid "Přesto %s"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_confirm_wizard_form
+msgid "Přesto potvrdit"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_confirm_wizard_form
+msgid ""
+"Přesto rezervaci potvrdit? Obě rezervace pak budou ve stejném čase v jedné "
+"ordinaci."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2736,6 +3019,12 @@ msgstr ""
 #. module: elite_vet_reservation
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.xml:0
+msgid "Přidat poznámku k tomuto dni (pro celý kalendář), může se opakovat"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
 msgid "Přidat službu do Rozpisu služeb (den a ordinace jsou předvyplněné)"
 msgstr ""
 
@@ -2775,6 +3064,21 @@ msgid "Recepce potvrdila rezervaci přes obsazený termín."
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_assignment_form
+msgid ""
+"Recepce tu mění jen <b>poznámku</b> ke službě. Ostatní upravuje správce "
+"rezervací."
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/doctor_assignment.py:0
+msgid ""
+"Recepce u služby lékaře mění jen poznámku. Ostatní upravuje správce "
+"rezervací."
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__reminder_sent
 msgid "Reminder Sent"
 msgstr ""
@@ -2786,6 +3090,7 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_cancel_wizard__reservation_id
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__reservation_id
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__reservation_id
 msgid "Reservation"
 msgstr ""
@@ -2818,6 +3123,12 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #. odoo-python
+#: code:addons/elite_vet_reservation/models/second_room.py:0
+msgid "Rezervace %s není spárovaná s druhou ordinací."
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
 #: code:addons/elite_vet_reservation/wizard/reservation_wizard.py:0
 msgid "Rezervace bez klienta potřebuje popis – vyplňte Popis v prvním kroku."
 msgstr ""
@@ -2829,9 +3140,23 @@ msgid "Rezervace je teď i v ordinaci %s."
 msgstr ""
 
 #. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/reservation.py:0
+msgid ""
+"Rezervace ještě nezačala – jako nedorazil ji jde označit až od jejího "
+"začátku."
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_setting__web_booking_source
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_setting_reservation_form_booking
 msgid "Rezervace na webu"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_graph
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_pivot
+msgid "Rezervace podle zdroje"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -2850,7 +3175,7 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_restore_wizard_form
 msgid ""
-"Rezervace se vrátí mezi potvrzené, jen když je termín pořád volný. Když už volný\n"
+"Rezervace se vrátí do kalendáře mezi potvrzené, jen když je termín pořád volný. Když už volný\n"
 "                    není, změňte tady začátek nebo ordinaci. Klientovi se nic nepošle, pokud\n"
 "                    nezaškrtnete „Poslat klientovi potvrzení“."
 msgstr ""
@@ -2985,6 +3310,11 @@ msgid "SMS Delivery error"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
+msgid "Se zdrojem / kampaní"
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
 msgid "Search for the reason for your visit"
 msgstr ""
@@ -3028,6 +3358,7 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_assignment_search
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_history_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_room_exception_search
@@ -3037,6 +3368,11 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_reservation_wizard__step__summary
 msgid "Shrnutí"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_doctor_assignment__hide_on_web
+msgid "Skryto na webu"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -3174,6 +3510,11 @@ msgid "Správce rezervací"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_doctor_assignment__can_edit_service
+msgid "Správce rezervací mění celou službu, recepce jen poznámku."
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
 msgid "Spárovat klienta"
 msgstr ""
@@ -3197,6 +3538,13 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_history_search
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
 msgid "Stav"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_wizard_form
+msgid ""
+"Stačí jméno jako ve WinVetu, ideálně i jméno zvířete. Kontakt doplní synchronizace,\n"
+"                        ta klienta spáruje podle jména a zvířete."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -3317,6 +3665,7 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/reservation.py:0
 #: code:addons/elite_vet_reservation/static/src/board/board.js:0
+#: code:addons/elite_vet_reservation/wizard/second_room_wizard.py:0
 msgid "Termín je obsazený: %s."
 msgstr ""
 
@@ -3378,6 +3727,14 @@ msgstr ""
 #. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.deposit_page
 msgid "The deposit has been paid. Thank you."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_shift__hide_on_web
+msgid ""
+"The service stays in the roster and in the reservation calendar, only the "
+"website does not show it: /rozpis-lekaru does not list it and online booking"
+" does not offer the doctor (e.g. a second doctor strengthening a weekend)."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -3482,6 +3839,12 @@ msgstr ""
 #. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/reservation.py:0
+msgid "Uloženo i přes upozornění: %s"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/reservation.py:0
 msgid "Uloženo přes obsazený termín: %s"
 msgstr ""
 
@@ -3502,8 +3865,8 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__overlap_warning
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__overlap_warning
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_confirm_wizard__overlap_warning
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_second_room_wizard__overlap_warning
 msgid "Upozornění na obsazený termín"
 msgstr ""
 
@@ -3511,6 +3874,11 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.xml:0
 msgid "Upravit"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__has_started
+msgid "Už začala"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -3591,6 +3959,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/reservation.py:0
 msgid "Ve všech ordinacích už je v tomto čase úplná blokace."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_doctor_assignment__note
+msgid "Vidí ji recepce v kalendáři u lékařky. Píše ji recepce i správce."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -3864,6 +4237,14 @@ msgid "Web"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,help:elite_vet_reservation.field_elite_vet_doctor__booking_via_reception
+msgid ""
+"Web u ní nenabízí úkony ani volné termíny. V Rezervačním systému (Podle "
+"lékaře) se u ní ukáže, kdy slouží, a že objednání je jen přes recepci. "
+"Recepce ji objednává jako dřív a v rozpisu služeb na webu zůstává."
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__website_message_ids
 msgid "Website Messages"
 msgstr ""
@@ -4008,6 +4389,7 @@ msgstr ""
 
 #. module: elite_vet_reservation
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__created_by_id
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_list
 msgid "Založil(a)"
 msgstr ""
 
@@ -4110,6 +4492,12 @@ msgid "Zdroj"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__source_id
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
+msgid "Zdroj (UTM)"
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_procedure__color__green
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_room__color__green
 msgid "Zelená"
@@ -4175,8 +4563,8 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/cancel_dialog/cancel_dialog.xml:0
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_cancel_wizard_form
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_wizard_form
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_confirm_wizard_form
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_wizard_form
 msgid "Zpět"
 msgstr ""
 
@@ -4184,6 +4572,13 @@ msgstr ""
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__cancelled_at
 #: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation_restore_wizard__cancelled_at
 msgid "Zrušeno"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-python
+#: code:addons/elite_vet_reservation/models/reservation.py:0
+msgid ""
+"Zrušenou rezervaci ani rezervaci, kam klient nedorazil, nejde přesunout."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -4305,8 +4700,18 @@ msgid "min)"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_cancel_wizard_form
+msgid "na"
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_vet_shift_form_quick_create
 msgid "např. Státní svátek"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_assignment_form
+msgid "např. do 12:00 jen operace"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -4315,6 +4720,12 @@ msgstr ""
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
 #: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_room_note_form
 msgid "ne"
+msgstr ""
+
+#. module: elite_vet_reservation
+#. odoo-javascript
+#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
+msgid "nedorazil"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -4372,6 +4783,11 @@ msgid "v"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
+msgid "via reception"
+msgstr ""
+
+#. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/reservation.py:0
 msgid "všechny"
@@ -4399,6 +4815,11 @@ msgstr ""
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/room.py:0
 msgid "zavřeno"
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.booking_widget
+msgid "{name} sees clients by appointment through the reception only."
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -4445,6 +4866,11 @@ msgstr ""
 msgid ""
 "Úplná: v tom čase nikdo nic nevytvoří (web ani recepce).\n"
 "Jen web: web v tom čase nenabízí termíny, recepce tam rezervaci vložit smí."
+msgstr ""
+
+#. module: elite_vet_reservation
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_block_search
+msgid "Úplné"
 msgstr ""
 
 #. module: elite_vet_reservation
@@ -4500,6 +4926,13 @@ msgid "Čekající z webu ("
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_res_partner__winvet_pairing_pending
+#: model:ir.model.fields,field_description:elite_vet_reservation.field_res_users__winvet_pairing_pending
+#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_partner_filter_vet
+msgid "Čeká na spárování s WinVetem"
+msgstr ""
+
+#. module: elite_vet_reservation
 #: model:ir.model.fields.selection,name:elite_vet_reservation.selection__elite_vet_reservation__deposit_state__pending
 msgid "Čeká na zálohu"
 msgstr ""
@@ -4547,6 +4980,11 @@ msgid "Žlutá"
 msgstr ""
 
 #. module: elite_vet_reservation
+#: model_terms:ir.actions.act_window,help:elite_vet_reservation.action_block_list
+msgid "Žádné blokace"
+msgstr ""
+
+#. module: elite_vet_reservation
 #. odoo-python
 #: code:addons/elite_vet_reservation/models/mailing.py:0
 msgid "Žádost klienta o zrušení odmítnuta, rezervace zůstává."
@@ -4590,110 +5028,4 @@ msgstr ""
 #. odoo-javascript
 #: code:addons/elite_vet_reservation/static/src/board/board.xml:0
 msgid "🔕 Bez zvuku"
-msgstr ""
-
-#. module: elite_vet_reservation
-#. odoo-javascript
-#: code:addons/elite_vet_reservation/static/src/board/board.js:0
-msgid "Interní poznámka: %s"
-msgstr ""
-
-#. module: elite_vet_reservation
-#. odoo-python
-#: code:addons/elite_vet_reservation/models/reservation.py:0
-#: model:ir.model,name:elite_vet_reservation.model_elite_vet_reservation_confirm_wizard
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_confirm_wizard_form
-msgid "Potvrdit do obsazeného termínu"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_confirm_wizard_form
-msgid "Přesto potvrdit"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_confirm_wizard_form
-msgid "Přesto rezervaci potvrdit? Obě rezervace pak budou ve stejném čase v jedné ordinaci."
-msgstr ""
-
-#. module: elite_vet_reservation
-#. odoo-javascript
-#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
-msgid "Potvrdit do obsazeného →"
-msgstr ""
-
-#. module: elite_vet_reservation
-#. odoo-javascript
-#: code:addons/elite_vet_reservation/static/src/board/board.xml:0
-msgid "Požadovaný čas je obsazený – potvrďte do obsazeného termínu, nebo otevřete a přeplánujte."
-msgstr ""
-
-#. module: elite_vet_reservation
-#. odoo-javascript
-#: code:addons/elite_vet_reservation/static/src/move_dialog/move_dialog.xml:0
-msgid "Obě rezervace pak budou ve stejném čase v jedné ordinaci."
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__campaign_id
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
-msgid "Kampaň"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__source_id
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
-msgid "Zdroj (UTM)"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__medium_id
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
-msgid "Médium"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__utm_content
-msgid "Obsah (utm_content)"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__utm_term
-msgid "Klíčové slovo (utm_term)"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__gclid
-msgid "Google Ads klik (gclid)"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__fbclid
-msgid "Meta klik (fbclid)"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__lead_event_id
-msgid "Lead Event"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model:ir.model.fields,field_description:elite_vet_reservation.field_elite_vet_reservation__has_tracking
-msgid "Has Tracking"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_form
-msgid "Odkud přišel (web)"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_search
-msgid "Se zdrojem / kampaní"
-msgstr ""
-
-#. module: elite_vet_reservation
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_graph
-#: model_terms:ir.ui.view,arch_db:elite_vet_reservation.view_reservation_pivot
-msgid "Rezervace podle zdroje"
 msgstr ""
