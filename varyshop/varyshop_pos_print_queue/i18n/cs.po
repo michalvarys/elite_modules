@@ -1,0 +1,314 @@
+# Czech translation of varyshop_pos_print_queue
+# This file contains the translation of the following modules:
+# 	* varyshop_pos_print_queue
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 09:57+0000\n"
+"PO-Revision-Date: 2026-12-10 09:57+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__attempts
+msgid "Attempts"
+msgstr "Pokusů"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_printer_form
+msgid "COM3, 192.168.1.50:9100 … (empty: the app's kitchen printer)"
+msgstr "COM3, 192.168.1.50:9100 … (prázdné: kuchyňská tiskárna z aplikace)"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Cancelled"
+msgstr "Zrušeno"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__claimed_at
+msgid "Claimed At"
+msgstr "Převzato"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__company_id
+msgid "Company"
+msgstr "Společnost"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__config_id
+msgid "Config"
+msgstr "Pokladna"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__create_uid
+msgid "Created by"
+msgstr "Vytvořil(a)"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__create_date
+msgid "Created on"
+msgstr "Vytvořeno"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,help:varyshop_pos_print_queue.field_pos_print_job__source
+msgid "Device that sent the order"
+msgstr "Zařízení, ze kterého přišla objednávka"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný název"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__error
+msgid "Error"
+msgstr "Chyba"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields.selection,name:varyshop_pos_print_queue.selection__pos_print_job__state__expired
+msgid "Expired"
+msgstr "Propadlé"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields.selection,name:varyshop_pos_print_queue.selection__pos_print_job__state__failed
+msgid "Failed"
+msgstr "Selhalo"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_search
+msgid "Group By"
+msgstr "Seskupit podle"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__id
+msgid "ID"
+msgstr "ID"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.actions.act_window,help:varyshop_pos_print_queue.action_pos_print_job
+msgid ""
+"Kitchen and bar tickets for printers of type \"Varyshop POS app (print queue)\" appear here\n"
+"            and are printed by the Varyshop POS app on the till."
+msgstr "Tady se objeví bony do kuchyně a baru pro tiskárny typu „Aplikace Varyshop POS (tisková fronta)“. Tiskne je aplikace Varyshop POS na pokladně."
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravil(a)"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Message"
+msgstr "Zpráva"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__name
+msgid "Name"
+msgstr "Název"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "New order"
+msgstr "Nová objednávka"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.actions.act_window,help:varyshop_pos_print_queue.action_pos_print_job
+msgid "No tickets yet"
+msgstr "Zatím žádné bony"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_search
+msgid "Not printed"
+msgstr "Nevytištěné"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Not printed within %s minutes"
+msgstr "Nevytištěno do %s minut"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Note changed"
+msgstr "Změna poznámky"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__order_id
+msgid "Order"
+msgstr "Objednávka"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model,name:varyshop_pos_print_queue.model_pos_print_job
+msgid "POS print job"
+msgstr "Tisková úloha pokladny"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__payload
+msgid "Payload"
+msgstr "Data bonu"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model,name:varyshop_pos_print_queue.model_pos_printer
+msgid "Point of Sale Printer"
+msgstr "Tiskárna prodejního místa"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Point of sale %s does not exist."
+msgstr "Pokladna %s neexistuje."
+
+#. module: varyshop_pos_print_queue
+#: model:ir.actions.act_window,name:varyshop_pos_print_queue.action_pos_print_job
+#: model:ir.ui.menu,name:varyshop_pos_print_queue.menu_pos_print_job
+msgid "Print Jobs"
+msgstr "Tisková fronta"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_form
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_list
+msgid "Print again"
+msgstr "Vytisknout znovu"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_printer__print_job_ids
+msgid "Print jobs"
+msgstr "Tiskové úlohy"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields.selection,name:varyshop_pos_print_queue.selection__pos_print_job__state__done
+msgid "Printed"
+msgstr "Vytištěno"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__printed_at
+msgid "Printed At"
+msgstr "Vytištěno v"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__agent
+msgid "Printed by"
+msgstr "Tiskla pokladna"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__printer_id
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_search
+msgid "Printer"
+msgstr "Tiskárna"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Printer %s does not print through the Varyshop POS queue."
+msgstr "Tiskárna %s netiskne přes tiskovou frontu Varyshop POS."
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_printer__printer_type
+msgid "Printer Type"
+msgstr "Typ tiskárny"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_printer__queue_address
+msgid "Printer address at the till"
+msgstr "Adresa tiskárny u pokladny"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields.selection,name:varyshop_pos_print_queue.selection__pos_print_job__state__printing
+msgid "Printing"
+msgstr "Tiskne se"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Printing failed"
+msgstr "Tisk selhal"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_form
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_list
+msgid "Sent"
+msgstr "Odesláno"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__source
+msgid "Sent from"
+msgstr "Odesláno ze zařízení"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,field_description:varyshop_pos_print_queue.field_pos_print_job__state
+msgid "State"
+msgstr "Stav"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_search
+msgid "Status"
+msgstr "Stav"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Table %s"
+msgstr "Stůl %s"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,help:varyshop_pos_print_queue.field_pos_print_job__agent
+msgid "The till (app) that took the job"
+msgstr "Pokladna (aplikace), která bon převzala"
+
+#. module: varyshop_pos_print_queue
+#. odoo-python
+#: code:addons/varyshop_pos_print_queue/models/pos_print_job.py:0
+msgid "Ticket"
+msgstr "Bon"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,help:varyshop_pos_print_queue.field_pos_print_job__payload
+msgid "Ticket data as JSON, printed by the app"
+msgstr "Data bonu ve formátu JSON, která tiskne aplikace"
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_printer_form
+msgid ""
+"Tickets from any device (phone, tablet, another till) are printed by the Varyshop POS app\n"
+"                    on the till of this point of sale. The app has to be running there."
+msgstr "Bony z jakéhokoli zařízení (telefon, tablet, jiná pokladna) tiskne aplikace Varyshop POS na pokladně tohoto prodejního místa. Aplikace tam musí běžet."
+
+#. module: varyshop_pos_print_queue
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_search
+msgid "Today"
+msgstr "Dnes"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields.selection,name:varyshop_pos_print_queue.selection__pos_printer__printer_type__varyshop_queue
+msgid "Varyshop POS app (print queue)"
+msgstr "Aplikace Varyshop POS (tisková fronta)"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields.selection,name:varyshop_pos_print_queue.selection__pos_print_job__state__pending
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_print_queue.view_pos_print_job_search
+msgid "Waiting"
+msgstr "Čeká"
+
+#. module: varyshop_pos_print_queue
+#: model:ir.model.fields,help:varyshop_pos_print_queue.field_pos_printer__queue_address
+msgid ""
+"Where the Varyshop POS app on the till sends the ticket: COM3, "
+"192.168.1.50:9100 or the name of a printer installed in Windows, optionally "
+"prefixed with star: or escpos:. Empty: the kitchen printer set in the app."
+msgstr "Kam aplikace Varyshop POS na pokladně pošle bon: COM3, 192.168.1.50:9100 nebo název tiskárny ve Windows, případně s předponou star: nebo escpos:. Prázdné: kuchyňská tiskárna nastavená v aplikaci."
