@@ -8,9 +8,11 @@ V pokladně jde mít důležité a nejprodávanější produkty na začátku mí
   produktu) se ukážou před ostatními.
 - **Řazení produktů:** *Podle názvu* (jako v Odoo), nebo *Podle prodejnosti*: nejdřív produkty,
   kterých se v této pokladně za posledních N dní (výchozí 90) prodalo nejvíc kusů, neprodávané
-  na konci podle názvu.
+  na konci podle názvu; nebo *Podle pořadí produktů*: jak jsou produkty seřazené v seznamu produktů
+  (pole Pořadí, přetažením v seznamu), při shodě podle názvu. Hodí se, když má obsluha mít
+  položky v pevném pořadí, např. piva od 0,5 l po 1,5 l.
 
-Obojí jde kombinovat: oblíbené první, mezi nimi i mezi ostatními podle prodejnosti, při shodě podle
+Obojí jde kombinovat: oblíbené první, mezi nimi i mezi ostatními podle prodejnosti nebo pořadí, při shodě podle
 názvu. Platí pro všechny produkty i pro vybranou kategorii; při hledání zůstává pořadí podle
 shody s hledaným textem, jako v Odoo.
 

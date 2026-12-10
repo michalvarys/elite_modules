@@ -49,3 +49,13 @@ class TestProductOrder(TestPoSCommon):
         products = {p["id"]: p for p in data["product.product"]["data"]}
         self.assertTrue(products[self.water.id]["is_favorite"])
         self.assertFalse(products[self.beer.id]["is_favorite"])
+
+    def test_sequence_loaded_in_pos(self):
+        self.config.product_order = "sequence"
+        (self.water | self.beer).write({"sequence": 1})
+        self.open_new_session()
+        data = self.pos_session.load_data([])
+        self.assertEqual(data["pos.config"]["data"][0]["product_order"], "sequence")
+        products = {p["id"]: p for p in data["product.product"]["data"]}
+        self.assertEqual(products[self.water.id]["sequence"], 1)
+        self.assertIn("sequence", products[self.cola.id])

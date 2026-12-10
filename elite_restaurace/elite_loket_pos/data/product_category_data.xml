@@ -17,6 +17,10 @@
             <field name="name">Alkohol</field>
             <field name="parent_id" ref="product_category_root"/>
         </record>
+        <record id="product_category_doplnky" model="product.category">
+            <field name="name">Doplňky</field>
+            <field name="parent_id" ref="product_category_root"/>
+        </record>
         <record id="pos_category_kuchyne" model="pos.category">
             <field name="name">Kuchyně</field>
             <field name="sequence">10</field>
@@ -28,6 +32,10 @@
         <record id="pos_category_alkohol" model="pos.category">
             <field name="name">Alkohol</field>
             <field name="sequence">30</field>
+        </record>
+        <record id="pos_category_doplnky" model="pos.category">
+            <field name="name">Doplňky</field>
+            <field name="sequence">40</field>
         </record>
         <record id="pos_category_polevky" model="pos.category">
             <field name="name">Polévky</field>
@@ -88,6 +96,16 @@
             <field name="name">Víno</field>
             <field name="sequence">3</field>
             <field name="parent_id" ref="pos_category_alkohol"/>
+        </record>
+        <record id="pos_category_doplnky_bar" model="pos.category">
+            <field name="name">Z baru</field>
+            <field name="sequence">1</field>
+            <field name="parent_id" ref="pos_category_doplnky"/>
+        </record>
+        <record id="pos_category_doplnky_kuchyne" model="pos.category">
+            <field name="name">Z kuchyně</field>
+            <field name="sequence">2</field>
+            <field name="parent_id" ref="pos_category_doplnky"/>
         </record>
     </data>
 </odoo>

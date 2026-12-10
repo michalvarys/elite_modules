@@ -154,19 +154,6 @@
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_hlavni')])]"/>
             <field name="description_sale">Alergeny: 3, 7</field>
         </record>
-        <record id="product_lyulya_kebab" model="product.template">
-            <field name="name">Hovězí lyulya kebab</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">399.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">13</field>
-            <field name="categ_id" ref="product_category_kuchyne"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_hlavni')])]"/>
-            <field name="description_sale">Alergeny: 1, 3</field>
-        </record>
         <record id="product_kachna" model="product.template">
             <field name="name">Kachna po Loketsku (1/2 kachny)</field>
             <field name="type">consu</field>
@@ -175,20 +162,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">14</field>
-            <field name="categ_id" ref="product_category_kuchyne"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_hlavni')])]"/>
-            <field name="description_sale">Alergeny: 1, 3</field>
-        </record>
-        <record id="product_masova_misa" model="product.template">
-            <field name="name">Masová mísa z tandoru v chlebu (3–4 osoby)</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">1390.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">15</field>
+            <field name="sequence">13</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_hlavni')])]"/>
             <field name="description_sale">Alergeny: 1, 3</field>
@@ -201,7 +175,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">16</field>
+            <field name="sequence">14</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_hlavni')])]"/>
         </record>
@@ -213,7 +187,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">17</field>
+            <field name="sequence">15</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_hlavni')])]"/>
             <field name="description_sale">Alergeny: 3, 7</field>
@@ -226,7 +200,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">18</field>
+            <field name="sequence">16</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_rytirske')])]"/>
             <field name="description_sale">Alergeny: 1, 3, 7, 10</field>
@@ -239,7 +213,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">19</field>
+            <field name="sequence">17</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_rytirske')])]"/>
             <field name="description_sale">Alergeny: 3, 7</field>
@@ -252,7 +226,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">20</field>
+            <field name="sequence">18</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_rytirske')])]"/>
             <field name="description_sale">Alergeny: 1, 3</field>
@@ -265,7 +239,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">21</field>
+            <field name="sequence">19</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_rytirske')])]"/>
             <field name="description_sale">Alergeny: 1, 3, 4, 7</field>
@@ -278,7 +252,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">22</field>
+            <field name="sequence">20</field>
             <field name="categ_id" ref="product_category_kuchyne"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_rytirske')])]"/>
             <field name="description_sale">Alergeny: 1, 3, 4, 7</field>
@@ -288,6 +262,32 @@
             <field name="type">consu</field>
             <field name="is_storable" eval="False"/>
             <field name="list_price">449.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">21</field>
+            <field name="categ_id" ref="product_category_kuchyne"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_rytirske')])]"/>
+            <field name="description_sale">Alergeny: 1, 3</field>
+        </record>
+        <record id="product_lyulya_kebab" model="product.template">
+            <field name="name">Hovězí lyulya kebab</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">399.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">22</field>
+            <field name="categ_id" ref="product_category_kuchyne"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_rytirske')])]"/>
+            <field name="description_sale">Alergeny: 1, 3</field>
+        </record>
+        <record id="product_masova_misa" model="product.template">
+            <field name="name">Masová mísa z tandoru v chlebu (3–4 osoby)</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">1390.00</field>
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
@@ -667,17 +667,18 @@
             <field name="categ_id" ref="product_category_nealko"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_kava_caj')])]"/>
         </record>
-        <record id="product_stary_hrad_svetle_0_3" model="product.template">
-            <field name="name">Starý Hrad světlé 0,3 l</field>
+        <record id="product_mleko_do_kavy" model="product.template">
+            <field name="name">Mléko do kávy</field>
             <field name="type">consu</field>
             <field name="is_storable" eval="False"/>
-            <field name="list_price">69.00</field>
+            <field name="list_price">10.00</field>
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
             <field name="sequence">54</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
+            <field name="categ_id" ref="product_category_nealko"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_kava_caj')])]"/>
+            <field name="description_sale">Alergeny: 7</field>
         </record>
         <record id="product_stary_hrad_svetle_0_5" model="product.template">
             <field name="name">Starý Hrad světlé 0,5 l</field>
@@ -691,30 +692,6 @@
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
-        <record id="product_stary_hrad_svetle_1_5" model="product.template">
-            <field name="name">Starý Hrad světlé 1,5 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">300.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">56</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
-        </record>
-        <record id="product_stary_hrad_tmave_0_3" model="product.template">
-            <field name="name">Starý Hrad tmavé 0,3 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">69.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">57</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
-        </record>
         <record id="product_stary_hrad_tmave_0_5" model="product.template">
             <field name="name">Starý Hrad tmavé 0,5 l</field>
             <field name="type">consu</field>
@@ -723,15 +700,39 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
+            <field name="sequence">56</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
+        </record>
+        <record id="product_stary_hrad_rezane_0_5" model="product.template">
+            <field name="name">Starý Hrad řezané 0,5 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">99.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">57</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
+        </record>
+        <record id="product_stary_hrad_svetle_0_3" model="product.template">
+            <field name="name">Starý Hrad světlé 0,3 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">69.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
             <field name="sequence">58</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
-        <record id="product_stary_hrad_tmave_1_5" model="product.template">
-            <field name="name">Starý Hrad tmavé 1,5 l</field>
+        <record id="product_stary_hrad_tmave_0_3" model="product.template">
+            <field name="name">Starý Hrad tmavé 0,3 l</field>
             <field name="type">consu</field>
             <field name="is_storable" eval="False"/>
-            <field name="list_price">300.00</field>
+            <field name="list_price">69.00</field>
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
@@ -751,27 +752,15 @@
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
-        <record id="product_stary_hrad_rezane_0_5" model="product.template">
-            <field name="name">Starý Hrad řezané 0,5 l</field>
+        <record id="product_radler_0_5" model="product.template">
+            <field name="name">Radler (pivo se Spritem) 0,5 l</field>
             <field name="type">consu</field>
             <field name="is_storable" eval="False"/>
-            <field name="list_price">99.00</field>
+            <field name="list_price">89.00</field>
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
             <field name="sequence">61</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
-        </record>
-        <record id="product_stary_hrad_rezane_1_5" model="product.template">
-            <field name="name">Starý Hrad řezané 1,5 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">300.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">62</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
@@ -783,19 +772,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">63</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
-        </record>
-        <record id="product_radler_0_5" model="product.template">
-            <field name="name">Radler (pivo se Spritem) 0,5 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">89.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">64</field>
+            <field name="sequence">62</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
@@ -807,7 +784,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="True"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">65</field>
+            <field name="sequence">63</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
@@ -819,57 +796,45 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="True"/>
             <field name="available_in_pos" eval="True"/>
+            <field name="sequence">64</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
+        </record>
+        <record id="product_stary_hrad_svetle_1_5" model="product.template">
+            <field name="name">Starý Hrad světlé 1,5 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">300.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">65</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
+        </record>
+        <record id="product_stary_hrad_tmave_1_5" model="product.template">
+            <field name="name">Starý Hrad tmavé 1,5 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">300.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
             <field name="sequence">66</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
-        <record id="product_becherovka" model="product.template">
-            <field name="name">Becherovka 0,04 l</field>
+        <record id="product_stary_hrad_rezane_1_5" model="product.template">
+            <field name="name">Starý Hrad řezané 1,5 l</field>
             <field name="type">consu</field>
             <field name="is_storable" eval="False"/>
-            <field name="list_price">79.00</field>
+            <field name="list_price">300.00</field>
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
             <field name="sequence">67</field>
             <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
-        </record>
-        <record id="product_becherovka_lemond" model="product.template">
-            <field name="name">Becherovka Lemond 0,04 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">79.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">68</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
-        </record>
-        <record id="product_jagermeister" model="product.template">
-            <field name="name">Jägermeister 0,04 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">79.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">69</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
-        </record>
-        <record id="product_bozkov" model="product.template">
-            <field name="name">Božkov 0,04 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">49.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">70</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_pivo')])]"/>
         </record>
         <record id="product_slivovice" model="product.template">
             <field name="name">Slivovice 0,04 l</field>
@@ -879,7 +844,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">71</field>
+            <field name="sequence">68</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
@@ -891,7 +856,31 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">72</field>
+            <field name="sequence">69</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
+        </record>
+        <record id="product_becherovka" model="product.template">
+            <field name="name">Becherovka 0,04 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">79.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">70</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
+        </record>
+        <record id="product_becherovka_lemond" model="product.template">
+            <field name="name">Becherovka Lemond 0,04 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">79.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">71</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
@@ -903,7 +892,31 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
+            <field name="sequence">72</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
+        </record>
+        <record id="product_bozkov" model="product.template">
+            <field name="name">Božkov 0,04 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">49.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
             <field name="sequence">73</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
+        </record>
+        <record id="product_jagermeister" model="product.template">
+            <field name="name">Jägermeister 0,04 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">79.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">74</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
@@ -915,7 +928,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">74</field>
+            <field name="sequence">75</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
@@ -927,7 +940,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">75</field>
+            <field name="sequence">76</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
@@ -939,7 +952,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">76</field>
+            <field name="sequence">77</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
@@ -951,7 +964,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">77</field>
+            <field name="sequence">78</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
@@ -963,33 +976,9 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">78</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
-        </record>
-        <record id="product_vino_lahev" model="product.template">
-            <field name="name">Víno z nabídky 0,75 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="True"/>
-            <field name="list_price">499.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="True"/>
-            <field name="available_in_pos" eval="True"/>
             <field name="sequence">79</field>
             <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_vino')])]"/>
-        </record>
-        <record id="product_vino_rozlevane" model="product.template">
-            <field name="name">Rozlévané víno 0,2 l</field>
-            <field name="type">consu</field>
-            <field name="is_storable" eval="False"/>
-            <field name="list_price">79.00</field>
-            <field name="sale_ok" eval="True"/>
-            <field name="purchase_ok" eval="False"/>
-            <field name="available_in_pos" eval="True"/>
-            <field name="sequence">80</field>
-            <field name="categ_id" ref="product_category_alkohol"/>
-            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_vino')])]"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_destilaty')])]"/>
         </record>
         <record id="product_svarene_vino" model="product.template">
             <field name="name">Svařené víno 200 ml</field>
@@ -999,7 +988,7 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
-            <field name="sequence">81</field>
+            <field name="sequence">80</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_vino')])]"/>
         </record>
@@ -1011,9 +1000,189 @@
             <field name="sale_ok" eval="True"/>
             <field name="purchase_ok" eval="False"/>
             <field name="available_in_pos" eval="True"/>
+            <field name="sequence">81</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_vino')])]"/>
+        </record>
+        <record id="product_vino_rozlevane" model="product.template">
+            <field name="name">Rozlévané víno bílé 0,2 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">79.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
             <field name="sequence">82</field>
             <field name="categ_id" ref="product_category_alkohol"/>
             <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_vino')])]"/>
+        </record>
+        <record id="product_vino_rozlevane_cervene" model="product.template">
+            <field name="name">Rozlévané víno červené 0,2 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">79.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">83</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_vino')])]"/>
+        </record>
+        <record id="product_vino_lahev" model="product.template">
+            <field name="name">Víno z nabídky 0,75 l</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="True"/>
+            <field name="list_price">499.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="True"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">84</field>
+            <field name="categ_id" ref="product_category_alkohol"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_vino')])]"/>
+        </record>
+        <record id="product_med" model="product.template">
+            <field name="name">Med</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">30.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">85</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_bar')])]"/>
+        </record>
+        <record id="product_citron" model="product.template">
+            <field name="name">Citron</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">19.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">86</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_bar')])]"/>
+        </record>
+        <record id="product_box" model="product.template">
+            <field name="name">Box</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">15.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">87</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_bar')])]"/>
+        </record>
+        <record id="product_okurky" model="product.template">
+            <field name="name">Okurky</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">30.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">88</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_kysane_zeli" model="product.template">
+            <field name="name">Kys. zelí</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">89</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_nakladana_cibule" model="product.template">
+            <field name="name">Nakl. cibule</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">90</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_krutony" model="product.template">
+            <field name="name">Krutony</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">91</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_maslo" model="product.template">
+            <field name="name">Máslo</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">92</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_paprika" model="product.template">
+            <field name="name">Paprika</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">93</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_nakladane_houby" model="product.template">
+            <field name="name">Nakl. houby</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">94</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_nakladana_rajcata" model="product.template">
+            <field name="name">Nakl. rajčata</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">95</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
+        </record>
+        <record id="product_zmrzlina_kopecek" model="product.template">
+            <field name="name">Zmrz. 1 kop.</field>
+            <field name="type">consu</field>
+            <field name="is_storable" eval="False"/>
+            <field name="list_price">0.00</field>
+            <field name="sale_ok" eval="True"/>
+            <field name="purchase_ok" eval="False"/>
+            <field name="available_in_pos" eval="True"/>
+            <field name="sequence">96</field>
+            <field name="categ_id" ref="product_category_doplnky"/>
+            <field name="pos_categ_ids" eval="[(6, 0, [ref('pos_category_doplnky_kuchyne')])]"/>
         </record>
     </data>
 </odoo>

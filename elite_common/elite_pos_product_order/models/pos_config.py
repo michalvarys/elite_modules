@@ -9,10 +9,11 @@ class PosConfig(models.Model):
         help="Produkty označené hvězdičkou (oblíbené) se v pokladně ukážou před ostatními.",
     )
     product_order = fields.Selection(
-        [("name", "Podle názvu"), ("sales", "Podle prodejnosti")],
+        [("name", "Podle názvu"), ("sales", "Podle prodejnosti"), ("sequence", "Podle pořadí produktů")],
         string="Řazení produktů", default="name", required=True,
         help="Podle prodejnosti: nejdřív produkty, kterých se v této pokladně za zvolené období "
-             "prodalo nejvíc kusů; neprodávané na konci podle názvu.",
+             "prodalo nejvíc kusů; neprodávané na konci podle názvu. Podle pořadí produktů: jak jsou "
+             "seřazené v seznamu produktů (přetažením), při shodě podle názvu.",
     )
     product_sales_days = fields.Integer(
         "Prodejnost za posledních (dní)", default=90,

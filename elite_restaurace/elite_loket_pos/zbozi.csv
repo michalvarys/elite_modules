@@ -11,9 +11,7 @@ gulas_jelen,hlavni,Guláš z jelena s knedlíkem,299,jidlo,,"1, 3"
 zarkoje,hlavni,Žarkoje s jehněčím masem,429,jidlo,,
 jehneci_koleno,hlavni,Jehněčí koleno s ječmennou kaší a houbami,599,jidlo,,"1, 7"
 kridla_omacka,hlavni,Pečená kuřecí křídla v cibulovo-jablečné omáčce,299,jidlo,,"3, 7"
-lyulya_kebab,hlavni,Hovězí lyulya kebab,399,jidlo,,"1, 3"
 kachna,hlavni,Kachna po Loketsku (1/2 kachny),519,jidlo,,"1, 3"
-masova_misa,hlavni,Masová mísa z tandoru v chlebu (3–4 osoby),1390,jidlo,,"1, 3"
 kuraci_stripsy,hlavni,Domácí kuřecí stripsy s hranolky,229,jidlo,,
 vegetarian_talir,hlavni,Vegetariánský talíř,199,jidlo,,"3, 7"
 rytir_kure,rytirske,Talíř rytířů s kuřecím masem,399,jidlo,,"1, 3, 7, 10"
@@ -22,6 +20,8 @@ rytir_veprove,rytirske,Talíř rytířů s vepřovým masem,399,jidlo,,"1, 3"
 rytir_losos,rytirske,Rytířský talíř s lososovým steakem,549,jidlo,,"1, 3, 4, 7"
 rytir_pstruh,rytirske,Rytířský talíř s pstruhem,399,jidlo,,"1, 3, 4, 7"
 rytir_teleci,rytirske,Talíř rytířů s telecím masem,449,jidlo,,"1, 3"
+lyulya_kebab,rytirske,Hovězí lyulya kebab,399,jidlo,,"1, 3"
+masova_misa,rytirske,Masová mísa z tandoru v chlebu (3–4 osoby),1390,jidlo,,"1, 3"
 jecna_kase,prilohy,Ječná kaše s houbami,129,jidlo,,
 grilovana_zelenina,prilohy,Grilovaná zelenina s bílou omáčkou,149,jidlo,,"3, 7"
 brambory,prilohy,Brambory – domácí recept,69,jidlo,,
@@ -52,32 +52,46 @@ cappuccino,kava_caj,Cappuccino 200 ml,75,nealko,,7
 latte,kava_caj,Latte 200 ml,75,nealko,,7
 horka_cokolada,kava_caj,Horká čokoláda 200 ml,75,nealko,,
 espresso,kava_caj,Espresso 100 ml,60,nealko,,
-stary_hrad_svetle_0_3,pivo,"Starý Hrad světlé 0,3 l",69,alkohol,,
+mleko_do_kavy,kava_caj,Mléko do kávy,10,nealko,,7
 stary_hrad_svetle_0_5,pivo,"Starý Hrad světlé 0,5 l",99,alkohol,,
-stary_hrad_svetle_1_5,pivo,"Starý Hrad světlé 1,5 l",300,alkohol,,
-stary_hrad_tmave_0_3,pivo,"Starý Hrad tmavé 0,3 l",69,alkohol,,
 stary_hrad_tmave_0_5,pivo,"Starý Hrad tmavé 0,5 l",99,alkohol,,
-stary_hrad_tmave_1_5,pivo,"Starý Hrad tmavé 1,5 l",300,alkohol,,
-stary_hrad_rezane_0_3,pivo,"Starý Hrad řezané 0,3 l",69,alkohol,,
 stary_hrad_rezane_0_5,pivo,"Starý Hrad řezané 0,5 l",99,alkohol,,
-stary_hrad_rezane_1_5,pivo,"Starý Hrad řezané 1,5 l",300,alkohol,,
-radler_0_3,pivo,"Radler (pivo se Spritem) 0,3 l",65,alkohol,,
+stary_hrad_svetle_0_3,pivo,"Starý Hrad světlé 0,3 l",69,alkohol,,
+stary_hrad_tmave_0_3,pivo,"Starý Hrad tmavé 0,3 l",69,alkohol,,
+stary_hrad_rezane_0_3,pivo,"Starý Hrad řezané 0,3 l",69,alkohol,,
 radler_0_5,pivo,"Radler (pivo se Spritem) 0,5 l",89,alkohol,,
+radler_0_3,pivo,"Radler (pivo se Spritem) 0,3 l",65,alkohol,,
 birell,pivo,"Birell nealkoholické 0,5 l",59,nealko,ano,
 bir_go,pivo,"Bir-go nealkoholické 0,5 l",59,nealko,ano,
-becherovka,destilaty,"Becherovka 0,04 l",79,alkohol,,
-becherovka_lemond,destilaty,"Becherovka Lemond 0,04 l",79,alkohol,,
-jagermeister,destilaty,"Jägermeister 0,04 l",79,alkohol,,
-bozkov,destilaty,"Božkov 0,04 l",49,alkohol,,
+stary_hrad_svetle_1_5,pivo,"Starý Hrad světlé 1,5 l",300,alkohol,,
+stary_hrad_tmave_1_5,pivo,"Starý Hrad tmavé 1,5 l",300,alkohol,,
+stary_hrad_rezane_1_5,pivo,"Starý Hrad řezané 1,5 l",300,alkohol,,
 slivovice,destilaty,"Slivovice 0,04 l",79,alkohol,,
 hruskovice,destilaty,"Hruškovice 0,04 l",79,alkohol,,
+becherovka,destilaty,"Becherovka 0,04 l",79,alkohol,,
+becherovka_lemond,destilaty,"Becherovka Lemond 0,04 l",79,alkohol,,
 finlandia,destilaty,"Vodka Finlandia 0,04 l",79,alkohol,,
+bozkov,destilaty,"Božkov 0,04 l",49,alkohol,,
+jagermeister,destilaty,"Jägermeister 0,04 l",79,alkohol,,
 hennessy,destilaty,"Hennessy 0,04 l",119,alkohol,,
 ararat,destilaty,"Ararat***** 0,04 l",119,alkohol,,
 tullamore,destilaty,"Tullamore Dew 0,04 l",89,alkohol,,
 jack_daniels,destilaty,"Jack Daniel's 0,04 l",99,alkohol,,
 jameson,destilaty,"Jameson 0,04 l",99,alkohol,,
-vino_lahev,vino,"Víno z nabídky 0,75 l",499,alkohol,ano,
-vino_rozlevane,vino,"Rozlévané víno 0,2 l",79,alkohol,,
 svarene_vino,vino,Svařené víno 200 ml,79,alkohol,,
 grog,vino,Grog 200 ml,79,alkohol,,
+vino_rozlevane,vino,"Rozlévané víno bílé 0,2 l",79,alkohol,,
+vino_rozlevane_cervene,vino,"Rozlévané víno červené 0,2 l",79,alkohol,,
+vino_lahev,vino,"Víno z nabídky 0,75 l",499,alkohol,ano,
+med,doplnky_bar,Med,30,jidlo,,
+citron,doplnky_bar,Citron,19,jidlo,,
+box,doplnky_bar,Box,15,jidlo,,
+okurky,doplnky_kuchyne,Okurky,30,jidlo,,
+kysane_zeli,doplnky_kuchyne,Kys. zelí,0,jidlo,,
+nakladana_cibule,doplnky_kuchyne,Nakl. cibule,0,jidlo,,
+krutony,doplnky_kuchyne,Krutony,0,jidlo,,
+maslo,doplnky_kuchyne,Máslo,0,jidlo,,
+paprika,doplnky_kuchyne,Paprika,0,jidlo,,
+nakladane_houby,doplnky_kuchyne,Nakl. houby,0,jidlo,,
+nakladana_rajcata,doplnky_kuchyne,Nakl. rajčata,0,jidlo,,
+zmrzlina_kopecek,doplnky_kuchyne,Zmrz. 1 kop.,0,jidlo,,

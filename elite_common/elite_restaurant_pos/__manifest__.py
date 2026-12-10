@@ -1,6 +1,6 @@
 {
     "name": "Elite - restaurační pokladna (základ)",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "category": "Sales/Point of Sale",
     "summary": "Společný základ restauračních pokladen: firma, sklad, česká účetní osnova, DPH, pokladna se sálem a stoly.",
     "description": """

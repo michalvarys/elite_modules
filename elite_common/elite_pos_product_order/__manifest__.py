@@ -1,15 +1,15 @@
 {
     "name": "Elite - řazení produktů v pokladně",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.1.0",
     "category": "Sales/Point of Sale",
-    "summary": "Oblíbené produkty první a řazení produktů v pokladně podle prodejnosti.",
+    "summary": "Oblíbené produkty první a řazení produktů v pokladně podle prodejnosti nebo pořadí.",
     "description": """
 Elite - řazení produktů v pokladně
 ==================================
 
 V nastavení pokladny přibude „Oblíbené produkty první“ (produkty s hvězdičkou se v pokladně ukážou
-před ostatními) a „Řazení produktů“: podle názvu (jako v Odoo) nebo podle prodejnosti, tj. prodaného
-množství v této pokladně za posledních N dní. Popis je v README.md.
+před ostatními) a „Řazení produktů“: podle názvu (jako v Odoo), podle prodejnosti, tj. prodaného
+množství v této pokladně za posledních N dní, nebo podle pořadí produktů. Popis je v README.md.
 """,
     "author": "Michal Varys",
     "website": "https://www.michalvarys.eu",
