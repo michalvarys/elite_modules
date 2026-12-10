@@ -12,7 +12,7 @@
                     <field name="pos_product_favorites_first"/>
                 </setting>
                 <setting id="elite_product_order" string="Řazení produktů"
-                         help="Podle názvu, nebo podle prodejnosti: nejprodávanější v této pokladně první.">
+                         help="Podle názvu, podle prodejnosti (nejprodávanější v této pokladně první), nebo podle pořadí produktů v seznamu produktů.">
                     <field name="pos_product_order" widget="radio"/>
                     <div invisible="pos_product_order != 'sales'" class="mt-2">
                         <span class="me-2">Prodejnost za posledních</span>

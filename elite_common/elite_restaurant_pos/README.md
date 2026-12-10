@@ -49,5 +49,13 @@ a baru) se dělají v Odoo a aktualizace je nepřepíše. Aktualizace zboží a 
 z CSV, už nahrané nepřepíše.
 
 Nové hlavní skupiny a předvolené poznámky (`notes` v `setup.xml`) přidá aktualizace i do už založené
-pokladny, každou jen jednou – co obsluha z pokladny odebere, zůstane odebrané. Skupiny Odoo nedovolí
-měnit při otevřené směně; přidají se při aktualizaci se zavřenou pokladnou.
+pokladny, každou jen jednou – co obsluha z pokladny odebere, zůstane odebrané. Nová skupina se přidá
+i do pokladny s otevřenou směnou (jako u nové skupiny v Odoo); obsluha ji uvidí po znovunačtení pokladny.
+
+Poznámky jsou v Odoo společné pro všechny pokladny a pokladna je ukazuje podle pořadí (pole Pořadí).
+Pokladna se seznamem `notes` ukazuje jen ty své (bez něj všechny). Chybějící poznámka se založí
+s pořadím hned vedle poznámek seznamu, které už existují, takže každá pokladna má poznámky v pořadí
+svého seznamu a pořadí poznámek ostatních pokladen se nemění.
+
+`till` v `setup.xml` jsou další hodnoty nově zakládané pokladny (např. `product_order`); u už
+založené pokladny je modul nemění.

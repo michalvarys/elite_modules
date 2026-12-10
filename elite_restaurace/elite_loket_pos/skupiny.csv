@@ -14,3 +14,6 @@ kava_caj,Káva a čaj,nealko,2
 pivo,Pivo,alkohol,1
 destilaty,Destiláty a likéry,alkohol,2
 vino,Víno,alkohol,3
+doplnky,Doplňky,,40
+doplnky_bar,Z baru,doplnky,1
+doplnky_kuchyne,Z kuchyně,doplnky,2

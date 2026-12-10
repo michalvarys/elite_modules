@@ -9,6 +9,8 @@
          code      zkratka skladu a deníků
          floors    patra, stoly a plány pater podle floors.json (1. patro s Terasou 1 a 2, 2. patro);
                    zakládají se jednou, rozmístění se pak upravuje v Odoo
+         notes     předvolené poznámky pro kuchyň v pořadí, v jakém je pokladna nabídne (jen tyto)
+         till      další nastavení nově zakládané pokladny: zboží v pořadí podle zbozi.csv
          DPH zboží je ve zbozi.csv (sloupec dph). -->
     <function model="elite.restaurant.pos.setup" name="ensure_setup">
         <value eval="{
@@ -18,6 +20,9 @@
             'pos_name': 'Staroslovanská kuchyně',
             'code': 'LOKET',
             'floors': True,
+            'notes': ['Bez česneku', 'Bez bylinek', 'Bez cibule', '1. chod', '2. chod',
+                      'Rajčatová', 'Česneková', 'Hořčičná', 'Kečup', 'Majonéza'],
+            'till': {'product_order': 'sequence'},
         }"/>
     </function>
 </odoo>

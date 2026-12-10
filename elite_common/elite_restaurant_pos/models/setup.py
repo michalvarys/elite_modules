@@ -42,7 +42,8 @@ class EliteRestaurantPosSetup(models.AbstractModel):
         restaurant is a branch of, or False), pos_name, code (short code for the warehouse and journals),
         floor (name of the dining room), tables (number of tables created with the till); or floors = True
         for the floors, tables and floor plans of floors.json in the restaurant module; notes (names of the
-        predefined order line notes offered by the till).
+        predefined order line notes offered by the till, in their order); till (other values of a new till,
+        e.g. its product order).
 
         Only adds what is missing: values the companies already have (chart of accounts, price settings,
         warehouse, journals, an existing till) are left as they are; other companies are not touched."""
@@ -225,7 +226,8 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             "payment_method_ids": [(6, 0, methods.ids)], "invoice_journal_id": invoice_journal.id,
             "module_pos_restaurant": True, "floor_ids": [(6, 0, floors.ids)],
             "iface_printbill": True, "iface_splitbill": True,
-            "limit_categories": True, "iface_available_categ_ids": [(6, 0, categories.ids)]})
+            "limit_categories": True, "iface_available_categ_ids": [(6, 0, categories.ids)],
+            **config.get("till", {})})
         till = self.env.ref("%s.pos_config" % module).sudo()
         self._give_floors(module, till, floors, retired)
         self._link_new(module, till, config)
@@ -267,28 +269,40 @@ class EliteRestaurantPosSetup(models.AbstractModel):
     def _link_new(self, module, till, config):
         """Adds to the till the top till groups and the notes of the module it has not been given yet.
         Each is given once (marked by the xml id `<module>.till_<...>`), so what the staff removes stays removed.
-        Odoo does not change the groups of a till with an open session; they wait for an update made while
-        the till is closed."""
+        A till with an open session gets new groups too (as Odoo does for a new group); its staff sees them
+        after reloading the till."""
         IrData = self.env["ir.model.data"].sudo()
         categories = self._module_records(module, "pos.category").filtered(lambda c: not c.parent_id)
-        notes = self.env["pos.note"].sudo()
-        for sequence, name in enumerate(config.get("notes") or [], start=1):
-            notes |= notes.search([("name", "=", name)], limit=1) or notes.create({"name": name, "sequence": sequence})
-        waiting = categories.browse()
+        notes = self._notes(config.get("notes") or [])
+        till = till.with_context(bypass_categories_forbidden_change=True)
         for field, records in (("iface_available_categ_ids", categories), ("note_ids", notes)):
             for record in records:
                 marker = "%s.till_%s_%d" % (module, record._table, record.id)
                 if self.env.ref(marker, raise_if_not_found=False):
                     continue
                 if record not in till[field]:
-                    if field == "iface_available_categ_ids" and till.has_active_session:
-                        waiting |= record
-                        continue
                     till[field] = [(4, record.id)]
                 IrData._update_xmlids([{"xml_id": marker, "record": record, "noupdate": True}])
-        if waiting:
-            _logger.warning("Elite restaurace: till %s has an open session; groups %s will be added to it by a "
-                            "module update made while it is closed", till.name, ", ".join(waiting.mapped("name")))
+
+    def _notes(self, names):
+        """Notes of these names in this order. Notes are shared by all tills and the till shows them by
+        sequence: a missing note is created next to the notes of the list that exist, which keep theirs."""
+        Note = self.env["pos.note"].sudo()
+        found = {note.name: note for note in Note.search([("name", "in", names)])}
+        for index, name in enumerate(names):
+            if name in found:
+                continue
+            before = next(((index - i, found[n]) for i, n in reversed(list(enumerate(names[:index]))) if n in found),
+                          None)
+            after = next(((i - index, found[n]) for i, n in enumerate(names) if i > index and n in found), None)
+            if before:
+                sequence = before[1].sequence + before[0]
+            elif after:
+                sequence = after[1].sequence - after[0]
+            else:
+                sequence = index + 1
+            found[name] = Note.create({"name": name, "sequence": sequence})
+        return Note.browse([found[name].id for name in names])
 
     def _warehouse(self, company, code, name):
         """The restaurant's own warehouse (each restaurant stocks its floor separately)."""

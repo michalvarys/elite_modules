@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <!-- Výběr přílohy (Brambory nebo Hranolky) u Rytířských talířů a Pečených kuřecích křídel v cibulovo-jablečné
+             omáčce. Příloha je v ceně jídla (jako v rKeeperu): volba nemění cenu ani nevytváří varianty (no_variant);
+             pokladna ji nabídne po kliknutí na jídlo a vytiskne ji na bonu do kuchyně. -->
+        <record id="attribute_priloha" model="product.attribute">
+            <field name="name">Příloha</field>
+            <field name="display_type">pills</field>
+            <field name="create_variant">no_variant</field>
+        </record>
+        <record id="priloha_brambory" model="product.attribute.value">
+            <field name="name">Brambory</field>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="sequence">0</field>
+        </record>
+        <record id="priloha_hranolky" model="product.attribute.value">
+            <field name="name">Hranolky</field>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="sequence">1</field>
+        </record>
+        <record id="line_rytir_kure_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rytir_kure"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_rytir_kridla_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rytir_kridla"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_rytir_veprove_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rytir_veprove"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_rytir_losos_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rytir_losos"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_rytir_pstruh_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rytir_pstruh"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_rytir_teleci_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_rytir_teleci"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_lyulya_kebab_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_lyulya_kebab"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_masova_misa_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_masova_misa"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+        <record id="line_kridla_omacka_priloha" model="product.template.attribute.line">
+            <field name="product_tmpl_id" ref="product_kridla_omacka"/>
+            <field name="attribute_id" ref="attribute_priloha"/>
+            <field name="value_ids" eval="[(6, 0, [ref('priloha_brambory'), ref('priloha_hranolky')])]"/>
+        </record>
+    </data>
+</odoo>
