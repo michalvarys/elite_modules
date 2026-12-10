@@ -7,7 +7,7 @@ point of sale, printers, print queue, recent problems and its RustDesk ID. Odoo 
 with their online state; from a device you can open a RustDesk remote session or send a command
 (reload the POS, test prints, send the diagnostics log).
 """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Sales/Point of Sale",
     "author": "Varyshop",
     "website": "https://www.varyshop.eu",
@@ -18,5 +18,10 @@ with their online state; from a device you can open a RustDesk remote session or
         "security/security.xml",
         "views/pos_device_views.xml",
     ],
+    "assets": {
+        "web.assets_backend": [
+            "varyshop_pos_devices/static/src/rustdesk_connect.js",
+        ],
+    },
     "installable": True,
 }
