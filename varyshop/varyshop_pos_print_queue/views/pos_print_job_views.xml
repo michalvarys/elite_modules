@@ -1,0 +1,88 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_print_job_list" model="ir.ui.view">
+        <field name="name">pos.print.job.list</field>
+        <field name="model">pos.print.job</field>
+        <field name="arch" type="xml">
+            <list create="0" edit="0" decoration-danger="state == 'failed'" decoration-warning="state in ('pending', 'printing')" decoration-muted="state == 'expired'">
+                <field name="create_date" string="Sent"/>
+                <field name="name"/>
+                <field name="printer_id"/>
+                <field name="config_id"/>
+                <field name="source" optional="hide"/>
+                <field name="state" widget="badge" decoration-success="state == 'done'" decoration-danger="state == 'failed'" decoration-warning="state in ('pending', 'printing')"/>
+                <field name="printed_at" optional="show"/>
+                <field name="agent" optional="hide"/>
+                <field name="attempts" optional="hide"/>
+                <field name="error" optional="show"/>
+                <button name="action_print_again" type="object" string="Print again" icon="fa-print" invisible="state in ('pending', 'printing')"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_pos_print_job_form" model="ir.ui.view">
+        <field name="name">pos.print.job.form</field>
+        <field name="model">pos.print.job</field>
+        <field name="arch" type="xml">
+            <form create="0" edit="0">
+                <header>
+                    <button name="action_print_again" type="object" string="Print again" invisible="state in ('pending', 'printing')"/>
+                    <field name="state" widget="statusbar" statusbar_visible="pending,printing,done"/>
+                </header>
+                <sheet>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="printer_id"/>
+                            <field name="config_id"/>
+                            <field name="order_id"/>
+                            <field name="source"/>
+                        </group>
+                        <group>
+                            <field name="create_date" string="Sent"/>
+                            <field name="agent"/>
+                            <field name="printed_at"/>
+                            <field name="attempts"/>
+                            <field name="error"/>
+                        </group>
+                    </group>
+                    <field name="payload" widget="ace" options="{'mode': 'js'}"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_pos_print_job_search" model="ir.ui.view">
+        <field name="name">pos.print.job.search</field>
+        <field name="model">pos.print.job</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="printer_id"/>
+                <field name="config_id"/>
+                <filter name="waiting" string="Waiting" domain="[('state', 'in', ('pending', 'printing'))]"/>
+                <filter name="problems" string="Not printed" domain="[('state', 'in', ('failed', 'expired'))]"/>
+                <filter name="today" string="Today" domain="[('create_date', '&gt;=', context_today().strftime('%Y-%m-%d'))]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_printer" string="Printer" context="{'group_by': 'printer_id'}"/>
+                    <filter name="group_state" string="Status" context="{'group_by': 'state'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_pos_print_job" model="ir.actions.act_window">
+        <field name="name">Print Jobs</field>
+        <field name="res_model">pos.print.job</field>
+        <field name="view_mode">list,form</field>
+        <field name="context">{'search_default_today': 1}</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No tickets yet</p>
+            <p>Kitchen and bar tickets for printers of type "Varyshop POS app (print queue)" appear here
+            and are printed by the Varyshop POS app on the till.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_pos_print_job" name="Print Jobs" parent="point_of_sale.menu_point_of_sale"
+              action="action_pos_print_job" sequence="98" groups="point_of_sale.group_pos_user"/>
+</odoo>

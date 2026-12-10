@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_pos_printer_form" model="ir.ui.view">
+        <field name="name">pos.printer.form.print.queue</field>
+        <field name="model">pos.printer</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_printer_form"/>
+        <field name="arch" type="xml">
+            <field name="proxy_ip" position="after">
+                <field name="queue_address" invisible="printer_type != 'varyshop_queue'"
+                       placeholder="COM3, 192.168.1.50:9100 … (empty: the app's kitchen printer)"/>
+                <div colspan="2" class="text-muted" invisible="printer_type != 'varyshop_queue'">
+                    Tickets from any device (phone, tablet, another till) are printed by the Varyshop POS app
+                    on the till of this point of sale. The app has to be running there.
+                </div>
+            </field>
+        </field>
+    </record>
+
+    <record id="view_pos_printer_list" model="ir.ui.view">
+        <field name="name">pos.printer.list.print.queue</field>
+        <field name="model">pos.printer</field>
+        <field name="inherit_id" ref="point_of_sale.view_pos_printer"/>
+        <field name="arch" type="xml">
+            <field name="proxy_ip" position="after">
+                <field name="printer_type"/>
+                <field name="queue_address" optional="show"/>
+            </field>
+        </field>
+    </record>
+</odoo>
