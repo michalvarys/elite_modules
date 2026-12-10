@@ -111,10 +111,11 @@ class VaryshopPosDevice(models.Model):
         self.ensure_one()
         if not self.rustdesk_id:
             raise UserError(_("This computer has not reported a RustDesk ID. Is RustDesk installed there?"))
+        # Client action: act_url would make the rustdesk:// link a path of this website.
         return {
-            "type": "ir.actions.act_url",
-            "url": "rustdesk://connection/new/%s" % re.sub(r"\s+", "", self.rustdesk_id),
-            "target": "self",
+            "type": "ir.actions.client",
+            "tag": "varyshop_rustdesk_connect",
+            "params": {"url": "rustdesk://connection/new/%s" % re.sub(r"\s+", "", self.rustdesk_id)},
         }
 
     def _send_command(self, command):

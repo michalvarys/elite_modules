@@ -71,7 +71,9 @@ class TestDevice(TransactionCase):
     def test_connect_link(self):
         self._beat()
         device = self.Device.search([("device_key", "=", "abcdef12-3456-7890")])
-        self.assertEqual(device.action_connect()["url"], "rustdesk://connection/new/123456789")
+        action = device.action_connect()
+        self.assertEqual(action["tag"], "varyshop_rustdesk_connect")
+        self.assertEqual(action["params"]["url"], "rustdesk://connection/new/123456789")
         self._beat(rustdesk_id="")
         with self.assertRaises(UserError):
             device.action_connect()

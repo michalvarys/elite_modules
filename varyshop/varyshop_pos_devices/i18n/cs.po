@@ -313,3 +313,9 @@ msgstr "Kde počítač stojí, např. Bar u vchodu"
 #: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_search
 msgid "With problems"
 msgstr "S problémy"
+
+#. module: varyshop_pos_devices
+#. odoo-javascript
+#: code:addons/varyshop_pos_devices/static/src/rustdesk_connect.js:0
+msgid "Opening RustDesk… If nothing happens, install RustDesk on this computer and set our server in it."
+msgstr "Otevírám RustDesk… Pokud se nic nestane, nainstalujte RustDesk na tento počítač a nastavte v něm náš server."
