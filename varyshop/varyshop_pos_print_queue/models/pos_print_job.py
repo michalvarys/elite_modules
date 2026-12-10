@@ -78,6 +78,8 @@ class PosPrintJob(models.Model):
                 raise UserError(_("Printer %s does not print through the Varyshop POS queue.", job.get("printer_id")))
             if not config:
                 raise UserError(_("Point of sale %s does not exist.", job.get("config_id")))
+            if not config.varyshop_print_queue:
+                raise UserError(_("The print queue is off for %s.", config.name))
             payload = job.get("payload") or {}
             if isinstance(payload, str):
                 payload = json.loads(payload)
@@ -101,7 +103,11 @@ class PosPrintJob(models.Model):
 
         :return: list of {id, printer_id, printer_name, address, payload, created}
         """
-        configs = self.env["pos.config"].search([("id", "in", [int(c) for c in config_ids])])
+        # Only points of sale with the print queue switched on in Odoo hand out jobs.
+        configs = self.env["pos.config"].search([
+            ("id", "in", [int(c) for c in config_ids]),
+            ("varyshop_print_queue", "=", True),
+        ])
         if not configs:
             return []
         now = fields.Datetime.now()

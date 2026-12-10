@@ -1,4 +1,4 @@
-from odoo import fields, models
+from odoo import api, fields, models
 
 
 class PosPrinter(models.Model):
@@ -15,3 +15,8 @@ class PosPrinter(models.Model):
         "Empty: the kitchen printer set in the app.",
     )
     print_job_ids = fields.One2many("pos.print.job", "printer_id", string="Print jobs")
+
+    @api.model
+    def _load_pos_data_fields(self, config_id):
+        # The Varyshop POS app prints directly to this address when the print queue is off.
+        return super()._load_pos_data_fields(config_id) + ["queue_address"]

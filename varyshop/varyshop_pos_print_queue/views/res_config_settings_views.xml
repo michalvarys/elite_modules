@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.print.queue</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <setting id="is_order_printer" position="after">
+                <setting string="Print queue" id="varyshop_print_queue" invisible="not pos_is_order_printer"
+                         help="Kitchen tickets from any device (phone, tablet, another till) are printed by the Varyshop POS app on the till. Off: only the till with the app prints, directly.">
+                    <field name="pos_varyshop_print_queue"/>
+                    <div class="text-muted" invisible="not pos_varyshop_print_queue">
+                        Applies to preparation printers of type "Varyshop POS app (print queue)". Reload the POS on the devices after a change.
+                    </div>
+                </setting>
+            </setting>
+        </field>
+    </record>
+</odoo>
