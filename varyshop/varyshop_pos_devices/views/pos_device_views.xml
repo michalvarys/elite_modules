@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_varyshop_pos_device_list" model="ir.ui.view">
+        <field name="name">varyshop.pos.device.list</field>
+        <field name="model">varyshop.pos.device</field>
+        <field name="arch" type="xml">
+            <list create="0" decoration-muted="not online" decoration-danger="online and problems">
+                <field name="online" widget="boolean" string="Online"/>
+                <field name="name"/>
+                <field name="note" optional="show"/>
+                <field name="config_id"/>
+                <field name="last_seen"/>
+                <field name="app_version" optional="show"/>
+                <field name="arch" optional="hide"/>
+                <field name="os_info" optional="hide"/>
+                <field name="rustdesk_id" optional="show"/>
+                <field name="problems" optional="show"/>
+                <field name="command" optional="hide"/>
+                <button name="action_connect" type="object" string="Connect" icon="fa-desktop" invisible="not rustdesk_id"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="view_varyshop_pos_device_form" model="ir.ui.view">
+        <field name="name">varyshop.pos.device.form</field>
+        <field name="model">varyshop.pos.device</field>
+        <field name="arch" type="xml">
+            <form create="0">
+                <header>
+                    <button name="action_connect" type="object" string="Connect (RustDesk)" class="btn-primary" icon="fa-desktop" invisible="not rustdesk_id"/>
+                    <button name="action_reload" type="object" string="Reload the POS"/>
+                    <button name="action_test_receipt" type="object" string="Test receipt"/>
+                    <button name="action_test_kitchen" type="object" string="Test kitchen ticket"/>
+                    <button name="action_request_diagnostics" type="object" string="Send diagnostics"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Online" bg_color="text-bg-success" invisible="not online"/>
+                    <widget name="web_ribbon" title="Offline" bg_color="text-bg-danger" invisible="online"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                        <field name="note" placeholder="Where is it? e.g. Bar at the entrance"/>
+                    </div>
+                    <group>
+                        <group string="Till">
+                            <field name="config_id"/>
+                            <field name="user_id"/>
+                            <field name="last_seen"/>
+                            <field name="online" invisible="1"/>
+                            <field name="rustdesk_id"/>
+                        </group>
+                        <group string="Computer">
+                            <field name="app_version"/>
+                            <field name="os_info"/>
+                            <field name="arch"/>
+                            <field name="active" invisible="1"/>
+                        </group>
+                        <group string="Printing">
+                            <field name="receipt_info"/>
+                            <field name="kitchen_info"/>
+                            <field name="queue_info"/>
+                        </group>
+                        <group string="Commands">
+                            <field name="command"/>
+                            <field name="command_at"/>
+                            <field name="last_command_result"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Recent problems" name="problems">
+                            <field name="problems" nolabel="1"/>
+                        </page>
+                        <page string="Diagnostics" name="diagnostics">
+                            <p class="text-muted">Use "Send diagnostics": the device sends its log within a minute. Received:
+                                <field name="diagnostics_at" class="d-inline"/></p>
+                            <field name="diagnostics" nolabel="1" widget="text" class="font-monospace"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_varyshop_pos_device_search" model="ir.ui.view">
+        <field name="name">varyshop.pos.device.search</field>
+        <field name="model">varyshop.pos.device</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="config_id"/>
+                <field name="rustdesk_id"/>
+                <filter name="online" string="Online" domain="[('online', '=', True)]"/>
+                <filter name="offline" string="Offline" domain="[('online', '=', False)]"/>
+                <filter name="with_problems" string="With problems" domain="[('problems', '!=', False)]"/>
+                <separator/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+                <group expand="0" string="Group By">
+                    <filter name="group_config" string="Point of Sale" context="{'group_by': 'config_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+
+    <record id="action_varyshop_pos_device" model="ir.actions.act_window">
+        <field name="name">Devices</field>
+        <field name="res_model">varyshop.pos.device</field>
+        <field name="view_mode">list,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">No devices yet</p>
+            <p>Computers with the Varyshop POS app appear here after the app logs in to Odoo.</p>
+        </field>
+    </record>
+
+    <menuitem id="menu_varyshop_pos_device" name="Devices" parent="point_of_sale.menu_point_config_product"
+              action="action_varyshop_pos_device" sequence="90" groups="point_of_sale.group_pos_manager"/>
+</odoo>

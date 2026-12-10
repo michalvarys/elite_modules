@@ -1,0 +1,315 @@
+# Czech translation of varyshop_pos_devices
+# This file contains the translation of the following modules:
+# 	* varyshop_pos_devices
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-10 19:33+0000\n"
+"PO-Revision-Date: 2026-12-10 19:33+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__active
+msgid "Active"
+msgstr "Aktivní"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__app_version
+msgid "App Version"
+msgstr "Verze aplikace"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__arch
+msgid "Architecture"
+msgstr "Architektura"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_search
+msgid "Archived"
+msgstr "Archivované"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__command_at
+msgid "Command sent"
+msgstr "Příkaz odeslán"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Commands"
+msgstr "Příkazy"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__company_id
+msgid "Company"
+msgstr "Společnost"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__name
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Computer"
+msgstr "Počítač"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.actions.act_window,help:varyshop_pos_devices.action_varyshop_pos_device
+msgid ""
+"Computers with the Varyshop POS app appear here after the app logs in to "
+"Odoo."
+msgstr "Počítače s aplikací Varyshop POS se tu objeví, jakmile se aplikace přihlásí do Odoo."
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_list
+msgid "Connect"
+msgstr "Připojit"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Connect (RustDesk)"
+msgstr "Připojit (RustDesk)"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__create_uid
+msgid "Created by"
+msgstr "Vytvořil(a)"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__create_date
+msgid "Created on"
+msgstr "Vytvořeno"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__device_key
+msgid "Device Key"
+msgstr "Klíč zařízení"
+
+#. module: varyshop_pos_devices
+#: model:ir.actions.act_window,name:varyshop_pos_devices.action_varyshop_pos_device
+#: model:ir.ui.menu,name:varyshop_pos_devices.menu_varyshop_pos_device
+msgid "Devices"
+msgstr "Zařízení"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__diagnostics
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Diagnostics"
+msgstr "Diagnostika"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__diagnostics_at
+msgid "Diagnostics received"
+msgstr "Diagnostika přijata"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__display_name
+msgid "Display Name"
+msgstr "Zobrazovaný název"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_search
+msgid "Group By"
+msgstr "Seskupit podle"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__id
+msgid "ID"
+msgstr "ID"
+
+#. module: varyshop_pos_devices
+#. odoo-python
+#: code:addons/varyshop_pos_devices/models/pos_device.py:0
+msgid "Invalid device key"
+msgstr "Neplatný klíč zařízení"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__kitchen_info
+msgid "Kitchen printer"
+msgstr "Kuchyňská tiskárna"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__last_command_result
+msgid "Last Command Result"
+msgstr "Výsledek posledního příkazu"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__last_seen
+msgid "Last Seen"
+msgstr "Naposledy online"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__write_uid
+msgid "Last Updated by"
+msgstr "Naposledy upravil(a)"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__write_date
+msgid "Last Updated on"
+msgstr "Naposledy upraveno"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__user_id
+msgid "Logged in user"
+msgstr "Přihlášený uživatel"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.actions.act_window,help:varyshop_pos_devices.action_varyshop_pos_device
+msgid "No devices yet"
+msgstr "Zatím žádná zařízení"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__note
+msgid "Note"
+msgstr "Poznámka"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_search
+msgid "Offline"
+msgstr "Offline"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__online
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_list
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_search
+msgid "Online"
+msgstr "Online"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__config_id
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_search
+msgid "Point of Sale"
+msgstr "Pokladna"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__queue_info
+msgid "Print queue"
+msgstr "Tisková fronta"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Printing"
+msgstr "Tisk"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,help:varyshop_pos_devices.field_varyshop_pos_device__device_key
+msgid "Random id of the app installation"
+msgstr "Náhodné ID instalace aplikace"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__receipt_info
+msgid "Receipt printer"
+msgstr "Tiskárna účtenek"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__problems
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Recent problems"
+msgstr "Nedávné problémy"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields.selection,name:varyshop_pos_devices.selection__varyshop_pos_device__command__reload
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Reload the POS"
+msgstr "Obnovit pokladnu"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__rustdesk_id
+msgid "RustDesk ID"
+msgstr "RustDesk ID"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields.selection,name:varyshop_pos_devices.selection__varyshop_pos_device__command__diagnostics
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Send diagnostics"
+msgstr "Poslat diagnostiku"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__os_info
+msgid "System"
+msgstr "Systém"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields.selection,name:varyshop_pos_devices.selection__varyshop_pos_device__command__test_kitchen
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Test kitchen ticket"
+msgstr "Zkušební bon"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields.selection,name:varyshop_pos_devices.selection__varyshop_pos_device__command__test_receipt
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Test receipt"
+msgstr "Zkušební účtenka"
+
+#. module: varyshop_pos_devices
+#. odoo-python
+#: code:addons/varyshop_pos_devices/models/pos_device.py:0
+msgid "The device runs the command within a minute (when it is online)."
+msgstr "Zařízení příkaz provede do minuty (když je online)."
+
+#. module: varyshop_pos_devices
+#: model:ir.model.constraint,message:varyshop_pos_devices.constraint_varyshop_pos_device_device_key_unique
+msgid "This app installation is already registered."
+msgstr "Tato instalace aplikace je už zaregistrovaná."
+
+#. module: varyshop_pos_devices
+#. odoo-python
+#: code:addons/varyshop_pos_devices/models/pos_device.py:0
+msgid ""
+"This computer has not reported a RustDesk ID. Is RustDesk installed there?"
+msgstr "Tento počítač nenahlásil RustDesk ID. Je na něm RustDesk nainstalovaný?"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Till"
+msgstr "Pokladna"
+
+#. module: varyshop_pos_devices
+#. odoo-python
+#: code:addons/varyshop_pos_devices/models/pos_device.py:0
+msgid "Unknown computer"
+msgstr "Neznámý počítač"
+
+#. module: varyshop_pos_devices
+#. odoo-python
+#: code:addons/varyshop_pos_devices/models/pos_device.py:0
+msgid "Unsupported search on online"
+msgstr "Nepodporované hledání podle stavu online"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid ""
+"Use \"Send diagnostics\": the device sends its log within a minute. "
+"Received:"
+msgstr "Tlačítkem „Poslat diagnostiku“ zařízení do minuty pošle svůj log. Přijato:"
+
+#. module: varyshop_pos_devices
+#: model:ir.model,name:varyshop_pos_devices.model_varyshop_pos_device
+msgid "Varyshop POS device"
+msgstr "Zařízení Varyshop POS"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,field_description:varyshop_pos_devices.field_varyshop_pos_device__command
+msgid "Waiting command"
+msgstr "Čekající příkaz"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_form
+msgid "Where is it? e.g. Bar at the entrance"
+msgstr "Kde stojí? např. Bar u vchodu"
+
+#. module: varyshop_pos_devices
+#: model:ir.model.fields,help:varyshop_pos_devices.field_varyshop_pos_device__note
+msgid "Where the computer is, e.g. Bar at the entrance"
+msgstr "Kde počítač stojí, např. Bar u vchodu"
+
+#. module: varyshop_pos_devices
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_devices.view_varyshop_pos_device_search
+msgid "With problems"
+msgstr "S problémy"
