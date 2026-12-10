@@ -107,7 +107,9 @@ Specializations have two purposes:
   offered only if at least one doctor booked online has it **and at least one online procedure has
   this specialization** (Rezervace → Úkony, field Specializace). After choosing a field only its
   procedures are shown. A field without procedures of its own is not in the tab – to have it there,
-  give it procedures,
+  give it procedures. Exception: the field of a doctor with **Objednání jen přes recepci** (Booking
+  only through the reception, e.g. cardiology, orthopedics) is always offered – choosing it shows
+  the "booking through the reception only" note, the phone number and her duties,
 - they tell the system **who does which procedure** (see Procedures).
 
 A new specialization is created in **Náš tým → Specializace** (or Rozpis služeb → Specializace),

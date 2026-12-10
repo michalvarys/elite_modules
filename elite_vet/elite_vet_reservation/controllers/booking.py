@@ -101,15 +101,18 @@ class BookingController(http.Controller):
             lambda d: d.accepts_bookings and not d.booking_via_reception)
         # Request 9. 12.: doctors booked only by the reception are listed with their services
         # (the roster) instead of procedures, and never offered online.
-        reception_only = assignments.mapped("doctor_id").filtered(
-            lambda d: d.accepts_bookings and d.booking_via_reception)
+        # Request 10. 12.: listed even without a published duty (the card then says none is
+        # planned), so their specialization (cardiology, orthopedics) is always offered.
+        reception_only = env["elite.vet.doctor"].sudo().search([("accepts_bookings", "=", True),
+                                                                 ("booking_via_reception", "=", True)])
         all_doctors = env["elite.vet.doctor"].sudo().search([("accepts_bookings", "=", True),
                                                                ("booking_via_reception", "=", False)])
         procs = env["elite.vet.procedure"].sudo().search([("online", "=", True)])
         # Offer only specializations that at least one bookable doctor has and that have their own
         # online procedures (request 9. 12.: a field without its procedures listed unrelated ones).
-        specs = (all_doctors.mapped("specialization_ids") & procs.mapped("specialization_ids")).sorted(
-            lambda s: (s.sequence, s.name))
+        # Fields of reception-only doctors are offered too: the tab then tells the client to call.
+        specs = ((all_doctors.mapped("specialization_ids") & procs.mapped("specialization_ids"))
+                 | reception_only.mapped("specialization_ids")).sorted(lambda s: (s.sequence, s.name))
 
         def doctor_vals(d):
             vals = {"id": d.id, "name": d.name,
