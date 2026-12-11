@@ -1,6 +1,6 @@
 {
     "name": "Elite - celkem v EUR na účtence",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Sales/Point of Sale",
     "summary": "Částka v eurech podle zvoleného kurzu na platební obrazovce a na účtence.",
     "description": """
