@@ -21,5 +21,5 @@ a eura v pokladně se při uzávěrce přepočítávají ručně.
 - `pos.config.eur_rate` (Float, výchozí 22, `CHECK(eur_rate >= 0)`), v nastavení `pos_eur_rate`.
 - `static/src/eur_total.js`: `PosOrder.getEurTotalText()` (základ = `getTotalDue()`, zaokrouhleno na centy),
   `export_for_printing()` přidává `eur_total_text`.
-- `static/src/eur_total.xml`: rozšíření `point_of_sale.OrderReceipt` (za `.receipt-total`)
+- `static/src/eur_total.xml`: rozšíření `point_of_sale.OrderReceipt` (za první `.pos-receipt-amount` = řádek CELKEM; funguje v oficiálním Odoo 18 i ve Varyshop image)
   a `point_of_sale.PaymentScreenDue` (za `.total`).
