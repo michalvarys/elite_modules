@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Technical group: the module of each business implies it from its own group and names that
+         group on the unit, so people of one business do not see the expenses of another. -->
+    <record id="group_expense" model="res.groups">
+        <field name="name">Výdaje provozu</field>
+        <field name="category_id" ref="base.module_category_hidden"/>
+    </record>
+
+    <record id="rule_unit_reader" model="ir.rule">
+        <field name="name">Provoz: jen vlastní</field>
+        <field name="model_id" ref="model_elite_finance_unit"/>
+        <field name="domain_force">[('reader_group_id', 'in', user.groups_id.ids)]</field>
+    </record>
+    <record id="rule_expense_reader" model="ir.rule">
+        <field name="name">Výdaje: jen vlastní provoz</field>
+        <field name="model_id" ref="model_elite_finance_expense"/>
+        <field name="domain_force">[('unit_id.reader_group_id', 'in', user.groups_id.ids)]</field>
+    </record>
+</odoo>

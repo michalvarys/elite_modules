@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="module_category_trafika" model="ir.module.category">
+        <field name="name">Trafika</field>
+        <field name="sequence">61</field>
+    </record>
+    <record id="group_trafika_finance" model="res.groups">
+        <field name="name">Příjmy a výdaje</field>
+        <field name="category_id" ref="module_category_trafika"/>
+        <field name="implied_ids" eval="[(4, ref('elite_finance.group_expense'))]"/>
+        <field name="comment">Vidí přehled trafiky a zapisuje její výdaje.</field>
+        <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+    </record>
+</odoo>

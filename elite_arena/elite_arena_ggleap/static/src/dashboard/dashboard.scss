@@ -4,7 +4,7 @@
 .egd-body { padding: 16px 20px 32px; }
 .egd-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
 .egd-title { margin: 0 8px 0 0; font-weight: 700; }
-.egd-presets .btn { white-space: nowrap; }
+.egd-presets { flex-wrap: wrap; .btn { white-space: nowrap; } }
 .egd-range { display: flex; align-items: center; gap: 6px; }
 .egd-range input { width: 9.5rem; }
 .egd-subtitle { margin: 8px 0 10px; }
@@ -60,3 +60,7 @@
     display: flex; flex-wrap: wrap; gap: 4px 18px; margin-bottom: 8px; font-size: 0.9rem;
     .egd-trend-change { display: inline-flex; align-items: center; gap: 4px; }
 }
+
+// the colours match the bars in the chart: till green, ggLeap purple
+.egd-group { font-size: 14px; font-weight: 700; color: #1e293b; margin: 0 0 8px; padding-left: 8px; border-left: 4px solid #4f46e5; }
+.egd-group-money { border-left-color: #0d9488; }

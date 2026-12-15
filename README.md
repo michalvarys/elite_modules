@@ -165,6 +165,12 @@ V nastavení pokladny „Oblíbené produkty první“ (produkty s hvězdičkou 
 produktů“ podle názvu, nebo podle prodejnosti v dané pokladně za posledních N dní. Instaluje se
 ručně. Detaily v [elite_common/elite_pos_product_order/README.md](elite_common/elite_pos_product_order/README.md).
 
+### `elite_finance` — Výdaje a přehled příjmů
+
+Společný základ pro Hernu a Trafiku: ruční výdaje s kategoriemi a doklady, součty z pokladny a přehled
+příjmů a výdajů. Nainstaluje se sám s modulem pobočky. Detaily v
+[elite_common/elite_finance/README.md](elite_common/elite_finance/README.md).
+
 ## elite_restaurace — restaurace IMI, Jack Grill Bar a Staroslovanská kuchyně Loket
 
 Pokladny v režimu restaurace (sál, stoly), zboží z jídelních lístků, každá restaurace svůj sklad.
@@ -182,6 +188,11 @@ z Dotykačky, sklad, česká účetní osnova a DPH podle Dotykačky. Na serveru
 přidat `/mnt/modules/elite_trafika` do `addons_path`.
 
 Detaily v [elite_trafika/elite_trafika_pos/README.md](elite_trafika/elite_trafika_pos/README.md).
+
+### `elite_trafika_finance` — Příjmy a výdaje trafiky
+
+Aplikace **Trafika**: přehled prodeje z pokladny, ručně zapsané výdaje a kolik zbývá. Detaily v
+[elite_trafika/elite_trafika_finance/README.md](elite_trafika/elite_trafika_finance/README.md).
 
 ### `elite_trafika_dotykacka` — Historie z Dotykačky
 

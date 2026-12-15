@@ -55,7 +55,9 @@ class GgleapDashboard(models.AbstractModel):
     @api.model
     def get_data(self, date_from=None, date_to=None, compare_from=None, compare_to=None, compare=True):
         self._check_access()
-        bounds = self._data_bounds()
+        unit = self.env.ref("elite_arena_ggleap.unit_arena").sudo()
+        with_expenses = self.env["elite.finance.unit"].browse(unit.id)._user_sees_expenses()
+        bounds = self._data_bounds(unit, with_expenses)
         today = self._today()
         d_from = fields.Date.to_date(date_from) if date_from else (bounds["first"] or today)
         d_to = fields.Date.to_date(date_to) if date_to else (bounds["last"] or today)
@@ -75,9 +77,11 @@ class GgleapDashboard(models.AbstractModel):
                        "utc_from": fields.Datetime.to_string(start), "utc_to": fields.Datetime.to_string(end)},
             "previous": {"from": fields.Date.to_string(p_from), "to": fields.Date.to_string(p_to)},
             "bounds": {k: fields.Date.to_string(v) if v else False for k, v in bounds.items()},
-            "kpi": self._kpi(start, end),
-            "kpi_previous": self._kpi(p_start, p_end) if compare else False,
-            "daily": self._daily(d_from, d_to),
+            "kpi": self._add_money(self._kpi(start, end), unit, d_from, d_to, with_expenses),
+            "kpi_previous": (self._add_money(self._kpi(p_start, p_end), unit, p_from, p_to, with_expenses)
+                             if compare else False),
+            "daily": self._daily(d_from, d_to, unit, with_expenses),
+            "finance": self.env["elite.finance.report"]._panels(unit, d_from, d_to, with_expenses),
             "heatmap": self._heatmap(start, end),
             "top_products": self._top_products(start, end),
             "payment_methods": self._payment_methods(start, end),
@@ -94,7 +98,19 @@ class GgleapDashboard(models.AbstractModel):
         }
 
     # ------------------------------------------------------------------ helpers
-    def _data_bounds(self):
+    def _add_money(self, kpi, unit, d_from, d_to, with_expenses):
+        """Adds the money: till sales and expenses (the latter only for users who see them).
+
+        ggLeap figures stay apart and never enter the result. A player can pay for hours today and
+        play them another day, so ggLeap and the till cannot match; only the till is real income."""
+        report = self.env["elite.finance.report"]
+        kpi.update(report._sales_kpi(unit, d_from, d_to))
+        if with_expenses:
+            kpi.update(report._expense_kpi(unit, d_from, d_to))
+            kpi["result"] = kpi["sales"] - kpi["expenses"]
+        return kpi
+
+    def _data_bounds(self, unit, with_expenses):
         tz = self._tz().zone
         self.env.cr.execute("""
             select min(d), max(d) from (
@@ -103,7 +119,9 @@ class GgleapDashboard(models.AbstractModel):
                 select (date at time zone 'UTC' at time zone %s)::date from elite_arena_ggleap_transaction) x""",
                             (tz, tz))
         first, last = self.env.cr.fetchone()
-        return {"first": first, "last": last}
+        money = self.env["elite.finance.report"]._bounds(unit, with_expenses)
+        days = [d for d in (first, last, money["first"], money["last"]) if d]
+        return {"first": min(days), "last": max(days)} if days else {"first": None, "last": None}
 
     def _kpi(self, start, end):
         cr = self.env.cr
@@ -151,13 +169,14 @@ class GgleapDashboard(models.AbstractModel):
         out["bookings"], out["bookings_noshow"] = cr.fetchone()
         return {k: (float(v) if isinstance(v, (int, float)) and not isinstance(v, bool) else v) for k, v in out.items()}
 
-    def _daily(self, d_from, d_to):
+    def _daily(self, d_from, d_to, unit, with_expenses):
         tz = self._tz().zone
         start, end = self._utc_bounds(d_from, d_to)
         days, day = {}, d_from
         while day <= d_to:
             key = fields.Date.to_string(day)
-            days[key] = {"date": key, "time": 0.0, "food": 0.0, "other": 0.0, "visits": 0, "players": 0}
+            days[key] = {"date": key, "time": 0.0, "food": 0.0, "other": 0.0, "visits": 0, "players": 0,
+                         "sales": 0.0, "expense": 0.0, "by_category": {}}
             day += timedelta(days=1)
         cr = self.env.cr
         cr.execute("""select (date at time zone 'UTC' at time zone %s)::date, kind, coalesce(sum(amount), 0)
@@ -173,6 +192,12 @@ class GgleapDashboard(models.AbstractModel):
             row = days.get(fields.Date.to_string(day))
             if row:
                 row.update(visits=visits, players=players)
+        report = self.env["elite.finance.report"]
+        for day, amount in report._sales_daily(unit, d_from, d_to).items():
+            days[fields.Date.to_string(day)]["sales"] = amount
+        if with_expenses:
+            for day, by_category in report._expense_daily(unit, d_from, d_to).items():
+                days[fields.Date.to_string(day)].update(expense=sum(by_category.values()), by_category=by_category)
         return list(days.values())
 
     def _heatmap(self, start, end):

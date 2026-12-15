@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_trafika_dashboard" model="ir.actions.client">
+        <field name="name">Přehled trafiky</field>
+        <field name="tag">elite_finance.dashboard</field>
+        <field name="params" eval="{'unit': 'elite_trafika_finance.unit_trafika', 'title': 'Přehled trafiky'}"/>
+    </record>
+    <record id="action_trafika_expense" model="ir.actions.act_window">
+        <field name="name">Výdaje</field>
+        <field name="res_model">elite.finance.expense</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="domain" eval="[('unit_id', '=', ref('unit_trafika'))]"/>
+        <field name="context" eval="{'default_unit_id': ref('unit_trafika')}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Zapište první výdaj</p>
+            <p>Nájem, mzdy, nákup zboží… Výdaje se ukážou v Přehledu vedle prodeje. Pravidelné platby (nájem)
+               založte jednou s „Opakovat měsíčně do“.</p>
+        </field>
+    </record>
+    <record id="action_trafika_unit" model="ir.actions.act_window">
+        <field name="name">Pokladny a příjmy</field>
+        <field name="res_model">elite.finance.unit</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="unit_trafika"/>
+    </record>
+
+    <menuitem id="menu_trafika_root" name="Trafika" sequence="62" groups="group_trafika_finance"
+              web_icon="elite_trafika_finance,static/description/icon.png"/>
+    <menuitem id="menu_trafika_dashboard" name="Přehled" parent="menu_trafika_root" sequence="5"
+              action="action_trafika_dashboard"/>
+    <menuitem id="menu_trafika_expense" name="Výdaje" parent="menu_trafika_root" sequence="10"
+              action="action_trafika_expense"/>
+    <menuitem id="menu_trafika_config" name="Konfigurace" parent="menu_trafika_root" sequence="90"/>
+    <menuitem id="menu_trafika_expense_category" name="Kategorie výdajů" parent="menu_trafika_config" sequence="10"
+              action="elite_finance.action_expense_category"/>
+    <menuitem id="menu_trafika_unit" name="Pokladny a příjmy" parent="menu_trafika_config" sequence="20"
+              action="action_trafika_unit" groups="base.group_system"/>
+</odoo>

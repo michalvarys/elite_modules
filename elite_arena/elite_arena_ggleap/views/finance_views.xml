@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_ggleap_expense" model="ir.actions.act_window">
+        <field name="name">Výdaje</field>
+        <field name="res_model">elite.finance.expense</field>
+        <field name="view_mode">list,form,pivot,graph</field>
+        <field name="domain" eval="[('unit_id', '=', ref('unit_arena'))]"/>
+        <field name="context" eval="{'default_unit_id': ref('unit_arena')}"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">Zapište první výdaj</p>
+            <p>Nájem, mzdy, nákup zboží… Výdaje se ukážou v Přehledu vedle hraní a prodeje. Pravidelné platby (nájem)
+               založte jednou s „Opakovat měsíčně do“.</p>
+        </field>
+    </record>
+    <record id="action_ggleap_unit" model="ir.actions.act_window">
+        <field name="name">Pokladny a příjmy</field>
+        <field name="res_model">elite.finance.unit</field>
+        <field name="view_mode">form</field>
+        <field name="res_id" ref="unit_arena"/>
+    </record>
+</odoo>

@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="elite_finance.Dashboard">
+        <div class="o_action efd">
+          <div class="o_content efd-body">
+            <div class="efd-toolbar">
+                <h3 class="efd-title" t-esc="params.title || 'Příjmy a výdaje'"/>
+                <div class="btn-group" role="group" aria-label="Co zobrazit">
+                    <button t-foreach="modes" t-as="m" t-key="m.key" type="button" class="btn btn-sm"
+                            t-att-class="state.mode === m.key ? 'btn-dark' : 'btn-outline-secondary'"
+                            t-on-click="() => this.setMode(m.key)" t-esc="m.label"/>
+                </div>
+                <div class="btn-group efd-presets" role="group" aria-label="Období">
+                    <button t-foreach="presetList" t-as="p" t-key="p.key" type="button" class="btn btn-sm"
+                            t-att-class="state.preset === p.key ? 'btn-primary' : 'btn-light'"
+                            t-on-click="() => this.setPreset(p.key)" t-esc="p.label"/>
+                </div>
+                <div class="efd-range">
+                    <input type="date" class="form-control form-control-sm" t-att-value="state.from"
+                           t-on-change="(ev) => this.onDateChange('from', ev)" aria-label="Od"/>
+                    <span>–</span>
+                    <input type="date" class="form-control form-control-sm" t-att-value="state.to"
+                           t-on-change="(ev) => this.onDateChange('to', ev)" aria-label="Do"/>
+                </div>
+                <button type="button" class="btn btn-sm btn-primary ms-auto" t-on-click="() => this.actions.newExpense()">
+                    <i class="fa fa-plus me-1"/>Zapsat výdaj
+                </button>
+            </div>
+
+            <t t-set="d" t-value="data"/>
+            <div class="efd-subtitle text-muted">
+                <t t-esc="periodLabel(d.period)"/>
+                <span t-if="d.kpi_previous" class="ms-2">· srovnání s <t t-esc="periodLabel(d.previous)"/></span>
+                <span t-if="state.loading" class="ms-2"><i class="fa fa-spinner fa-spin"/></span>
+            </div>
+            <div t-if="!d.finance.till_ids.length" class="alert alert-warning py-2" role="alert">
+                Přehled neví, z které pokladny má číst prodej. Nastavte firmu v Konfigurace → Pokladny a příjmy.
+            </div>
+
+            <p class="efd-headline" t-esc="headline"/>
+            <p t-if="note" class="efd-explain" t-esc="note"/>
+
+            <div class="efd-cards">
+                <button t-foreach="cards" t-as="c" t-key="c.key" type="button" class="efd-card" t-on-click="c.open">
+                    <div class="efd-card-label" t-esc="c.label"/>
+                    <div class="efd-card-value" t-att-class="c.cls" t-esc="c.value"/>
+                    <div class="efd-card-hint text-muted" t-esc="c.hint"/>
+                    <div class="efd-card-delta" t-att-class="c.delta.cls">
+                        <t t-esc="c.delta.text"/><span t-if="c.delta.text" class="text-muted"> oproti srovnání</span>
+                    </div>
+                </button>
+            </div>
+
+            <div class="efd-grid">
+                <section class="efd-panel efd-wide">
+                    <h5 t-esc="chartTitle"/>
+                    <p class="efd-explain">Krátká čísla nad sloupci jsou v tisících Kč.</p>
+                    <FinanceChart config="chart"/>
+                </section>
+                <ExpensePanels t-if="showExpenses" finance="d.finance" period="d.period" reload="reload"/>
+                <SalesPanels t-if="showSales" finance="d.finance" period="d.period" reload="reload"/>
+            </div>
+          </div>
+        </div>
+    </t>
+</templates>

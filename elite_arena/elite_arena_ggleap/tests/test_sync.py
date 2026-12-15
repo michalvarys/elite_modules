@@ -3,7 +3,7 @@ from unittest.mock import patch
 
 from odoo import fields
 from odoo.exceptions import UserError
-from odoo.tests import TransactionCase, tagged
+from odoo.tests import TransactionCase, new_test_user, tagged
 
 from ..models.config import DEFAULTS
 from ..models.ggleap_client import GgleapClient, GgleapError
@@ -436,6 +436,33 @@ class TestGgleapSync(TransactionCase):
         for p in months[:-1]:   # full months end on their last day
             self.assertEqual((date.fromisoformat(p["date"]) + timedelta(days=1)).day, 1)
         self.assertIsInstance(trend["campaigns"], list)
+
+    def test_dashboard_money_is_apart_from_ggleap(self):
+        self.run_sync(dataset())
+        unit = self.env.ref("elite_arena_ggleap.unit_arena")
+        self.assertIn(unit.reader_group_id, self.env.user.groups_id)
+        Expense = self.env["elite.finance.expense"]
+        Expense.search([("unit_id", "=", unit.id)]).unlink()
+        day = NOW.date().isoformat()
+        Expense.create({"unit_id": unit.id, "name": "Nájem", "date": day, "amount": 1000,
+                        "category_id": self.env.ref("elite_finance.expense_category_rent").id})
+        dash = self.env["elite.arena.ggleap.dashboard"].with_context(tz="Europe/Prague")
+        period = ((NOW - timedelta(days=60)).date().isoformat(), day)
+        data = dash.get_data(*period)
+        k = data["kpi"]
+        self.assertEqual(k["revenue"], 375.0)
+        self.assertEqual(k["expenses"], 1000.0)
+        self.assertEqual(k["result"], k["sales"] - 1000.0)   # ggLeap value is never added
+        self.assertEqual(data["daily"][-1]["expense"], 1000.0)
+        self.assertTrue(data["finance"]["can_see_expenses"])
+        # a user with the overview only gets the till but no expenses
+        user = new_test_user(self.env, "herna_bez_vydaju", "base.group_user,elite_arena_ggleap.group_ggleap_user")
+        data = dash.with_user(user).get_data(*period)
+        self.assertIn("sales", data["kpi"])
+        self.assertNotIn("expenses", data["kpi"])
+        self.assertNotIn("result", data["kpi"])
+        self.assertFalse(data["finance"]["top_expenses"] or data["finance"]["expense_categories"])
+        self.assertFalse(any(r["expense"] for r in data["daily"]))
 
     def test_dashboard_campaign_marks(self):
         """A started e-mail series shows up as a campaign mark (only when that optional module is installed)."""

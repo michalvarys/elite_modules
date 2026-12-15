@@ -1,6 +1,6 @@
 {
     "name": "Elite Arena - ggLeap data",
-    "version": "18.0.1.3.0",
+    "version": "18.0.1.4.0",
     "category": "Services",
     "summary": "Automatická synchronizace z ggLeapu (herna): hráči, návštěvy, prodeje, produkty, PC, rezervace "
                "a herní passy; propojení hráčů s kontakty, přidávání passů a přehled tržeb a návštěvnosti.",
@@ -15,18 +15,21 @@ Hráči s e-mailem se propojí s kontakty, které dostanou skupinu podle toho, j
 použít v e-mailingu. Přehled ukazuje tržby, návštěvy, vytížení podle hodin a odchod hráčů.
 U kontaktu je vidět, jaké hry hráč hraje (filtr pro e-mailing), a přehled ukazuje, co se hraje nejvíc.
 U kontaktu jsou vidět herní passy hráče a jde mu přidat nový (např. hodinu zdarma).
+V přehledu je i prodej z pokladny (PoS) a výdaje, které se zapisují ručně.
 Synchronizace jen čte; do ggLeapu Odoo zapíše jedině pass, který někdo přidá.
 """,
     "author": "Michal Varys",
     "website": "https://www.michalvarys.eu",
     "license": "LGPL-3",
-    "depends": ["mail", "contacts"],
+    "depends": ["mail", "contacts", "elite_finance"],
     "external_dependencies": {"python": ["requests"]},
     "data": [
         "security/security.xml",
         "security/ir.model.access.csv",
         "data/data.xml",
         "data/cron.xml",
+        "data/finance_data.xml",
+        "views/finance_views.xml",
         "views/config_views.xml",
         "views/status_views.xml",
         "views/player_views.xml",
