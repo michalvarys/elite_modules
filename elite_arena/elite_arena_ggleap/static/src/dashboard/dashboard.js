@@ -2,17 +2,26 @@
 /**
  * Přehled herny (client action "elite_arena_ggleap.dashboard").
  * Figures come from elite.arena.ggleap.dashboard.get_data(); charts use Odoo's Chart.js bundle.
+ * Two sources that are never added up: ggLeap (playing and visits) and money (till sales and
+ * expenses entered by hand, module elite_finance). The mode switch shows both or one of them.
  * The page starts with one plain sentence about the period, then cards (with the change
  * against the comparison period), then panels. Every card, bar and row opens the records.
  */
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { loadBundle } from "@web/core/assets";
+import { ExpensePanels, SalesPanels, useFinanceActions } from "@elite_finance/dashboard/panels";
+import { COLORS as MONEY_COLORS, expenseBars, firstSaleNote, moneyChartOptions, stackValues, timeRows } from "@elite_finance/dashboard/utils";
 import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
 
-const COLORS = { time: "#4f46e5", food: "#ea580c", other: "#94a3b8", visits: "#0f172a" };
+const COLORS = { time: "#4f46e5", visits: "#0f172a" };
+const MODES = [
+    { key: "all", label: "Vše" },
+    { key: "play", label: "Jen hraní (ggLeap)" },
+    { key: "sales", label: "Jen prodej (PoS)" },
+    { key: "money", label: "Příjmy a výdaje" },
+];
 const PALETTE = ["#4f46e5", "#ea580c", "#0891b2", "#db2777", "#4d7c0f", "#64748b"];
-const KIND_LABELS = { time: "Hraní", food: "Občerstvení", other: "Ostatní", free: "Hraní zdarma" };
 const MONTHS = ["leden", "únor", "březen", "duben", "květen", "červen", "červenec", "srpen", "září", "říjen", "listopad", "prosinec"];
 const DAYS = ["Po", "Út", "St", "Čt", "Pá", "So", "Ne"];
 const DAY_NAMES = ["v pondělí", "v úterý", "ve středu", "ve čtvrtek", "v pátek", "v sobotu", "v neděli"];
@@ -60,6 +69,7 @@ function presets(today) {
 
 export class GgleapDashboard extends Component {
     static template = "elite_arena_ggleap.Dashboard";
+    static components = { ExpensePanels, SalesPanels };
     static props = ["*"];
 
     setup() {
@@ -67,9 +77,11 @@ export class GgleapDashboard extends Component {
         this.action = useService("action");
         this.today = new Date(); this.today.setHours(12, 0, 0, 0);
         this.presets = presets(this.today);
-        this.state = useState({ preset: "month", from: "", to: "", data: null, loading: true, trendStep: "weeks" });
+        this.state = useState({ preset: "month", from: "", to: "", data: null, loading: true, trendStep: "weeks", mode: "all" });
         this.refs = { daily: useRef("daily"), trend: useRef("trend"), payments: useRef("payments"), machines: useRef("machines") };
         this.charts = [];
+        this.reload = () => this.load();
+        this.finance = useFinanceActions(() => this.state.data.finance, () => this.state.data.period, this.reload);
         this.chartsDirty = true;
         const drawIfDirty = () => { if (this.chartsDirty && !this.state.loading) { this.chartsDirty = false; this.renderCharts(); } };
         onWillStart(async () => {
@@ -103,6 +115,13 @@ export class GgleapDashboard extends Component {
         this.state.loading = false;
     }
     async setPreset(key) { this.state.preset = key; await this.load(); }
+    setMode(mode) { this.chartsDirty = true; this.state.mode = mode; }
+    /** Without the right to expenses "Příjmy a výdaje" would only repeat the sales. */
+    get modes() { return MODES.filter((m) => m.key !== "money" || this.seesExpenses); }
+    get seesExpenses() { return this.state.data.finance.can_see_expenses; }
+    get showPlay() { return ["all", "play"].includes(this.state.mode); }
+    get showSales() { return ["all", "sales"].includes(this.state.mode); }
+    get showExpenses() { return this.seesExpenses && ["all", "money"].includes(this.state.mode); }
     setTrendStep(step) { this.chartsDirty = true; this.state.trendStep = step; }
     async onDateChange(field, ev) {
         this.state[field] = ev.target.value;
@@ -128,51 +147,77 @@ export class GgleapDashboard extends Component {
         const p = this.presets[this.state.preset];
         return p ? p.word : "v období " + this.periodLabel(this.state.data.period);
     }
-    /** One plain sentence: what happened in the period. */
-    get headline() {
-        const k = this.state.data.kpi;
-        if (!k.visits && !k.revenue) return "V tomto období nejsou žádné návštěvy ani prodeje.";
+    when(text) {
         const word = this.periodWord;
-        let text = word.charAt(0).toUpperCase() + word.slice(1) + " k nám přišlo " + plural(k.visits, "návštěva", "návštěvy", "návštěv");
+        return word.charAt(0).toUpperCase() + word.slice(1) + text;
+    }
+    /** " To je o 12 % víc než…" for one figure. */
+    compared(key) {
+        const k = this.state.data.kpi, previous = this.state.data.kpi_previous;
+        if (!previous || !(previous[key] > 0)) return "";
+        const pct = Math.round((k[key] / previous[key] - 1) * 100);
+        if (Math.abs(pct) < 3) return " Zhruba stejně jako ve srovnávaném období.";
+        return " To je o " + Math.abs(pct) + " % " + (pct > 0 ? "víc" : "míň") + " než ve srovnávaném období.";
+    }
+    /** Money in plain words: only the till and the expenses. */
+    get moneyHeadline() {
+        const k = this.state.data.kpi;
+        if (this.state.mode === "play") return "";
+        let text = this.when(" jsme v pokladně utržili ") + this.money(k.sales) + "." + this.compared("sales");
+        if (this.state.mode === "sales" || !this.seesExpenses) return text;
+        if (!k.expense_count) return text + " Výdaje zatím nejsou zapsané, proto nejde říct, kolik zbylo.";
+        text += " Výdaje byly " + this.money(k.expenses) + ", ";
+        return text + (k.result >= 0 ? "zbývá " + this.money(k.result) + "." : "to je o " + this.money(-k.result) + " víc než tržby.");
+    }
+    /** Playing in plain words: only ggLeap. */
+    get playHeadline() {
+        const k = this.state.data.kpi;
+        if (!this.showPlay) return "";
+        if (!k.visits && !k.revenue) return this.when(" nejsou v ggLeapu žádné návštěvy.");
+        // after the sentence about money the period would only repeat
+        let text = (this.moneyHeadline ? "Ve stejné době k nám přišlo " : this.when(" k nám přišlo ")) + plural(k.visits, "návštěva", "návštěvy", "návštěv");
         if (k.players) text += " od " + plural(k.players, "hráče", "hráčů", "hráčů");
         if (k.new_players) text += " (z toho " + plural(k.new_players, "nový", "noví", "nových") + ")";
-        text += ". V pokladně ggLeapu utratili " + this.money(k.revenue);
-        if (k.revenue && k.revenue_time) {
-            text += ", z toho " + Math.round((100 * k.revenue_time) / k.revenue) + " % za hraní";
-        }
-        text += ".";
-        if (k.revenue && (k.revenue_food || 0) < 0.01 * k.revenue) {
-            text += " Občerstvení se v ggLeapu skoro nemarkuje, prodej na jiné pokladně tady není vidět.";
-        }
-        const d = this.state.data;
-        if (d.kpi_previous && d.kpi_previous.revenue) {
-            const pct = Math.round(((k.revenue / d.kpi_previous.revenue) - 1) * 100);
-            if (Math.abs(pct) >= 3) {
-                text += " To je o " + Math.abs(pct) + " % " + (pct > 0 ? "víc" : "míň") + " než ve srovnávaném období.";
-            } else {
-                text += " Zhruba stejně jako ve srovnávaném období.";
-            }
-        }
-        return text;
+        return text + "." + this.compared("visits") + " Odehráli " + this.whole(k.hours_played) + " hodin.";
     }
-    delta(key, plain = false) {
+    get salesNote() { return this.showPlay && this.state.mode === "play" ? "" : firstSaleNote(this.state.data.finance, this.state.data.period); }
+    delta(key, plain = false, costly = false) {
         const d = this.state.data;
+        const up = costly ? "text-danger" : "text-success", down = costly ? "text-success" : "text-danger";
         if (!d.kpi_previous) return { text: "", cls: "" };
         const now = d.kpi[key] || 0, prev = d.kpi_previous[key] || 0;
-        if (!prev) return now ? { text: "nové", cls: "text-success" } : { text: "", cls: "" };
+        if (!prev) return now ? { text: "nové", cls: costly ? "text-muted" : up } : { text: "", cls: "" };
         if (plain) {  // percentages: show the difference in points
             const diff = Math.round(now - prev);
-            return { text: (diff >= 0 ? "▲ " : "▼ ") + Math.abs(diff) + " b.", cls: diff >= 0 ? "text-success" : "text-danger" };
+            return { text: (diff >= 0 ? "▲ " : "▼ ") + Math.abs(diff) + " b.", cls: diff >= 0 ? up : down };
+        }
+        if (now < 0 || prev < 0) {  // the result can be negative: percentages would mislead
+            const diff = now - prev;
+            return { text: (diff >= 0 ? "▲ " : "▼ ") + this.money(Math.abs(diff)), cls: diff >= 0 ? up : down };
         }
         const pct = ((now / prev) - 1) * 100;
-        if (pct > 900) return { text: "▲ víc než 10×", cls: "text-success" };
-        return { text: (pct >= 0 ? "▲ " : "▼ ") + Math.abs(pct).toFixed(0) + " %", cls: pct >= 0 ? "text-success" : "text-danger" };
+        if (pct > 900) return { text: "▲ víc než 10×", cls: up };
+        return { text: (pct >= 0 ? "▲ " : "▼ ") + Math.abs(pct).toFixed(0) + " %", cls: pct >= 0 ? up : down };
     }
-    get cards() {
+    /** Cards in two groups, so money and ggLeap figures are not mixed up. */
+    get cardGroups() {
         const k = this.state.data.kpi;
-        return [
-            { key: "revenue", label: "Tržby", value: this.money(k.revenue),
-              hint: "Jen pokladna ggLeapu. Za hraní " + this.money(k.revenue_time) + ", občerstvení " + this.money(k.revenue_food),
+        const sales = { key: "sales", label: "Tržby v pokladně", value: this.money(k.sales),
+                        hint: "bez DPH " + this.money(k.sales_untaxed), open: () => this.finance.openReceipts() };
+        const orders = [
+            { key: "sales_orders", label: "Účtenek", value: this.whole(k.sales_orders),
+              hint: "za den " + this.number(k.sales_orders / this.state.data.period.days), open: () => this.finance.openReceipts() },
+            { key: "avg_order", label: "Průměrná účtenka", value: this.money(k.avg_order), hint: "",
+              open: () => this.finance.openReceipts() },
+        ];
+        const expenses = !this.seesExpenses ? [] : [
+            { key: "expenses", label: "Výdaje", value: this.money(k.expenses), costly: true,
+              hint: "bez DPH " + this.money(k.expenses_untaxed), open: () => this.finance.openExpenses() },
+            { key: "result", label: "Zbývá (tržby − výdaje)", value: this.money(k.result), hint: "obojí včetně DPH",
+              cls: k.result < 0 ? "text-danger" : "", open: () => this.finance.openExpenses() },
+        ];
+        const play = [
+            { key: "revenue", label: "Hodnota hraní v ggLeapu", value: this.money(k.revenue), hint: "není to tržba, nikam se nepřičítá",
               open: () => this.openLines() },
             { key: "visits", label: "Návštěvy", value: this.whole(k.visits),
               hint: "den, kdy hráč přišel · herních sezení " + this.whole(k.sessions),
@@ -192,6 +237,21 @@ export class GgleapDashboard extends Component {
               hint: k.bookings_noshow ? "nedorazilo: " + this.whole(k.bookings_noshow) : "všichni dorazili nebo teprve přijdou",
               open: () => this.openBookings() },
         ];
+        const money = { key: "money", title: "Peníze z pokladny (PoS)" + (this.showExpenses ? " a výdaje" : "") };
+        return [
+            { ...money, cards: { all: [sales, ...expenses, ...orders], sales: [sales, ...orders], money: [sales, ...expenses] }[this.state.mode] },
+            { key: "play", title: "Hraní a návštěvy z ggLeapu", cards: this.showPlay ? play : null },
+        ].filter((g) => g.cards);
+    }
+    get timeChart() {
+        const split = "Hodiny koupené dnes se můžou odehrát jindy, proto tržby a hraní nikdy nesedí na korunu.";
+        return {
+            all: ["Tržby, hraní" + (this.seesExpenses ? " a výdaje" : "") + " v čase",
+                  "Každý sloupec je samostatný údaj: tržby z pokladny, hodnota hraní z ggLeapu" + (this.seesExpenses ? " a výdaje" : "") + ". Nesčítají se. " + split],
+            play: ["Hraní a návštěvy v čase (ggLeap)", "Sloupce jsou hodnota hraní v ggLeapu, čára je počet návštěv. Nejsou to tržby. " + split],
+            sales: ["Tržby v čase (PoS)", "Všechno, co se namarkovalo v pokladně, včetně herních hodin."],
+            money: ["Příjmy a výdaje v čase", "Vlevo tržby z pokladny, vpravo výdaje rozdělené podle kategorií. Čára ukazuje, kolik zbývá."],
+        }[this.state.mode];
     }
     sharePct(value, total) { return total ? Math.round((value / total) * 100) : 0; }
 
@@ -401,45 +461,27 @@ export class GgleapDashboard extends Component {
         const d = this.state.data;
         if (!d || !window.Chart) return;
         const Chart = window.Chart;
-        const moneyTick = (v) => money.format(v);
-
-        let rows = d.daily, labels;
-        if (rows.length > 62) {  // long periods: per month
-            const months = {};
-            for (const r of rows) {
-                const key = r.date.slice(0, 7);
-                months[key] = months[key] || { date: key, time: 0, food: 0, other: 0, visits: 0 };
-                for (const k of ["time", "food", "other", "visits"]) months[key][k] += r[k];
-            }
-            rows = Object.values(months);
-            labels = rows.map((r) => r.date.slice(5, 7) + "/" + r.date.slice(0, 4));
-        } else {
-            labels = rows.map((r) => { const x = parseIso(r.date); return DAYS[(x.getDay() + 6) % 7] + " " + x.getDate() + ". " + (x.getMonth() + 1) + "."; });
-        }
         if (this.refs.daily.el) {
+            const mode = this.state.mode;
+            const { rows, labels } = timeRows(d.daily, ["time", "food", "other", "visits", "sales", "expense"]);
+            const bar = (label, value, color, stack) => ({ label, data: rows.map(value), backgroundColor: color, stack, yAxisID: "y", order: 2 });
+            const line = (label, value, color, yAxisID) => ({ type: "line", label, data: rows.map(value), borderColor: color, backgroundColor: color,
+                borderWidth: 2, pointRadius: 2, tension: 0.25, yAxisID, stack: "line", order: 1 });
+            const sales = bar("Tržby v pokladně (PoS)", (r) => r.sales, MONEY_COLORS.sales, "sales");
+            const play = bar("Hodnota hraní (ggLeap)", (r) => r.time + r.food + r.other, MONEY_COLORS.play, "play");
+            const visits = line("Návštěvy (ggLeap)", (r) => r.visits, COLORS.visits, "y2");
+            const datasets = {
+                all: () => [sales, play, ...(this.seesExpenses ? [bar("Výdaje", (r) => r.expense, MONEY_COLORS.expense, "expense")] : []), visits],
+                play: () => [play, visits],
+                sales: () => [sales],
+                money: () => [sales, ...expenseBars(rows, d.finance.expense_categories),
+                              line("Zbývá", (r) => r.sales - r.expense, MONEY_COLORS.result, "y")],
+            }[mode]();
+            const withVisits = datasets.includes(visits);
             this.charts.push(new Chart(this.refs.daily.el, {
-                type: "bar",
-                data: {
-                    labels,
-                    datasets: [
-                        ...["time", "food", "other"].map((k) => ({
-                            label: KIND_LABELS[k], data: rows.map((r) => r[k]), backgroundColor: COLORS[k],
-                            stack: "revenue", yAxisID: "y", order: 2 })),
-                        { type: "line", label: "Návštěvy", data: rows.map((r) => r.visits), borderColor: COLORS.visits,
-                          backgroundColor: COLORS.visits, borderWidth: 2, pointRadius: 2, tension: 0.25, yAxisID: "y2", order: 1 },
-                    ],
-                },
-                options: {
-                    maintainAspectRatio: false,
-                    plugins: { legend: { position: "bottom" }, tooltip: { callbacks: { label: (ctx) =>
-                        ctx.dataset.label + ": " + (ctx.dataset.yAxisID === "y2" ? whole.format(ctx.parsed.y) : money.format(ctx.parsed.y)) } } },
-                    scales: {
-                        x: { stacked: true },
-                        y: { stacked: true, ticks: { callback: moneyTick }, title: { display: true, text: "Tržby" } },
-                        y2: { position: "right", grid: { drawOnChartArea: false }, beginAtZero: true,
-                              title: { display: true, text: "Návštěvy" } },
-                    },
-                },
+                type: "bar", plugins: [stackValues], data: { labels, datasets },
+                options: moneyChartOptions(withVisits ? { y2: { position: "right", grid: { drawOnChartArea: false }, beginAtZero: true,
+                                                                title: { display: true, text: "Návštěvy" } } } : {}),
             }));
         }
         if (this.refs.trend.el && d.segment_trend) {

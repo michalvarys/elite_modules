@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="elite_finance.Chart">
+        <div class="efd-chart" t-att-style="'height:' + (props.height || 300) + 'px'"><canvas t-ref="canvas"/></div>
+    </t>
+
+    <t t-name="elite_finance.SalesPanels">
+        <section class="efd-panel">
+            <h5>Co se prodává v pokladně</h5>
+            <t t-set="top" t-value="props.finance.sales_products"/>
+            <table class="table table-sm efd-top" t-att-class="{ 'efd-static': !props.finance.can_open_sales }">
+                <tbody>
+                    <tr t-foreach="top" t-as="row" t-key="row.id" t-on-click="() => this.openProduct(row)">
+                        <td class="efd-top-name">
+                            <div t-esc="row.name"/>
+                            <div class="efd-bar"><span t-att-style="'width:' + sharePct(row.amount, top[0].amount) + '%;background:#0d9488'"/></div>
+                        </td>
+                        <td class="text-end text-muted text-nowrap"><t t-esc="number(row.quantity)"/>×</td>
+                        <td class="text-end fw-bold text-nowrap" t-esc="money(row.amount)"/>
+                    </tr>
+                    <tr t-if="!top.length"><td class="text-muted">V tomto období se v pokladně nic neprodalo.</td></tr>
+                </tbody>
+            </table>
+        </section>
+        <div class="efd-column">
+            <section class="efd-panel">
+                <h5>Prodej podle skupin zboží</h5>
+                <FinanceChart t-if="charts.categories" config="charts.categories" height="220"/>
+                <div t-else="" class="efd-empty text-muted">V tomto období nic.</div>
+            </section>
+            <section class="efd-panel">
+                <h5>Jak se v pokladně platí</h5>
+                <FinanceChart t-if="charts.payments" config="charts.payments" height="200"/>
+                <div t-else="" class="efd-empty text-muted">V tomto období žádné platby.</div>
+            </section>
+        </div>
+    </t>
+
+    <t t-name="elite_finance.ExpensePanels">
+        <section class="efd-panel">
+            <h5>Výdaje podle kategorií</h5>
+            <FinanceChart t-if="chart" config="chart" height="240"/>
+            <div t-else="" class="efd-empty text-muted">
+                V tomto období není zapsaný žádný výdaj.
+                <button type="button" class="btn btn-link p-0" t-on-click="() => this.actions.newExpense()">Zapsat výdaj</button>
+            </div>
+        </section>
+        <section class="efd-panel">
+            <h5>Největší výdaje</h5>
+            <t t-set="top" t-value="props.finance.top_expenses"/>
+            <table class="table table-sm efd-top">
+                <tbody>
+                    <tr t-foreach="top" t-as="row" t-key="row.id" t-on-click="() => this.actions.openExpense(row)">
+                        <td class="efd-top-name">
+                            <div t-esc="row.name"/>
+                            <div class="small text-muted"><t t-esc="row.category"/> · <t t-esc="periodLabel({ from: row.date, to: row.date })"/></div>
+                            <div class="efd-bar"><span t-att-style="'width:' + sharePct(row.amount, top[0].amount) + '%;background:' + row.color"/></div>
+                        </td>
+                        <td class="text-end fw-bold text-nowrap" t-esc="money(row.amount)"/>
+                    </tr>
+                    <tr t-if="!top.length"><td class="text-muted">V tomto období nic.</td></tr>
+                </tbody>
+            </table>
+        </section>
+    </t>
+</templates>

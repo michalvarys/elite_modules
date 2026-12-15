@@ -1,0 +1,4 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_finance_unit,elite.finance.unit,model_elite_finance_unit,group_expense,1,1,0,0
+access_finance_expense,elite.finance.expense,model_elite_finance_expense,group_expense,1,1,1,1
+access_finance_expense_category,elite.finance.expense.category,model_elite_finance_expense_category,group_expense,1,1,1,1

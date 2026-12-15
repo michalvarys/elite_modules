@@ -5,6 +5,11 @@
           <div class="o_content egd-body">
             <div class="egd-toolbar">
                 <h3 class="egd-title">Přehled herny</h3>
+                <div t-if="state.data" class="btn-group" role="group" aria-label="Co zobrazit">
+                    <button t-foreach="modes" t-as="m" t-key="m.key" type="button" class="btn btn-sm"
+                            t-att-class="state.mode === m.key ? 'btn-dark' : 'btn-outline-secondary'"
+                            t-on-click="() => this.setMode(m.key)" t-esc="m.label"/>
+                </div>
                 <div class="btn-group egd-presets" role="group" aria-label="Období">
                     <button t-foreach="presetList" t-as="p" t-key="p.key" type="button" class="btn btn-sm"
                             t-att-class="state.preset === p.key ? 'btn-primary' : 'btn-light'"
@@ -17,6 +22,10 @@
                     <input type="date" class="form-control form-control-sm" t-att-value="state.to"
                            t-on-change="(ev) => this.onDateChange('to', ev)" aria-label="Do"/>
                 </div>
+                <button t-if="state.data and seesExpenses" type="button" class="btn btn-sm btn-primary ms-auto"
+                        t-on-click="() => this.finance.newExpense()">
+                    <i class="fa fa-plus me-1"/>Zapsat výdaj
+                </button>
             </div>
 
             <t t-if="state.data">
@@ -32,28 +41,43 @@
                     Historie z ggLeapu se ještě stahuje, starší čísla se během několika běhů synchronizace doplní.
                 </div>
 
-                <p class="egd-headline" t-esc="headline"/>
+                <div t-if="!d.finance.till_ids.length" class="alert alert-warning py-2" role="alert">
+                    Přehled neví, z které pokladny má číst tržby. Nastavte firmu v Konfigurace → Pokladny a příjmy.
+                </div>
 
+                <div class="egd-headline">
+                    <div t-if="moneyHeadline" t-esc="moneyHeadline"/>
+                    <div t-if="playHeadline" t-esc="playHeadline"/>
+                </div>
+                <p t-if="salesNote" class="egd-explain" t-esc="salesNote"/>
+
+                <t t-foreach="cardGroups" t-as="group" t-key="group.key">
+                <h5 class="egd-group" t-att-class="'egd-group-' + group.key" t-esc="group.title"/>
                 <div class="egd-cards">
-                    <button t-foreach="cards" t-as="c" t-key="c.key" type="button" class="egd-card" t-on-click="c.open"
+                    <button t-foreach="group.cards" t-as="c" t-key="c.key" type="button" class="egd-card" t-on-click="c.open"
                             title="Otevřít detail">
                         <div class="egd-card-label" t-esc="c.label"/>
-                        <div class="egd-card-value" t-esc="c.value"/>
+                        <div class="egd-card-value" t-att-class="c.cls" t-esc="c.value"/>
                         <div class="egd-card-hint text-muted" t-esc="c.hint"/>
-                        <t t-set="dl" t-value="delta(c.key, c.plain)"/>
+                        <t t-set="dl" t-value="delta(c.key, c.plain, c.costly)"/>
                         <div class="egd-card-delta" t-att-class="dl.cls">
                             <t t-esc="dl.text"/><span t-if="dl.text" class="text-muted"> oproti srovnání</span>
                         </div>
                     </button>
                 </div>
+                </t>
 
                 <div class="egd-grid">
                     <section class="egd-panel egd-wide">
-                        <h5>Tržby a návštěvy v čase</h5>
-                        <p class="egd-explain">Sloupce jsou tržby (rozdělené na hraní a občerstvení), čára je počet návštěv.</p>
+                        <h5 t-esc="timeChart[0]"/>
+                        <p class="egd-explain"><t t-esc="timeChart[1]"/> Krátká čísla nad sloupci jsou v tisících Kč.</p>
                         <div class="egd-chart"><canvas t-ref="daily"/></div>
                     </section>
 
+                    <ExpensePanels t-if="showExpenses" finance="d.finance" period="d.period" reload="reload"/>
+                    <SalesPanels t-if="showSales" finance="d.finance" period="d.period" reload="reload"/>
+
+                    <t t-if="showPlay">
                     <section class="egd-panel egd-wide">
                         <h5>Kdo k nám chodí a kdo odchází</h5>
                         <p class="egd-explain">
@@ -167,7 +191,7 @@
                     </section>
 
                     <section class="egd-panel">
-                        <h5>Co se prodává</h5>
+                        <h5>Co se prodává v ggLeapu</h5>
                         <t t-set="maxAmount" t-value="d.top_products.length ? d.top_products[0].amount : 0"/>
                         <table class="table table-sm egd-top">
                             <tbody>
@@ -204,7 +228,7 @@
                     </section>
 
                     <section class="egd-panel">
-                        <h5>Jak platí</h5>
+                        <h5>Jak se platí v ggLeapu</h5>
                         <div t-if="d.payment_methods.length" class="egd-chart egd-chart-sm"><canvas t-ref="payments"/></div>
                         <div t-else="" class="egd-empty text-muted">V tomto období žádné platby.</div>
                         <p class="egd-explain mt-2" t-if="d.kpi.discount">
@@ -218,6 +242,7 @@
                         <div t-if="d.machines.length" class="egd-chart" t-att-style="'height:' + machinesHeight + 'px'"><canvas t-ref="machines"/></div>
                         <div t-else="" class="egd-empty text-muted">V tomto období žádné návštěvy.</div>
                     </section>
+                    </t>
                 </div>
             </t>
             <div t-else="" class="p-4 text-muted">Načítám…</div>

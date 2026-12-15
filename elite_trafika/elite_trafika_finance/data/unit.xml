@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+        <record id="unit_trafika" model="elite.finance.unit">
+            <field name="name">Elite Trafika</field>
+            <field name="reader_group_id" ref="group_trafika_finance"/>
+        </record>
+    </data>
+    <!-- Only fills an empty company, so it can run on every update. -->
+    <function model="elite.finance.unit" name="_link_company">
+        <value>elite_trafika_finance.unit_trafika</value>
+        <value>Elite Trafika</value>
+    </function>
+</odoo>

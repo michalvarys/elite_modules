@@ -17,6 +17,9 @@ docker compose exec odoo odoo -d NAZEV_DATABAZE -u elite_arena_ggleap --stop-aft
 docker compose restart odoo
 ```
 
+Od verze 18.0.1.4.0 Herna potřebuje modul `elite_finance` (složka `elite_common`, musí být v `addons_path`)
+a s ním `point_of_sale`. Příkaz výše je nainstaluje sám.
+
 Když něco selže, vraťte kód na předchozí commit (`git checkout <commit>`) a restartujte. Starý kód
 s aktualizovanou databází funguje, nový kód s neaktualizovanou databází ne.
 
@@ -36,6 +39,7 @@ Přístup řídí skupiny v kategorii **Herna (ggLeap)**:
 
 - **Data a přehled** vidí všechno, ale nic nemění.
 - **Přidělovat passy** navíc přidává hráčům herní passy do účtu v ggLeapu.
+- **Výdaje** navíc vidí a zapisuje výdaje a vidí, kolik po nich zbývá.
 - **Správce** navíc nastavuje propojení, spouští synchronizaci a opravuje druh produktu.
 
 ## Limity a běh
@@ -175,20 +179,26 @@ Souhlas s marketingem ggLeap neposílá. Odhlášení řeší Odoo e‑mailing p
 Data počítá `elite.arena.ggleap.dashboard.get_data(od, do, srovnání_od, srovnání_do)`.
 Dny se počítají v časovém pásmu uživatele, výchozí je Europe/Prague.
 
-- **Věta nahoře** shrne období: kolik návštěv, od kolika hráčů, kolik utratili a srovnání s minulým obdobím.
-- **Tržby jsou jen z pokladny ggLeapu.** Občerstvení se v herně markuje jinde: ggLeap má od dubna do října 3 prodeje jídla a jeho finanční report za říjen ukazuje 0 Kč za „snacks“. Když je občerstvení pod 1 % tržeb, věta nahoře na to upozorní.
-- **Karty:**
-  - tržby,
-  - návštěvy,
-  - různí hráči,
-  - noví hráči,
-  - noví, kteří se vrátili do 30 dní,
-  - odehrané hodiny,
-  - rozdané hodiny zdarma,
-  - rezervace.
+**Dva zdroje, které se nikdy nesčítají:**
 
-  Každá karta ukazuje změnu oproti srovnávanému období. Kliknutí otevře záznamy.
-- **Tržby a návštěvy v čase:** sloupce jsou tržby podle druhu, čára je počet návštěv. Delší období se zobrazí po měsících.
+- **Peníze:** tržby jsou všechno, co se namarkovalo v pokladně (PoS), včetně herních hodin. Výdaje se zapisují ručně. *Zbývá* = tržby − výdaje, obojí včetně DPH.
+- **Hraní:** návštěvy, hráči, hodiny a hodnota hraní jsou z ggLeapu. Hodnota hraní není tržba. Hráč si může hodiny koupit dnes a odehrát jindy, takže s pokladnou nesedí a do *Zbývá* nevstupuje.
+
+**Přepínač nahoře:**
+
+| Volba | Graf | Panely |
+|---|---|---|
+| Vše | tržby, hodnota hraní a výdaje jako samostatné sloupce, čára návštěv | všechny |
+| Jen hraní (ggLeap) | hodnota hraní a čára návštěv | hráči, hry, návštěvy, prodeje v ggLeapu |
+| Jen prodej (PoS) | tržby z pokladny | co se prodává, skupiny zboží, způsoby platby |
+| Příjmy a výdaje | tržby, výdaje podle kategorií a čára *Zbývá* | výdaje podle kategorií, největší výdaje |
+
+- **Výdaje** vidí jen skupina *Výdaje* (a Správce). Ostatním se sloupce, karty i volba *Příjmy a výdaje* neukážou.
+- **Zapsat výdaj** vpravo nahoře otevře nový výdaj, přehled se po uložení přepočítá. Pravidla výdajů jsou v [README modulu elite_finance](../../elite_common/elite_finance/README.md).
+- **Která pokladna se čte:** Konfigurace → Pokladny a příjmy. Při instalaci se vybere firma *Elite Arena* a všechny její pokladny.
+- **Věty nahoře** shrnou zvlášť peníze a zvlášť hraní, se srovnáním s minulým obdobím. Když období začíná dřív než první prodej v pokladně, přehled na to upozorní.
+- **Karty** jsou ve dvou skupinách, *Peníze* a *Hraní*. Každá ukazuje změnu oproti srovnávanému období a kliknutí otevře záznamy.
+- **Čísla nad sloupci:** krátká jsou v tisících Kč. Období delší než 62 dní se zobrazí po měsících.
 - **Kdo k nám chodí a kdo odchází:** počty ve skupinách ke dnešku. Kliknutí otevře seznam hráčů.
 - **Jak se mění počet hráčů:** počty ve skupinách ke konci každého týdne, nebo přepínačem ke konci každého měsíce (u běžícího měsíce stav ke dnešku, popisek „zatím“).
   - Nezávisí na zvoleném období. Počítá se zpětně ze stažených návštěv se stejnými hranicemi dní jako skupiny. Poslední bod proto odpovídá dnešním skupinám, rozdíl je jen pár hráčů, protože skupiny navíc berou `LastSeen` z detailu hráče.
@@ -202,7 +212,7 @@ Dny se počítají v časovém pásmu uživatele, výchozí je Europe/Prague.
   - Čára *Přišel jen jednou* je skrytá, jen roste a přebila by ostatní. Zapne se kliknutím v legendě.
 - **Kdy se chodí:** mapa den × hodina příchodu.
 - **Co se u nás hraje:** viz [Hry](#hry).
-- **Další panely:** co se prodává, nejlepší hráči období, jak platí (hotově, kartou, z kreditu) a vytížení počítačů.
+- **Další panely z ggLeapu:** co se prodává, nejlepší hráči období, jak platí (hotově, kartou, z kreditu) a vytížení počítačů.
 
 ## Menu
 
@@ -211,8 +221,9 @@ Dny se počítají v časovém pásmu uživatele, výchozí je Europe/Prague.
 - **Herní sezení**
 - **Hry:** Co se hraje, Spuštění her
 - **Tržby:** Tržby podle položek, Prodeje
+- **Výdaje**
 - **Rezervace**
-- **Konfigurace:** Nastavení, Stav synchronizace, Produkty, Počítače
+- **Konfigurace:** Nastavení, Stav synchronizace, Produkty, Počítače, Kategorie výdajů, Pokladny a příjmy
 
 ## Testy
 
