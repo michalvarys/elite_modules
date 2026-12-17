@@ -13,6 +13,19 @@ class TestBalance(TransactionCase):
         self.assertEqual(day_hours([(8, 12), (14, 18)]), 8)
         self.assertEqual(day_hours([(8, 16), (9, 15)]), 8)
 
+    def test_night_shift_counts_past_midnight(self):
+        """Request 16. 12.: a night 19:30–7:30 is 12 h, not the 4.5 h until midnight."""
+        t = self.env["elite.vet.shift.type"].create({"name": "T Noc", "time_from": 19.5, "time_to": 7.5})
+        member = self.env["elite.vet.doctor"].create({"name": "Sestra Noc", "weekly_hours": 40})
+        shifts = self.env["elite.vet.shift"].create([
+            {"date": day, "doctor_id": member.id, "type_id": t.id}
+            for day in ("2026-11-02", "2026-11-03", "2026-11-07", "2026-11-30")])
+        b = month_balance(member, shifts, self.env["elite.vet.staff.request"],
+                          date(2026, 11, 1), date(2026, 11, 30))[member.id]
+        self.assertEqual(b["shift_hours"], 48, "also the night that ends in the next month")
+        self.assertEqual(b["weekend_hours"], 12)
+        self.assertEqual((b["full_day"], b["morning"], b["afternoon"], b["weekend"]), (0, 0, 3, 1))
+
     def test_november_2026_has_20_working_days(self):
         # 17. 11. 2026 is a Tuesday holiday.
         self.assertEqual(len(working_days(date(2026, 11, 1), date(2026, 11, 30))), 20)

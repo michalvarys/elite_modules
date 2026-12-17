@@ -276,7 +276,7 @@ The table under the plan, one row per person:
 | **Saldo** (Balance) | Worked − fund. Plus is in green, minus in red. |
 
 NV, PN and Š do not count towards hours worked (Š since 16 Nov). Duties entered manually in **Rozpis lékařů** (Doctors' roster)
-are counted too. A night shift counts up to midnight.
+are counted too. A night shift counts whole (19:30–7:30 = 12 h) on the day it starts.
 
 ## 10. Přehled po lidech (Overview by person)
 

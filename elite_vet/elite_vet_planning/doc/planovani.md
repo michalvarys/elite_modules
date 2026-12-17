@@ -258,7 +258,7 @@ Tabulka pod plánem, jeden řádek na člověka:
 | **Saldo** | Odpracováno − fond. Plus je zeleně, minus červeně. |
 
 NV, PN a Š se do odpracovaných hodin nepočítají (Š od 16. 11.). Započítávají se i služby zadané ručně v Rozpisu
-lékařů. Noční směna se počítá do půlnoci.
+lékařů. Noční směna se počítá celá (19:30–7:30 = 12 h) ke dni, kdy začíná.
 
 ## 10. Přehled po lidech
 

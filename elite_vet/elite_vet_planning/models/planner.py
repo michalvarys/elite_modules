@@ -48,11 +48,19 @@ def day_hours(spans):
     return total
 
 
+def worked_span(h_from, h_to):
+    """(from, to) of a shift for counting worked hours: a night shift (19:30–7:30) runs past
+    midnight to (19.5, 31.5) = 12 h. Unlike roster_hours, which cuts it at midnight because a
+    service of the reservation calendar lives on one day."""
+    return h_from, h_to + 24.0 if h_to <= h_from else h_to
+
+
 def month_balance(members, shifts, requests, first, last, assignments=()):
     """{member id: balance row} for the month.
 
     fond        = working days (Mon–Fri without holidays) × weekly hours / 5
     worked      = shift hours (overlaps on a day counted once) + D / L on working days × daily fond
+    A night shift counts whole (also its hours after midnight) on the day it starts.
     morning / afternoon / full_day = weekday counts (full day = 12 h and more), weekend = Sat + Sun
     NV, PN and Š add nothing; saldo = worked − fond. `assignments`: manual services of Rozpis lékařů
     (without a shift) count like shifts.
@@ -61,7 +69,7 @@ def month_balance(members, shifts, requests, first, last, assignments=()):
     spans = defaultdict(list)
     for shift in shifts:
         if shift.doctor_id and not shift.type_id.is_note:
-            spans[(shift.doctor_id.id, shift.date)].append(roster_hours(shift.hour_from, shift.hour_to))
+            spans[(shift.doctor_id.id, shift.date)].append(worked_span(shift.hour_from, shift.hour_to))
     for a in assignments:   # services entered straight in Rozpis lékařů (no shift)
         spans[(a.doctor_id.id, a.date)].append((a.hour_from, a.hour_to))
     absences = defaultdict(list)
@@ -81,7 +89,7 @@ def month_balance(members, shifts, requests, first, last, assignments=()):
             if day.weekday() >= 5:
                 row["weekend"] += 1
                 row["weekend_hours"] += hours
-            elif hours >= 12:
+            elif day_hours([(f, min(t, 24.0)) for f, t in day_spans]) >= 12:   # a 12 h night is no full day
                 row["full_day"] += 1
             elif min(f for f, _t in day_spans) < 12:
                 row["morning"] += 1
@@ -198,7 +206,8 @@ class Planner(models.AbstractModel):
             if weekday and len(items) > 1 and hours >= 12:
                 places = list(dict.fromkeys(row_short(slots[v["slot_id"]].row_id.name) if v["slot_id"] in slots
                                             else v["room"] or "" for v in items))
-                cells.append({"label": "C · %sh" % ("%g" % hours).replace(".", ","), "sub": " + ".join(p for p in places if p),
+                worked = day_hours([worked_span(v["hour_from"], v["hour_to"]) for v in items])
+                cells.append({"label": "C · %sh" % ("%g" % worked).replace(".", ","), "sub": " + ".join(p for p in places if p),
                               "kind": "full"})
             else:
                 for v in items:
