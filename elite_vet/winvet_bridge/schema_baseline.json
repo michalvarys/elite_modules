@@ -7,7 +7,7 @@
    "type": 8192
   }
  },
- "hash": "8328a736a9f682cc",
+ "hash": "fd67389df539c115",
  "procedures": {
   "CLEAR_ST": "79f9e6d8ee351bda",
   "CLEAR_ST_DATUM": "818cea5c35a699f3",
@@ -36,7 +36,7 @@
   "GET_DOSTUPNE_VJCHAR": "a5688cfbb6898861",
   "GET_DPH_TO_DATE": "8a263e75d686ced3",
   "GET_DPSK_CENOVKA": "ea6aa6726c523592",
-  "GET_LABOKLIN_SERVICES": "c9f916e7bc865fed",
+  "GET_LABOKLIN_SERVICES": "c6463d4b4de1cc95",
   "GET_NAVRH_ZALOH": "01b77f6b6c1a5181",
   "GET_NEW_NUL_UZAV_PRIJEMKA": "4d5f6b2688aa519b",
   "GET_OCHRANNA_LHUTA": "4c134ab0911b957b",
@@ -12614,6 +12614,91 @@
    "unique": {},
    "view": false
   },
+  "EFAKTURA": {
+   "columns": {
+    "CAS": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "TIME"
+    },
+    "DATUM": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "DATE"
+    },
+    "FORMAT": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "INTEGER"
+    },
+    "ID_DOKLAD": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "INTEGER"
+    },
+    "ID_EFAKTURA": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "INTEGER"
+    },
+    "XML": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "BLOB SUB_TYPE 0"
+    }
+   },
+   "fks": {},
+   "format": 1,
+   "indexes": {
+    "EFAKTURA_IDX1": {
+     "fields": [
+      "ID_EFAKTURA"
+     ],
+     "inactive": false,
+     "unique": false
+    },
+    "EFAKTURA_IDX2": {
+     "fields": [
+      "ID_DOKLAD"
+     ],
+     "inactive": false,
+     "unique": false
+    },
+    "EFAKTURA_IDX3": {
+     "fields": [
+      "DATUM"
+     ],
+     "inactive": false,
+     "unique": false
+    },
+    "PK_EFAKTURA": {
+     "fields": [
+      "ID_EFAKTURA"
+     ],
+     "inactive": false,
+     "unique": true
+    }
+   },
+   "pk": [
+    "ID_EFAKTURA"
+   ],
+   "triggers": {
+    "TRG_EFAKTURA_BI0": {
+     "inactive": false,
+     "journal": false,
+     "source": "414d28a4170de64d",
+     "type": 1
+    }
+   },
+   "unique": {},
+   "view": false
+  },
   "EKTOPARAZITIKA": {
    "columns": {
     "AKTIVNI": {
@@ -15983,6 +16068,12 @@
      "default": null,
      "not_null": false,
      "type": "VARCHAR(51)"
+    },
+    "PARAMETRY": {
+     "computed": null,
+     "default": null,
+     "not_null": false,
+     "type": "BLOB SUB_TYPE 1"
     },
     "PORADI": {
      "computed": null,
@@ -19400,6 +19491,12 @@
      "not_null": true,
      "type": "INTEGER"
     },
+    "ID_MERNA_JEDNOTKA_UNECE": {
+     "computed": null,
+     "default": null,
+     "not_null": false,
+     "type": "INTEGER"
+    },
     "MERNA_JEDNOTKA": {
      "computed": null,
      "default": null,
@@ -19448,6 +19545,58 @@
      "type": 1
     }
    },
+   "unique": {},
+   "view": false
+  },
+  "MERNA_JEDNOTKA_UNECE": {
+   "columns": {
+    "ID_MERNA_JEDNOTKA_UNECE": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "INTEGER"
+    },
+    "MERNA_JEDNOTKA_NAZEV": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "VARCHAR(50)"
+    },
+    "MERNA_JEDNOTKA_UNECE": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "VARCHAR(10)"
+    },
+    "MERNA_JEDNOTKA_ZKRATKA": {
+     "computed": null,
+     "default": null,
+     "not_null": false,
+     "type": "VARCHAR(10)"
+    }
+   },
+   "fks": {},
+   "format": 1,
+   "indexes": {
+    "MERNA_JEDNOTKA_UNECE_IDX1": {
+     "fields": [
+      "ID_MERNA_JEDNOTKA_UNECE"
+     ],
+     "inactive": false,
+     "unique": false
+    },
+    "PK_MERNA_JEDNOTKA_UNECE": {
+     "fields": [
+      "ID_MERNA_JEDNOTKA_UNECE"
+     ],
+     "inactive": false,
+     "unique": true
+    }
+   },
+   "pk": [
+    "ID_MERNA_JEDNOTKA_UNECE"
+   ],
+   "triggers": {},
    "unique": {},
    "view": false
   },
@@ -21501,11 +21650,35 @@
      "not_null": true,
      "type": "VARCHAR(50)"
     },
+    "PARAMETRY": {
+     "computed": null,
+     "default": null,
+     "not_null": false,
+     "type": "BLOB SUB_TYPE 1"
+    },
     "PORADI": {
      "computed": null,
      "default": null,
-     "not_null": true,
+     "not_null": false,
      "type": "INTEGER"
+    },
+    "PRACOVNI_DOBA_DO": {
+     "computed": null,
+     "default": null,
+     "not_null": false,
+     "type": "TIME"
+    },
+    "PRACOVNI_DOBA_OD": {
+     "computed": null,
+     "default": null,
+     "not_null": false,
+     "type": "TIME"
+    },
+    "ZOBRAZIT": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "CHAR(1)"
     }
    },
    "fks": {},
@@ -29714,6 +29887,12 @@
   },
   "SABLONA_VYKONU": {
    "columns": {
+    "AKTIVNI": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "CHAR(1)"
+    },
     "BARVA": {
      "computed": null,
      "default": null,
@@ -36052,6 +36231,12 @@
   },
   "VIEW_SABLONA_VYKONU_LOOKUP": {
    "columns": {
+    "AKTIVNI": {
+     "computed": null,
+     "default": null,
+     "not_null": true,
+     "type": "CHAR(1)"
+    },
     "BARVA": {
      "computed": null,
      "default": null,
@@ -40100,7 +40285,7 @@
    "view": false
   }
  },
- "taken": "2026-11-02 16:23:57",
+ "taken": "2026-12-19 10:17:23",
  "views": {
   "APPLYTABLE": "f1b4e7757c6479bb",
   "PREHLED_1": "011f5d5b9570da7b",
@@ -40124,7 +40309,7 @@
   "VIEW_PREDANI_PENEZ_DOKLAD": "819d174e5dd5a48d",
   "VIEW_PREDANI_PENEZ_SUM": "f49249bb7fd11446",
   "VIEW_PREDANI_PENEZ_SUM_1": "1dca2ed77733779f",
-  "VIEW_SABLONA_VYKONU_LOOKUP": "5e0bb2d4ace72a5d",
+  "VIEW_SABLONA_VYKONU_LOOKUP": "4607deed87c0e0c8",
   "VIEW_VARIANTA": "87e7243ce32d8f28",
   "VIEW_VARIANTA_DOSTUPNE": "6cf364194bc5bd41",
   "VIEW_VARIANTA_LOOKUP": "a6497598c0a79d4f",
@@ -40132,5 +40317,5 @@
   "VIEW_VARIATNA_SKLAD_STAV_SUM": "07b218b47b74967d",
   "VIEW_ZADANKA": "29e8b0c3db0ce5e7"
  },
- "winvet_version": "2603"
+ "winvet_version": "2605"
 }
