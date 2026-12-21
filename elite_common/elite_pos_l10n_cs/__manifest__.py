@@ -1,6 +1,6 @@
 {
     "name": "Elite - čeština pokladny",
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Localization",
     "summary": "Kompletní český překlad pokladny a všech jejích modulů, společný pro Arenu, Trafiku a Vet.",
     "description": """

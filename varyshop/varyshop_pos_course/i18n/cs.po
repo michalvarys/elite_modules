@@ -1,0 +1,100 @@
+# Czech translation of varyshop_pos_course
+# This file contains the translation of the following modules:
+# 	* varyshop_pos_course
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-21 10:00+0000\n"
+"PO-Revision-Date: 2026-12-21 10:00+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Language: cs\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. module: varyshop_pos_course
+#: model:ir.model.fields,field_description:varyshop_pos_course.field_pos_config__varyshop_courses
+#: model:ir.model.fields,field_description:varyshop_pos_course.field_res_config_settings__pos_varyshop_courses
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_course.res_config_settings_view_form
+msgid "Courses"
+msgstr "Chody"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: model:ir.model.fields,field_description:varyshop_pos_course.field_pos_order_line__course
+#: code:addons/varyshop_pos_course/static/src/app/course.xml:0
+msgid "Course"
+msgstr "Chod"
+
+#. module: varyshop_pos_course
+#: model:ir.model.fields,help:varyshop_pos_course.field_pos_order_line__course
+msgid "Course of the meal the item belongs to (1, 2, 3…)."
+msgstr "Chod jídla, do kterého položka patří (1, 2, 3…)."
+
+#. module: varyshop_pos_course
+#: model:ir.model.fields,help:varyshop_pos_course.field_pos_config__varyshop_courses
+#: model:ir.model.fields,help:varyshop_pos_course.field_res_config_settings__pos_varyshop_courses
+msgid "Waiters put items into courses (Course 1, 2, 3…); kitchen tickets group them by course."
+msgstr "Obsluha řadí položky do chodů (Chod 1, 2, 3…); kuchyňské bony je seskupí podle chodů."
+
+#. module: varyshop_pos_course
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_course.res_config_settings_view_form
+msgid "Waiters put items into courses (Course 1, 2, 3…) with a button on the till; kitchen tickets show them under course headers."
+msgstr "Obsluha řadí položky do chodů (Chod 1, 2, 3…) tlačítkem na pokladně; kuchyňské bony je ukážou pod nadpisy chodů."
+
+#. module: varyshop_pos_course
+#: model_terms:ir.ui.view,arch_db:varyshop_pos_course.res_config_settings_view_form
+msgid "Reload the POS on the devices after a change."
+msgstr "Po změně obnovte pokladnu na zařízeních."
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "Course %s"
+msgstr "Chod %s"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "Course %s (new)"
+msgstr "Chod %s (nový)"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "Course for next items"
+msgstr "Chod pro další položky"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "Course for %s"
+msgstr "Chod pro %s"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "Detailed Receipt"
+msgstr "Podrobný bon"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "General Message"
+msgstr "Obecná zpráva"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "Printing failed"
+msgstr "Tisk se nezdařil"
+
+#. module: varyshop_pos_course
+#. odoo-javascript
+#: code:addons/varyshop_pos_course/static/src/app/course.js:0
+msgid "Failed in printing %s changes of the order"
+msgstr "Nepodařilo se vytisknout změny objednávky: %s"

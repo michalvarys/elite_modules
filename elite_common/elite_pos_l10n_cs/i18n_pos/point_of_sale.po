@@ -7458,7 +7458,7 @@ msgstr "CELKEM"
 #. odoo-javascript
 #: code:addons/point_of_sale/static/src/app/store/order_change_receipt_template.xml:0
 msgid "Table"
-msgstr "Tabulka"
+msgstr "Stůl"
 
 #. module: point_of_sale
 #. odoo-javascript

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!-- "Course N" button next to the internal note button, always on the main bar -->
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='!props.showRemainingButtons || (ui.isSmall and props.showRemainingButtons)']/OrderlineNoteButton" position="after">
+            <button t-if="pos.config.varyshop_courses and currentOrder"
+                    class="o_varyshop_course_button"
+                    t-att-class="buttonClass"
+                    t-on-click="() => this.clickCourse()">
+                <i class="fa fa-cutlery me-1" role="img"/>
+                Course <t t-esc="currentOrder.currentCourse"/>
+            </button>
+        </xpath>
+    </t>
+
+    <!-- Course of each line in the order panel -->
+    <t t-inherit="point_of_sale.OrderSummary" t-inherit-mode="extension">
+        <xpath expr="//t[@t-set-slot='product-name']" position="inside">
+            <span t-if="currentOrder.usesCourses and !line.combo_parent_id"
+                  class="o_varyshop_course_badge badge rounded-pill ms-2"
+                  t-att-class="line.isSentToPreparation ? 'text-bg-secondary' : 'text-bg-warning'"
+                  t-on-click.stop="() => this.clickLineCourse(line)">
+                Course <t t-esc="line.course || 1"/>
+            </span>
+        </xpath>
+    </t>
+</templates>
