@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!--
+        Restaurant till button bar: the bill takes the customer's place on the main bar, the customer
+        moves to the Actions dialog, and the kitchen note button is called just "Note".
+    -->
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//SelectPartnerButton[@t-if='!props.showRemainingButtons']" position="attributes">
+            <attribute name="t-if">!props.showRemainingButtons and !pos.config.module_pos_restaurant</attribute>
+        </xpath>
+        <xpath expr="//SelectPartnerButton[@t-if]" position="after">
+            <button t-if="!props.showRemainingButtons and pos.config.module_pos_restaurant and pos.config.iface_printbill"
+                    class="o_elite_bill_button"
+                    t-att-class="buttonClass"
+                    t-att-disabled="!pos.get_order()?.get_orderlines()?.length"
+                    t-on-click="clickPrintBill">
+                <i class="fa fa-print me-1" role="img"/>Bill
+            </button>
+        </xpath>
+        <xpath expr="//t[@t-if='!props.showRemainingButtons || (ui.isSmall and props.showRemainingButtons)']/OrderlineNoteButton" position="attributes">
+            <attribute name="label">pos.config.module_pos_restaurant ? shortNoteLabel() : internalNoteLabel()</attribute>
+        </xpath>
+        <!-- Actions dialog: the customer first; the bill is on the main bar already -->
+        <xpath expr="//t[@t-if='props.showRemainingButtons']/div" position="inside">
+            <button t-if="pos.config.module_pos_restaurant"
+                    class="o_elite_partner_button order-first text-truncate"
+                    t-att-class="buttonClass"
+                    t-on-click="() => this.pos.selectPartner()">
+                <i class="fa fa-user me-1" role="img"/>
+                <t t-if="partner" t-esc="partner.name"/>
+                <t t-else="">Customer</t>
+            </button>
+        </xpath>
+        <xpath expr="//button[@t-on-click='clickPrintBill'][not(hasclass('o_elite_bill_button'))]" position="attributes">
+            <attribute name="t-if">!pos.config.module_pos_restaurant</attribute>
+        </xpath>
+    </t>
+
+    <!--
+        Table on the bill. The Varyshop image writes "Table" as a bare word, which the till translates
+        as "Tabulka" (the text editor's table wins over the restaurant's), and adds the guests in a
+        second line; official Odoo uses the tableName getter. Both become one label of our own; the
+        unions match the node of either image.
+    -->
+    <t t-inherit="point_of_sale.ReceiptHeader" t-inherit-mode="extension">
+        <xpath expr="//t[@t-if='props.data.table'] | //t[@t-if='tableName']" position="replace">
+            <t t-if="eliteTableLabel" t-esc="eliteTableLabel"/>
+        </xpath>
+        <xpath expr="." position="inside">
+            <t t-if="false" name="elite_table_placeholder"/>
+        </xpath>
+        <xpath expr="//t[@t-if='props.data.table and props.data.customer_count'] | //t[@name='elite_table_placeholder']" position="replace"/>
+    </t>
+</templates>

@@ -1,0 +1,27 @@
+# Czech translation of elite_restaurant_pos
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0\n"
+"Language: cs_CZ\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: \n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. module: elite_restaurant_pos
+#. odoo-javascript
+#: code:addons/elite_restaurant_pos/static/src/control_buttons.js:0
+msgid "Table %(number)s"
+msgstr "Stůl %(number)s"
+
+#. module: elite_restaurant_pos
+#. odoo-javascript
+#: code:addons/elite_restaurant_pos/static/src/control_buttons.js:0
+msgid "Table %(number)s, Guests: %(count)s"
+msgstr "Stůl %(number)s, hosté: %(count)s"
+
+#. module: elite_restaurant_pos
+#. odoo-javascript
+#: code:addons/elite_restaurant_pos/static/src/control_buttons.js:0
+msgid "Note"
+msgstr "Poznámka"

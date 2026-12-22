@@ -1,5 +1,6 @@
 """Builds i18n_pos/<module>.po: every term of the .pot of each POS module, with the Czech translation of
-Odoo where it has one and scripts/translations.json otherwise.
+Odoo where it has one and scripts/translations.json otherwise. scripts/overrides.json wins over both
+(Odoo's own Czech is wrong there, e.g. "Bill" as "Přijatá faktura").
 
 Run with a copy of the Odoo addons folder after an Odoo update (needs polib):
     python3 scripts/gen_po.py /path/to/addons
@@ -30,6 +31,8 @@ def pos_modules(addons):
 def main(addons):
     with open(os.path.join(HERE, "translations.json"), encoding="utf-8") as f:
         new = json.load(f)
+    with open(os.path.join(HERE, "overrides.json"), encoding="utf-8") as f:
+        overrides = json.load(f)
     modules = list(pos_modules(addons))
     odoo = {}
     for name in modules:
@@ -45,7 +48,7 @@ def main(addons):
         pot.metadata["Plural-Forms"] = "nplurals=4; plural=(n == 1 && n % 1 == 0) ? 0 : " \
                                        "(n >= 2 && n <= 4 && n % 1 == 0) ? 1: (n % 1 != 0 ) ? 2 : 3;"
         for entry in pot:
-            entry.msgstr = odoo.get(entry.msgid) or new.get(entry.msgid, "")
+            entry.msgstr = overrides.get(entry.msgid) or odoo.get(entry.msgid) or new.get(entry.msgid, "")
             if not entry.msgstr:
                 missing.add(entry.msgid)
         pot.save(os.path.join(OUT, name + ".po"))

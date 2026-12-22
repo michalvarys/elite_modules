@@ -52,7 +52,10 @@ export function ticketPayload(order, printer, title, lines, fullReceipt, diningM
         title,
         full: !!fullReceipt,
         diningModeUpdate: !!diningModeUpdate,
-        table: table ? String(table.table_number || table.name || "") : "",
+        // getName() carries the floor's table prefix when there is one (IMI 1, JACK 1)
+        table: table
+            ? String((typeof table.getName === "function" && table.getName()) || table.table_number || table.name || "")
+            : "",
         floor: table?.floor_id?.name || "",
         customerCount: order.customer_count || 0,
         config: order.config_id?.name || "",
@@ -61,12 +64,15 @@ export function ticketPayload(order, printer, title, lines, fullReceipt, diningM
         employee: order.employee_id?.name || order.user_id?.name || "",
         note: order.general_note || "",
         sentAt: new Date().toISOString(),
+        // Courses (module varyshop_pos_course): the app prints lines under COURSE headers.
+        courses: !!order.usesCourses,
         lines: (lines || []).map((l) => ({
             qty: l.quantity,
             name: l.basic_name || l.name || l.product_id?.name || "",
             combo: !!l.isCombo,
             note: l.note || "",
             attrs: names(l.attribute_value_ids),
+            course: l.course || 0,
         })),
     };
 }

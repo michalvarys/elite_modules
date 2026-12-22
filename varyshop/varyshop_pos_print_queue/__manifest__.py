@@ -6,7 +6,7 @@ Preparation printers of type "Varyshop POS (print queue)" are not printed by the
 the order (phone, tablet, another till). The ticket is stored on the server as a print job, and the
 Varyshop POS app on the till with the printer claims, prints and confirms it.
 """,
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.1",
     "category": "Sales/Point of Sale",
     "author": "Varyshop",
     "website": "https://www.varyshop.eu",
