@@ -1,14 +1,14 @@
 import { _t } from "@web/core/l10n/translation";
 import { ControlButtons } from "@point_of_sale/app/screens/product_screen/control_buttons/control_buttons";
 import { patch } from "@web/core/utils/patch";
-import { DiscountPresetPopup } from "./discount_popup";
+import { NumberPopup } from "@point_of_sale/app/utils/input_popups/number_popup";
 import { authorizeDiscount, discountLimitActive } from "./discount_limit";
 
 // replaces the popup of pos_discount: presets above the numpad, password above the free limit
 patch(ControlButtons.prototype, {
     async clickDiscount() {
         const config = this.pos.config;
-        this.dialog.add(DiscountPresetPopup, {
+        this.dialog.add(NumberPopup, {
             title: _t("Discount Percentage"),
             startingValue: config.discount_pc,
             presets: config.elite_discount_preset_values || [],

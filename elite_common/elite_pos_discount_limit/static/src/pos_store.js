@@ -3,7 +3,7 @@ import { patch } from "@web/core/utils/patch";
 import { authorizeDiscount, discountLimitActive, parseDiscount } from "./discount_limit";
 
 // line discount (% on the numpad): typed digit by digit, so the password is asked once, when the value
-// first exceeds the free limit; the unlocked line then accepts values up to the maximum
+// first exceeds the free limit; during that edit the line then accepts values up to the maximum
 patch(PosStore.prototype, {
     async setDiscountFromUI(line, val) {
         const config = this.config;
@@ -13,8 +13,10 @@ patch(PosStore.prototype, {
         this.eliteDiscountUnlocked ??= new Set();
         this.eliteDiscountBefore ??= new WeakMap();
         if (String(this.numberBuffer.get() ?? "").length <= 1 || !this.eliteDiscountBefore.has(line)) {
-            // first key of an edit: remember the discount to return to when it is refused
+            // first key of an edit: remember the discount to return to when it is refused; an unlock
+            // holds only for the edit it was given in, the next edit asks again
             this.eliteDiscountBefore.set(line, line.get_discount());
+            this.eliteDiscountUnlocked.delete(line.uuid);
         }
         const value = parseDiscount(val);
         const unlocked = this.eliteDiscountUnlocked.has(line.uuid) && value <= config.elite_discount_max;
