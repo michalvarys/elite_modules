@@ -239,14 +239,14 @@ msgstr "Belgické čerstvé domácí hranolky"
 #. odoo-javascript
 #: code:addons/pos_restaurant/static/src/app/control_buttons/control_buttons.xml:0
 msgid "Bill"
-msgstr "Účet"
+msgstr "Účtenka"
 
 #. module: pos_restaurant
 #. odoo-javascript
 #: code:addons/pos_restaurant/static/src/app/bill_screen/bill_screen.xml:0
 #: model:ir.model.fields,field_description:pos_restaurant.field_pos_config__iface_printbill
 msgid "Bill Printing"
-msgstr "Tisk účtu"
+msgstr "Tisk účtenky"
 
 #. module: pos_restaurant
 #. odoo-javascript

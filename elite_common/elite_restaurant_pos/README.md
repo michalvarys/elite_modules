@@ -59,3 +59,13 @@ svého seznamu a pořadí poznámek ostatních pokladen se nemění.
 
 `till` v `setup.xml` jsou další hodnoty nově zakládané pokladny (např. `product_order`); u už
 založené pokladny je modul nemění.
+
+## Tlačítka u číselníku a účet
+
+Na restaurační pokladně je u číselníku místo „Zákazník“ tlačítko **Účtenka** (tisk účtenky před zaplacením,
+když je v nastavení pokladny zapnutý tisk účtu). „Zákazník“ je první v nabídce **Akce** a tlačítko
+poznámky pro kuchyň se jmenuje krátce **Poznámka**.
+
+Účtenka píše v hlavičce „Stůl JACK 5, hosté: 4“. Ve Varyshop image dřív stálo „Tabulka“, protože slovo
+„Table“ překládá i textový editor Odoo a jeho překlad vyhrál. Úprava funguje ve Varyshop image
+i v oficiálním Odoo 18.
