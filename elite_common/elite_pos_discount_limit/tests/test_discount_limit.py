@@ -58,3 +58,9 @@ class TestDiscountLimit(TransactionCase):
             {"pos_config_id": self.config.id, "pos_elite_discount_password_clear": True})
         settings.execute()
         self.assertFalse(self.config.elite_discount_password_hash)
+
+    def test_post_init_hook_fills_existing_tills(self):
+        from odoo.addons.elite_pos_discount_limit import post_init_hook
+        self.config.elite_discount_preset_ids = False
+        post_init_hook(self.env)
+        self.assertEqual(self.config.elite_discount_preset_values, [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 70.0])

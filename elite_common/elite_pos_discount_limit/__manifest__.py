@@ -23,6 +23,7 @@ See README.md.
             "elite_pos_discount_limit/static/src/**/*",
         ],
     },
+    "post_init_hook": "post_init_hook",
     "installable": True,
     "application": False,
 }
