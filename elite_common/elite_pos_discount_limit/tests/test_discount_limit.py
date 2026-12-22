@@ -64,3 +64,8 @@ class TestDiscountLimit(TransactionCase):
         self.config.elite_discount_preset_ids = False
         post_init_hook(self.env)
         self.assertEqual(self.config.elite_discount_preset_values, [10.0, 15.0, 20.0, 25.0, 30.0, 40.0, 50.0, 70.0])
+
+    def test_new_till_gets_only_default_presets(self):
+        self.env["pos.discount.preset"].name_create("33")
+        config = self.env["pos.config"].create({"name": "Second till"})
+        self.assertNotIn(33.0, config.elite_discount_preset_values)

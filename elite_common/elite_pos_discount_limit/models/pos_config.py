@@ -5,8 +5,15 @@ from odoo import api, fields, models
 from odoo.exceptions import ValidationError
 
 
+DEFAULT_PRESETS = (10, 15, 20, 25, 30, 40, 50, 70)
+
+
 def _default_presets(self):
-    return self.env["pos.discount.preset"].search([])
+    """The presets of the module's data; presets added later for one till do not spread to new tills."""
+    Preset = self.env["pos.discount.preset"]
+    return Preset.browse([preset.id for value in DEFAULT_PRESETS
+                          if (preset := self.env.ref("elite_pos_discount_limit.discount_preset_%d" % value,
+                                                     raise_if_not_found=False))])
 
 
 class PosConfig(models.Model):

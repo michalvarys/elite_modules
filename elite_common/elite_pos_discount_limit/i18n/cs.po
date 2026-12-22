@@ -1,0 +1,255 @@
+# Czech translation of elite_pos_discount_limit
+msgid ""
+msgstr ""
+"Project-Id-Version: Odoo Server 18.0-20261112\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-22 15:39+0000\n"
+"PO-Revision-Date: 2026-12-22 15:39+0000\n"
+"Last-Translator: \n"
+"Language-Team: \n"
+"Language: cs\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
+
+#. module: elite_pos_discount_limit
+#. odoo-python
+#: code:addons/elite_pos_discount_limit/models/discount_preset.py:0
+msgid "A discount preset must be above 0 and at most 100 %."
+msgstr "Předvolba slevy musí být větší než 0 a nejvýš 100 %."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_pos_config__elite_discount_preset_ids
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_preset_ids
+msgid "Buttons above the numpad of the global discount."
+msgstr "Tlačítka nad číselníkem globální slevy."
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid ""
+"Buttons above the numpad of the global discount. Discounts above the free "
+"limit need the password, for the global and the line discount."
+msgstr ""
+"Tlačítka nad číselníkem globální slevy. Slevy nad hranicí bez hesla vyžadují"
+" heslo, u globální slevy i u slevy na položku (%)."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model,name:elite_pos_discount_limit.model_res_config_settings
+msgid "Config Settings"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#. odoo-javascript
+#: code:addons/elite_pos_discount_limit/static/src/password_dialog.xml:0
+msgid "Confirm"
+msgstr "Potvrdit"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_discount_preset__create_uid
+msgid "Created by"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_discount_preset__create_date
+msgid "Created on"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#. odoo-javascript
+#: code:addons/elite_pos_discount_limit/static/src/password_dialog.xml:0
+msgid "Discard"
+msgstr "Zrušit"
+
+#. module: elite_pos_discount_limit
+#. odoo-javascript
+#: code:addons/elite_pos_discount_limit/static/src/discount_limit.js:0
+msgid "Discount %(value)s % needs the password"
+msgstr "Sleva %(value)s % vyžaduje heslo"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_discount_preset__value
+msgid "Discount (%)"
+msgstr "Sleva (%)"
+
+#. module: elite_pos_discount_limit
+#. odoo-javascript
+#: code:addons/elite_pos_discount_limit/static/src/control_buttons.js:0
+msgid "Discount Percentage"
+msgstr "Sleva v procentech"
+
+#. module: elite_pos_discount_limit
+#. odoo-javascript
+#: code:addons/elite_pos_discount_limit/static/src/discount_limit.js:0
+msgid "Discount not allowed"
+msgstr "Slevu nelze dát"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_password
+msgid "Discount password"
+msgstr "Heslo ke slevám"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_config__elite_discount_preset_ids
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_preset_ids
+msgid "Discount presets"
+msgstr "Předvolby slev"
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "Discount presets and password"
+msgstr "Předvolby slev a heslo"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_pos_config__elite_discount_max
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_max
+msgid "Discounts above this value are refused, even with the password."
+msgstr "Vyšší slevu pokladna nedovolí ani s heslem."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_pos_config__elite_discount_free_limit
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_free_limit
+msgid "Discounts up to this value need no password."
+msgstr "Do této výše dá obsluha slevu bez hesla."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_discount_preset__display_name
+msgid "Display Name"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_config__elite_discount_password_hash
+msgid "Elite Discount Password Hash"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_config__elite_discount_password_salt
+msgid "Elite Discount Password Salt"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_config__elite_discount_preset_values
+msgid "Elite Discount Preset Values"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#. odoo-python
+#: code:addons/elite_pos_discount_limit/models/discount_preset.py:0
+msgid "Enter the discount as a number, e.g. 15."
+msgstr "Zadejte slevu jako číslo, např. 15."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_config__elite_discount_free_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_free_limit
+msgid "Free discount limit (%)"
+msgstr "Sleva bez hesla do (%)"
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "Free up to (%)"
+msgstr "Bez hesla do (%)"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_discount_preset__id
+msgid "ID"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_discount_preset__write_uid
+msgid "Last Updated by"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_discount_preset__write_date
+msgid "Last Updated on"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "Maximum (%)"
+msgstr "Maximum (%)"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_pos_config__elite_discount_max
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_max
+msgid "Maximum discount (%)"
+msgstr "Maximální sleva (%)"
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "No password: discounts are not limited"
+msgstr "Bez hesla: slevy nejsou omezené"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model,name:elite_pos_discount_limit.model_pos_discount_preset
+msgid "POS discount preset"
+msgstr "Předvolba slevy POS"
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "Password"
+msgstr "Heslo"
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "Password is set"
+msgstr "Heslo je nastavené"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model,name:elite_pos_discount_limit.model_pos_config
+msgid "Point of Sale Configuration"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_password_set
+msgid "Pos Elite Discount Password Set"
+msgstr ""
+
+#. module: elite_pos_discount_limit
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "Presets"
+msgstr "Předvolby"
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,field_description:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_password_clear
+#: model_terms:ir.ui.view,arch_db:elite_pos_discount_limit.res_config_settings_view_form_discount_limit
+msgid "Remove the password"
+msgstr "Zrušit heslo"
+
+#. module: elite_pos_discount_limit
+#. odoo-javascript
+#: code:addons/elite_pos_discount_limit/static/src/discount_limit.js:0
+msgid "The discount is above the maximum of %(max)s %."
+msgstr "Sleva je nad maximem %(max)s %."
+
+#. module: elite_pos_discount_limit
+#. odoo-python
+#: code:addons/elite_pos_discount_limit/models/pos_config.py:0
+msgid ""
+"The free discount limit must be between 0 and the maximum discount, and the "
+"maximum at most 100 %."
+msgstr ""
+"Sleva bez hesla musí být mezi 0 a maximální slevou a maximum nejvýš 100 %."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.constraint,message:elite_pos_discount_limit.constraint_pos_discount_preset_value_unique
+msgid "This discount preset already exists."
+msgstr "Tato předvolba slevy už existuje."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_password
+msgid ""
+"Unlocks discounts above the free limit. Leave empty to keep the current one."
+msgstr ""
+"Odemyká slevy nad hranicí bez hesla. Prázdné pole ponechá současné heslo."
+
+#. module: elite_pos_discount_limit
+#: model:ir.model.fields,help:elite_pos_discount_limit.field_res_config_settings__pos_elite_discount_password_clear
+msgid "Without a password, discounts are not limited."
+msgstr "Bez hesla nejsou slevy omezené."
+
+#. module: elite_pos_discount_limit
+#. odoo-javascript
+#: code:addons/elite_pos_discount_limit/static/src/password_dialog.xml:0
+msgid "Wrong password"
+msgstr "Špatné heslo"
