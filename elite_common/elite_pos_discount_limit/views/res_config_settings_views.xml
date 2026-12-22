@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="res_config_settings_view_form_discount_limit" model="ir.ui.view">
+        <field name="name">res.config.settings.form.elite.discount.limit</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="point_of_sale.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='pos_module_pos_discount']/.." position="after">
+                <setting id="elite_discount_limit" string="Discount presets and password"
+                         invisible="not pos_module_pos_discount and not pos_manual_discount"
+                         help="Buttons above the numpad of the global discount. Discounts above the free limit need the password, for the global and the line discount.">
+                    <div class="content-group">
+                        <div class="row">
+                            <label string="Presets" for="pos_elite_discount_preset_ids" class="col-lg-3 o_light_label"/>
+                            <field name="pos_elite_discount_preset_ids" widget="many2many_tags" class="col"/>
+                        </div>
+                        <div class="row">
+                            <label string="Free up to (%)" for="pos_elite_discount_free_limit" class="col-lg-3 o_light_label"/>
+                            <field name="pos_elite_discount_free_limit"/>
+                        </div>
+                        <div class="row">
+                            <label string="Maximum (%)" for="pos_elite_discount_max" class="col-lg-3 o_light_label"/>
+                            <field name="pos_elite_discount_max"/>
+                        </div>
+                        <div class="row">
+                            <label string="Password" for="pos_elite_discount_password" class="col-lg-3 o_light_label"/>
+                            <field name="pos_elite_discount_password" password="True"
+                                   placeholder="Password is set" invisible="not pos_elite_discount_password_set"/>
+                            <field name="pos_elite_discount_password" password="True"
+                                   placeholder="No password: discounts are not limited"
+                                   invisible="pos_elite_discount_password_set"/>
+                        </div>
+                        <div class="row" invisible="not pos_elite_discount_password_set">
+                            <label string="Remove the password" for="pos_elite_discount_password_clear" class="col-lg-3 o_light_label"/>
+                            <field name="pos_elite_discount_password_clear"/>
+                        </div>
+                    </div>
+                </setting>
+            </xpath>
+        </field>
+    </record>
+
+</odoo>
