@@ -451,6 +451,13 @@ msgstr "Celodenní (12 h)"
 #. odoo-javascript
 #: code:addons/elite_vet_planning/static/src/planner/planner.js:0
 #: code:addons/elite_vet_planning/static/src/planner/planner.xml:0
+msgid "Night"
+msgstr "Noční"
+
+#. module: elite_vet_planning
+#. odoo-javascript
+#: code:addons/elite_vet_planning/static/src/planner/planner.js:0
+#: code:addons/elite_vet_planning/static/src/planner/planner.xml:0
 msgid "Full name"
 msgstr "Jméno"
 

@@ -270,7 +270,8 @@ The table under the plan, one row per person:
 | **Odpracováno** (Worked) | Shift hours + D and L on a working day (each day contract / 5). Overlapping shifts on one day count once: 8–16 and 12–20 is 12 hours. The bubble shows the breakdown. |
 | **Ranní** (Mornings) | Weekdays under 12 hours starting before noon. |
 | **Odpolední** (Afternoons) | Weekdays under 12 hours starting from noon on. |
-| **Celodenní (12 h)** (Full days) | Weekdays with 12 hours or more. |
+| **Celodenní (12 h)** (Full days) | Weekdays with 12 hours or more of day shifts. A night does not count here. |
+| **Noční** (Night) | Days with a shift past midnight, weekends included. A morning and a night on one day are 1 morning and 1 night. |
 | **Víkendy** (Weekends) | Saturdays and Sundays worked, with the hours in brackets. |
 | **Absence** (Absences) | Counts of D, NV, L, PN and Š. |
 | **Saldo** (Balance) | Worked − fund. Plus is in green, minus in red. |
