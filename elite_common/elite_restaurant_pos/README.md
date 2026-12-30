@@ -35,11 +35,15 @@ python3 elite_common/elite_restaurant_pos/scripts/gen_data.py elite_restaurace/e
 |---|---|
 | Firma | najde firmu podle názvu, jinak ji založí (jako pobočku, když je zadaná mateřská firma); přístup dostane admin |
 | Účetnictví | česká osnova a ceny včetně DPH, jen pokud firma ještě účetnictví nemá |
-| DPH | `jidlo` 12 %, `alkohol` a `ostatni` (např. IQOS) 21 %, `nealko` (nápoje na místě) 21 % do 31. 12. 2026, od 1. 1. 2027 12 % (zákon č. 180/2026 Sb.) |
+| DPH | `jidlo` 12 %, `mleko` (mléko a mléčné nápoje = „vybrané nápoje“) 12 % na místě i s sebou, `alkohol` a `ostatni` (např. IQOS) 21 %, `nealko` (nápoje na místě) 21 % do 31. 12. 2026, od 1. 1. 2027 12 % (zákon č. 180/2026 Sb.) |
 | Sklad | vlastní sklad restaurace (zkratka z `setup.xml`); `sklad = ano` mají lahve a plechovky, ostatní se neskladují |
 | Pokladna | režim restaurace: sál se stoly, tisk účtu před platbou, dělení účtu, platby Hotově a Kartou |
 
 Sazby DPH zboží se nastaví při instalaci i při každé aktualizaci modulu podle `zbozi.csv`.
+Pokladnu, která se ještě nepoužívá, lze přepnout dřív (třeba kvůli testu před otevřením): systémový parametr
+`elite_restaurant_pos.soft_drink_reduced_from` = den ve tvaru `2026-12-30`, pak aktualizace modulu nebo spuštění
+naplánované akce. Pozdější den než 1. 1. 2027 se nepoužije. Parametr platí pro všechny restaurace v databázi.
+
 Přechod nealka na 12 % udělá naplánovaná akce „Restaurace: DPH nealko 12 % od 1. 1. 2027“
 (1. 1. 2027 v 0:01, pak se sama vypne). Nealko dostane vlastní daň „12 % nealko na místě“ (kopie
 12% daně se stejnými řádky DPH přiznání), aby ho šlo odlišit od jídla.

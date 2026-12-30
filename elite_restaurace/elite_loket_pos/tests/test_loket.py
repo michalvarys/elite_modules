@@ -21,7 +21,16 @@ class TestLoketPos(RestaurantPosCase):
         item = self.product("masova_misa")
         self.assertEqual(item.list_price, 1390.0)
         self.assertEqual(item.description_sale, "Alergeny: 1, 3")
-        self.assertEqual(self.product("birell").taxes_id, self.tax(self.setup.soft_drink_rate()))
+        rate = self.setup.soft_drink_rate()
+        expected = self.setup.soft_drink_tax(self.root) if rate == 12.0 else self.tax(21.0)
+        self.assertEqual(self.product("birell").taxes_id, expected)
+
+    def test_milk_vat(self):
+        """Milk is a "vybraný nápoj": 12 % on site and to take away, outside the 2027 soft drink switch."""
+        milk = self.product("mleko_do_kavy")
+        self.assertEqual(milk.taxes_id, self.tax(12.0))
+        self.assertNotIn(self.env.ref("elite_restaurant_pos.tag_soft_drink"), milk.product_tag_ids)
+        self.assertEqual(self.config.takeaway_fp_id.map_tax(milk.taxes_id), self.tax(12.0))
 
     def test_floors(self):
         floors = self.config.floor_ids.sorted("sequence")

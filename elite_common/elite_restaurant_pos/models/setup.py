@@ -28,6 +28,8 @@ SOFT_DRINK_TAX_NAME = "12 % nealko na místě"
 TAKEAWAY_FP_NAME = "Prodej s sebou"
 # Non-alcoholic drinks served in a restaurant: 21 % until 31. 12. 2026, 12 % from 1. 1. 2027 (law 180/2026 Sb.).
 SOFT_DRINK_REDUCED_FROM = datetime.date(2027, 1, 1)
+# System parameter (YYYY-MM-DD) that lets tills not used yet switch earlier, e.g. to test them before the opening.
+SOFT_DRINK_FROM_PARAM = "elite_restaurant_pos.soft_drink_reduced_from"
 PRAGUE = zoneinfo.ZoneInfo("Europe/Prague")
 TABLES_PER_ROW = 4
 
@@ -115,7 +117,19 @@ class EliteRestaurantPosSetup(models.AbstractModel):
     @api.model
     def soft_drink_rate(self, day=None):
         day = day or datetime.datetime.now(PRAGUE).date()
-        return REDUCED_RATE if day >= SOFT_DRINK_REDUCED_FROM else STANDARD_RATE
+        return REDUCED_RATE if day >= self._soft_drink_reduced_from() else STANDARD_RATE
+
+    @api.model
+    def _soft_drink_reduced_from(self):
+        """1. 1. 2027, or an earlier day set in the system parameter; never later than the law."""
+        value = self.env["ir.config_parameter"].sudo().get_param(SOFT_DRINK_FROM_PARAM)
+        try:
+            day = datetime.date.fromisoformat(value.strip()) if value else SOFT_DRINK_REDUCED_FROM
+        except ValueError:
+            _logger.warning("Elite restaurace: %s=%r is no date, using %s", SOFT_DRINK_FROM_PARAM, value,
+                            SOFT_DRINK_REDUCED_FROM)
+            day = SOFT_DRINK_REDUCED_FROM
+        return min(day, SOFT_DRINK_REDUCED_FROM)
 
     @api.model
     def _cron_soft_drink_vat(self):
@@ -183,8 +197,9 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             self.env["account.chart.template"].sudo().try_loading(CHART, target, install_demo=False)
 
     def _ensure_products(self, module, company):
-        """Company and VAT of the menu items: food 12 %, alcohol and other goods 21 %, non-alcoholic drinks by
-        soft_drink_rate(). Rates follow zbozi.csv on every module update."""
+        """Company and VAT of the menu items: food and milk drinks ("vybrané nápoje", 12 % also to take away)
+        12 %, alcohol and other goods 21 %, other non-alcoholic drinks by soft_drink_rate(). Rates follow
+        zbozi.csv on every module update."""
         root = company.root_id
         tag = self.env.ref("%s.tag_soft_drink" % MODULE)
         for row in self._menu(module):
@@ -195,9 +210,11 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             if kind == "nealko":
                 self._set_soft_drink_tax(template, root, self.soft_drink_rate())
             else:
-                self._set_tax(template, root, REDUCED_RATE if kind == "jidlo" else STANDARD_RATE)
+                self._set_tax(template, root, REDUCED_RATE if kind in ("jidlo", "mleko") else STANDARD_RATE)
             if kind == "nealko" and tag not in template.product_tag_ids:
                 template.product_tag_ids = [(4, tag.id)]
+            elif kind != "nealko" and tag in template.product_tag_ids:
+                template.product_tag_ids = [(3, tag.id)]
 
     def _set_soft_drink_tax(self, template, tax_company, rate):
         """A soft drink gets the 12 % soft drink tax (served on site) or the 21 % tax."""

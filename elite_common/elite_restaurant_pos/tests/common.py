@@ -71,6 +71,7 @@ class RestaurantPosCase(TransactionCase):
         self.assertTrue(self.tax(12.0).price_include and self.tax(21.0).price_include)
 
     def test_soft_drink_vat_from_2027(self):
+        self.env["ir.config_parameter"].sudo().set_param(setup_module.SOFT_DRINK_FROM_PARAM, False)
         soft, alcohol = self.product(self.SOFT), self.product(self.ALCOHOL)
         self.setup._set_tax(soft, self.root, 21.0)
         cron = self.env.ref("elite_restaurant_pos.cron_soft_drink_vat")
@@ -85,6 +86,21 @@ class RestaurantPosCase(TransactionCase):
         self.assertEqual(soft.taxes_id, self.setup.soft_drink_tax(self.root))
         self.assertEqual(alcohol.taxes_id, self.tax(21.0))
         self.assertFalse(cron.active)
+
+    def test_soft_drink_switch_date_parameter(self):
+        """A till that is not used yet can switch earlier: the system parameter moves the start date."""
+        params = self.env["ir.config_parameter"].sudo()
+        params.set_param(setup_module.SOFT_DRINK_FROM_PARAM, False)
+        day = datetime.date(2026, 12, 30)
+        self.assertEqual(self.setup.soft_drink_rate(day), 21.0)
+        params.set_param(setup_module.SOFT_DRINK_FROM_PARAM, "2026-12-30")
+        self.assertEqual(self.setup.soft_drink_rate(day), 12.0)
+        self.assertEqual(self.setup.soft_drink_rate(datetime.date(2026, 12, 29)), 21.0)
+        params.set_param(setup_module.SOFT_DRINK_FROM_PARAM, "nonsense")
+        self.assertEqual(self.setup.soft_drink_rate(day), 21.0)
+        self.assertEqual(self.setup.soft_drink_rate(setup_module.SOFT_DRINK_REDUCED_FROM), 12.0)
+        params.set_param(setup_module.SOFT_DRINK_FROM_PARAM, "2027-02-01")   # never later than the law
+        self.assertEqual(self.setup.soft_drink_rate(setup_module.SOFT_DRINK_REDUCED_FROM), 12.0)
 
     def test_soft_drink_tax(self):
         """Soft drinks served on site have their own 12 % tax (a copy of the 12 % tax, same VAT report
