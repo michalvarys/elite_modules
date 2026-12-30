@@ -22,6 +22,10 @@ CZ_SALE_TAX_XMLIDS = {
     12.0: "l10n_cz_12_domestic_supplies",
 }
 CUSTOM_TAX_NAME = "%d %% DPH (cena s DPH)"
+# Own 12 % tax of non-alcoholic drinks served on site (a catering service); the takeaway fiscal position
+# maps it back to 21 %: takeaway and delivery are a supply of goods (GFŘ information on VAT from 1. 1. 2027).
+SOFT_DRINK_TAX_NAME = "12 % nealko na místě"
+TAKEAWAY_FP_NAME = "Prodej s sebou"
 # Non-alcoholic drinks served in a restaurant: 21 % until 31. 12. 2026, 12 % from 1. 1. 2027 (law 180/2026 Sb.).
 SOFT_DRINK_REDUCED_FROM = datetime.date(2027, 1, 1)
 PRAGUE = zoneinfo.ZoneInfo("Europe/Prague")
@@ -90,6 +94,25 @@ class EliteRestaurantPosSetup(models.AbstractModel):
                            "country_id": company.account_fiscal_country_id.id or company.country_id.id})
 
     @api.model
+    def soft_drink_tax(self, company):
+        """The 12 % tax of non-alcoholic drinks served on site, owned by `company` (a root company): a copy
+        of its 12 % sale tax (same tax group and VAT report lines), price including the tax."""
+        company = company.sudo()
+        IrData = self.env["ir.model.data"].sudo()
+        xmlid = "%s.tax_soft_drink_onsite_%d" % (MODULE, company.id)
+        tax = self.env.ref(xmlid, raise_if_not_found=False)
+        if tax:
+            if not tax.active:
+                tax.active = True
+            return tax
+        _logger.info("Elite restaurace: creating the tax %s for %s", SOFT_DRINK_TAX_NAME, company.name)
+        tax = self.sale_tax(company, REDUCED_RATE).copy({
+            "name": SOFT_DRINK_TAX_NAME, "active": True, "price_include_override": "tax_included",
+            "description": "Nealkoholické nápoje podávané v rámci stravovací služby (od 1. 1. 2027)."})
+        IrData._update_xmlids([{"xml_id": xmlid, "record": tax, "noupdate": True}])
+        return tax
+
+    @api.model
     def soft_drink_rate(self, day=None):
         day = day or datetime.datetime.now(PRAGUE).date()
         return REDUCED_RATE if day >= SOFT_DRINK_REDUCED_FROM else STANDARD_RATE
@@ -105,7 +128,7 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             [("product_tag_ids", "in", tag.ids)])
         for template in templates:
             if template.company_id:
-                self._set_tax(template, template.company_id.root_id, REDUCED_RATE)
+                self._set_soft_drink_tax(template, template.company_id.root_id, REDUCED_RATE)
         _logger.info("Elite restaurace: %d non-alcoholic drinks moved to %d %% VAT", len(templates), REDUCED_RATE)
         self.env.ref("%s.cron_soft_drink_vat" % MODULE).sudo().active = False
 
@@ -169,10 +192,47 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             if not template.company_id:
                 template.company_id = company
             kind = row["dph"]
-            rate = REDUCED_RATE if kind == "jidlo" else self.soft_drink_rate() if kind == "nealko" else STANDARD_RATE
-            self._set_tax(template, root, rate)
+            if kind == "nealko":
+                self._set_soft_drink_tax(template, root, self.soft_drink_rate())
+            else:
+                self._set_tax(template, root, REDUCED_RATE if kind == "jidlo" else STANDARD_RATE)
             if kind == "nealko" and tag not in template.product_tag_ids:
                 template.product_tag_ids = [(4, tag.id)]
+
+    def _set_soft_drink_tax(self, template, tax_company, rate):
+        """A soft drink gets the 12 % soft drink tax (served on site) or the 21 % tax."""
+        tax = self.soft_drink_tax(tax_company) if rate == REDUCED_RATE else self.sale_tax(tax_company, rate)
+        stale = template.taxes_id.filtered(lambda t: t.company_id.root_id != tax_company or t.company_id == tax_company)
+        if template.taxes_id.filtered(lambda t: t.company_id == tax_company) != tax or stale - tax:
+            template.taxes_id = [(3, t.id) for t in stale - tax] + [(4, tax.id)]
+
+    def _ensure_takeaway(self, module, till, company):
+        """Takeaway on the till (offered once, marked by `<module>.till_takeaway`, so staff can switch it
+        off) and its fiscal position moving the soft drink tax back to 21 %; food and alcohol keep their tax.
+        The mapping is checked on every update, also for a fiscal position the staff picked."""
+        root = company.root_id
+        IrData = self.env["ir.model.data"].sudo()
+        marker = "%s.till_takeaway" % module
+        if not self.env.ref(marker, raise_if_not_found=False):
+            values = {}
+            if not till.takeaway:
+                values["takeaway"] = True
+            if not till.takeaway_fp_id:
+                fp = self.env["account.fiscal.position"].sudo().search(
+                    [("company_id", "=", company.id), ("name", "=", TAKEAWAY_FP_NAME)], limit=1)
+                values["takeaway_fp_id"] = (fp or fp.create({"name": TAKEAWAY_FP_NAME, "company_id": company.id})).id
+            if values:
+                till.write(values)
+            IrData._update_xmlids([{"xml_id": marker, "record": till, "noupdate": True}])
+        fp = till.takeaway_fp_id.sudo()
+        if not fp:
+            return
+        source, target = self.soft_drink_tax(root), self.sale_tax(root, STANDARD_RATE)
+        mapping = fp.tax_ids.filtered(lambda m: m.tax_src_id == source)
+        if not mapping:
+            fp.tax_ids = [(0, 0, {"tax_src_id": source.id, "tax_dest_id": target.id})]
+        elif mapping.tax_dest_id != target:
+            mapping.tax_dest_id = target
 
     def _set_tax(self, template, tax_company, rate):
         """`rate` % of `tax_company` on the product. Taxes of companies outside it go too: a product
@@ -199,6 +259,7 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             # the till's settings belong to the staff now; only what the module adds later is added to it
             self._give_floors(module, till.sudo(), floors, retired)
             self._link_new(module, till.sudo(), config)
+            self._ensure_takeaway(module, till.sudo(), company)
             return
         code = config["code"]
         warehouse = self._warehouse(company, code, pos_name)
@@ -231,6 +292,7 @@ class EliteRestaurantPosSetup(models.AbstractModel):
         till = self.env.ref("%s.pos_config" % module).sudo()
         self._give_floors(module, till, floors, retired)
         self._link_new(module, till, config)
+        self._ensure_takeaway(module, till, company)
 
     def _give_floors(self, module, till, floors, retired):
         """Gives the till each of `floors` once (marked by the xml id `<module>.till_restaurant_floor_<id>`,
