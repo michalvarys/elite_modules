@@ -65,7 +65,8 @@ class RestaurantPosCase(TransactionCase):
         self.assertEqual(self.product(self.FOOD).taxes_id, self.tax(12.0))
         self.assertEqual(self.product(self.ALCOHOL).taxes_id, self.tax(21.0))
         soft = self.product(self.SOFT)
-        self.assertEqual(soft.taxes_id, self.tax(self.setup.soft_drink_rate()))
+        expected = self.setup.soft_drink_tax(self.root) if self.setup.soft_drink_rate() == 12.0 else self.tax(21.0)
+        self.assertEqual(soft.taxes_id, expected)
         self.assertIn(self.env.ref("elite_restaurant_pos.tag_soft_drink"), soft.product_tag_ids)
         self.assertTrue(self.tax(12.0).price_include and self.tax(21.0).price_include)
 
@@ -81,9 +82,34 @@ class RestaurantPosCase(TransactionCase):
         self.assertEqual(self.setup.soft_drink_rate(setup_module.SOFT_DRINK_REDUCED_FROM), 12.0)
         with patch.object(type(self.setup), "soft_drink_rate", lambda _self, day=None: 12.0):
             self.setup._cron_soft_drink_vat()
-        self.assertEqual(soft.taxes_id, self.tax(12.0))
+        self.assertEqual(soft.taxes_id, self.setup.soft_drink_tax(self.root))
         self.assertEqual(alcohol.taxes_id, self.tax(21.0))
         self.assertFalse(cron.active)
+
+    def test_soft_drink_tax(self):
+        """Soft drinks served on site have their own 12 % tax (a copy of the 12 % tax, same VAT report
+        lines), so that the takeaway fiscal position can move them alone back to 21 %."""
+        tax, reduced = self.setup.soft_drink_tax(self.root), self.tax(12.0)
+        self.assertNotEqual(tax, reduced)
+        self.assertEqual(tax.amount, 12.0)
+        self.assertTrue(tax.price_include)
+        self.assertEqual(tax.company_id, self.root)
+        self.assertEqual(tax.tax_group_id, reduced.tax_group_id)
+        self.assertEqual(tax.invoice_repartition_line_ids.tag_ids, reduced.invoice_repartition_line_ids.tag_ids)
+        self.assertEqual(tax.refund_repartition_line_ids.tag_ids, reduced.refund_repartition_line_ids.tag_ids)
+        self.assertEqual(self.setup.soft_drink_tax(self.root), tax)  # found again, not created twice
+
+    def test_takeaway(self):
+        """Takeaway (and delivery) is a supply of goods: soft drinks stay at 21 %, food (12 %) and
+        alcohol (21 %) keep their tax."""
+        config = self.config
+        self.assertTrue(config.takeaway)
+        fp = config.takeaway_fp_id
+        self.assertTrue(fp)
+        soft_tax = self.setup.soft_drink_tax(self.root)
+        self.assertEqual(fp.map_tax(soft_tax), self.tax(21.0))
+        self.assertEqual(fp.map_tax(self.tax(12.0)), self.tax(12.0))
+        self.assertEqual(fp.map_tax(self.tax(21.0)), self.tax(21.0))
 
     def test_till(self):
         config = self.config

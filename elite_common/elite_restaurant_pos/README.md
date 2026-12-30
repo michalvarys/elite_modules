@@ -41,8 +41,16 @@ python3 elite_common/elite_restaurant_pos/scripts/gen_data.py elite_restaurace/e
 
 Sazby DPH zboží se nastaví při instalaci i při každé aktualizaci modulu podle `zbozi.csv`.
 Přechod nealka na 12 % udělá naplánovaná akce „Restaurace: DPH nealko 12 % od 1. 1. 2027“
-(1. 1. 2027 v 0:01, pak se sama vypne). Nealko s sebou zůstává na 21 %; rozvoz přes Jídlo pod nos
-jde mimo tyto pokladny.
+(1. 1. 2027 v 0:01, pak se sama vypne). Nealko dostane vlastní daň „12 % nealko na místě“ (kopie
+12% daně se stejnými řádky DPH přiznání), aby ho šlo odlišit od jídla.
+
+**S sebou a rozvoz** (dodání zboží, ne stravovací služba – Informace GFŘ ke změnám DPH od 1. 1. 2027):
+každá restaurační pokladna má zapnuté „s sebou“ s daňovou pozicí „Prodej s sebou“, která mění jen
+„12 % nealko na místě“ na 21 %. Jídlo zůstává 12 %, alkohol 21 %, prodejní cena se nemění (mění se jen
+rozpad DPH). Pozice se zkontroluje při každé aktualizaci modulu. Rozvoz přes Jídlo pod nos jde mimo
+tyto pokladny.
+
+Pokladna otevřená přes půlnoc 31. 12. drží daně z doby načtení: po 0:01 ji obnovte.
 
 Pokladnu, sál a stoly modul zakládá jen jednou; další úpravy (rozmístění stolů, tiskárny do kuchyně
 a baru) se dělají v Odoo a aktualizace je nepřepíše. Aktualizace zboží a skupin jen doplní nové řádky
