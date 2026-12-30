@@ -13,8 +13,8 @@ import { Component, useRef, useState, onWillStart, onMounted, onWillUnmount } fr
 
 const { DateTime, Info, Settings } = luxon;
 
-// Quick times of the cell dialog (request: 10–18, 8–14, 9–15, 14–20).
-const PRESETS = [[10, 18], [8, 14], [9, 15], [14, 20]];
+// Quick times of the cell dialog (request: 10–18, 8–14, 9–15, 14–20; 7–15 on 30. 12.).
+const PRESETS = [[7, 15], [10, 18], [8, 14], [9, 15], [14, 20]];
 // Keyboard entry in Požadavky na směny.
 const KEY_CODES = { d: "D", n: "NV", l: "L", p: "PN", s: "S", m: "can", r: "morning", o: "afternoon", v: "off" };
 // The requests panel above the plan: open / closed and its height, remembered by the browser.
@@ -45,9 +45,10 @@ export function hm(value) {
     if (m === 60) { h += 1; m = 0; }
     return h + ":" + pad(m);
 }
+/** "8", "8:00", "8.00", "8,30", "7 30", "15h" -> hours (Czech habit: a dot or comma, request 30. 12.). */
 export function parseHm(text) {
-    const m = /^\s*(\d{1,2})(?::(\d{2}))?\s*$/.exec(text || "");
-    if (!m) return null;
+    const m = /^\s*(\d{1,2})(?:\s*[:.,\s]\s*(\d{2}))?\s*h?\s*$/i.exec(text || "");
+    if (!m || (m[2] && parseInt(m[2], 10) > 59)) return null;
     const v = parseInt(m[1], 10) + (m[2] ? parseInt(m[2], 10) / 60 : 0);
     return v >= 0 && v <= 24 ? v : null;
 }
@@ -294,6 +295,7 @@ export class Planner extends Component {
         const value = parseHm(ev.target.value);
         if (value === null) {
             ev.target.value = hm(shift[field]);
+            this.notification.add(_t("Enter the time as 8:00 or 14:30."), { type: "warning" });
             return;
         }
         const from = field === "hour_from" ? value : shift.hour_from;
