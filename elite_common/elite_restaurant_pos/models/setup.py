@@ -28,6 +28,8 @@ SOFT_DRINK_TAX_NAME = "12 % nealko na místě"
 TAKEAWAY_FP_NAME = "Prodej s sebou"
 # Non-alcoholic drinks served in a restaurant: 21 % until 31. 12. 2026, 12 % from 1. 1. 2027 (law 180/2026 Sb.).
 SOFT_DRINK_REDUCED_FROM = datetime.date(2027, 1, 1)
+# System parameter (YYYY-MM-DD) that lets tills not used yet switch earlier, e.g. to test them before the opening.
+SOFT_DRINK_FROM_PARAM = "elite_restaurant_pos.soft_drink_reduced_from"
 PRAGUE = zoneinfo.ZoneInfo("Europe/Prague")
 TABLES_PER_ROW = 4
 
@@ -115,7 +117,19 @@ class EliteRestaurantPosSetup(models.AbstractModel):
     @api.model
     def soft_drink_rate(self, day=None):
         day = day or datetime.datetime.now(PRAGUE).date()
-        return REDUCED_RATE if day >= SOFT_DRINK_REDUCED_FROM else STANDARD_RATE
+        return REDUCED_RATE if day >= self._soft_drink_reduced_from() else STANDARD_RATE
+
+    @api.model
+    def _soft_drink_reduced_from(self):
+        """1. 1. 2027, or an earlier day set in the system parameter; never later than the law."""
+        value = self.env["ir.config_parameter"].sudo().get_param(SOFT_DRINK_FROM_PARAM)
+        try:
+            day = datetime.date.fromisoformat(value.strip()) if value else SOFT_DRINK_REDUCED_FROM
+        except ValueError:
+            _logger.warning("Elite restaurace: %s=%r is no date, using %s", SOFT_DRINK_FROM_PARAM, value,
+                            SOFT_DRINK_REDUCED_FROM)
+            day = SOFT_DRINK_REDUCED_FROM
+        return min(day, SOFT_DRINK_REDUCED_FROM)
 
     @api.model
     def _cron_soft_drink_vat(self):
