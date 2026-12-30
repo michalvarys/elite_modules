@@ -183,8 +183,9 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             self.env["account.chart.template"].sudo().try_loading(CHART, target, install_demo=False)
 
     def _ensure_products(self, module, company):
-        """Company and VAT of the menu items: food 12 %, alcohol and other goods 21 %, non-alcoholic drinks by
-        soft_drink_rate(). Rates follow zbozi.csv on every module update."""
+        """Company and VAT of the menu items: food and milk drinks ("vybrané nápoje", 12 % also to take away)
+        12 %, alcohol and other goods 21 %, other non-alcoholic drinks by soft_drink_rate(). Rates follow
+        zbozi.csv on every module update."""
         root = company.root_id
         tag = self.env.ref("%s.tag_soft_drink" % MODULE)
         for row in self._menu(module):
@@ -195,9 +196,11 @@ class EliteRestaurantPosSetup(models.AbstractModel):
             if kind == "nealko":
                 self._set_soft_drink_tax(template, root, self.soft_drink_rate())
             else:
-                self._set_tax(template, root, REDUCED_RATE if kind == "jidlo" else STANDARD_RATE)
+                self._set_tax(template, root, REDUCED_RATE if kind in ("jidlo", "mleko") else STANDARD_RATE)
             if kind == "nealko" and tag not in template.product_tag_ids:
                 template.product_tag_ids = [(4, tag.id)]
+            elif kind != "nealko" and tag in template.product_tag_ids:
+                template.product_tag_ids = [(3, tag.id)]
 
     def _set_soft_drink_tax(self, template, tax_company, rate):
         """A soft drink gets the 12 % soft drink tax (served on site) or the 21 % tax."""
