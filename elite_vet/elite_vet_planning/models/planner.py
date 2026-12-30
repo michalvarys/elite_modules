@@ -61,7 +61,9 @@ def month_balance(members, shifts, requests, first, last, assignments=()):
     fond        = working days (Mon–Fri without holidays) × weekly hours / 5
     worked      = shift hours (overlaps on a day counted once) + D / L on working days × daily fond
     A night shift counts whole (also its hours after midnight) on the day it starts.
-    morning / afternoon / full_day = weekday counts (full day = 12 h and more), weekend = Sat + Sun
+    night       = days with a shift past midnight (also on a weekend)
+    morning / afternoon / full_day = weekday counts of the day shifts (without the night; full day =
+    12 h and more), weekend = Sat + Sun
     NV, PN and Š add nothing; saldo = worked − fond. `assignments`: manual services of Rozpis lékařů
     (without a shift) count like shifts.
     """
@@ -80,16 +82,21 @@ def month_balance(members, shifts, requests, first, last, assignments=()):
     for member in members:
         daily = (member.weekly_hours or 0.0) / 5.0
         row = {"fond": len(workdays) * daily, "shift_hours": 0.0, "credited": 0.0, "morning": 0, "afternoon": 0,
-               "full_day": 0, "weekend": 0, "weekend_hours": 0.0, "absences": dict.fromkeys(ABSENCE_CODES, 0)}
+               "full_day": 0, "night": 0, "weekend": 0, "weekend_hours": 0.0, "absences": dict.fromkeys(ABSENCE_CODES, 0)}
         for (member_id, day), day_spans in spans.items():
             if member_id != member.id:
                 continue
             hours = day_hours(day_spans)
             row["shift_hours"] += hours
+            if any(t > 24.0 for _f, t in day_spans):
+                row["night"] += 1
+            day_spans = [(f, t) for f, t in day_spans if t <= 24.0]   # a morning before the night stays a morning
             if day.weekday() >= 5:
                 row["weekend"] += 1
                 row["weekend_hours"] += hours
-            elif day_hours([(f, min(t, 24.0)) for f, t in day_spans]) >= 12:   # a 12 h night is no full day
+            elif not day_spans:
+                pass
+            elif day_hours(day_spans) >= 12:
                 row["full_day"] += 1
             elif min(f for f, _t in day_spans) < 12:
                 row["morning"] += 1

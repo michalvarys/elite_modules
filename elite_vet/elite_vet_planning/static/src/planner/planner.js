@@ -461,11 +461,11 @@ export class Planner extends Component {
         lines.push(["Absence", ...data.days.map((d) => this.absencesOn(d).map((r) => `${this.staffById[r.member_id].initials} ${r.short}`).join(", "))].map(q).join(";"));
         lines.push("");
         lines.push([_t("Full name"), _t("Initials"), _t("Contract (h/week)"), _t("Fund (h)"), _t("Worked (h)"), _t("Morning"), _t("Afternoon"),
-            _t("Full day (12 h)"), _t("Weekends"), _t("Weekends (h)"), "Absence", _t("Balance (h)")].map(q).join(";"));
+            _t("Full day (12 h)"), _t("Night"), _t("Weekends"), _t("Weekends (h)"), "Absence", _t("Balance (h)")].map(q).join(";"));
         for (const m of data.staff) {
             const b = this.balance(m);
             lines.push([m.name, m.initials, fmtHours(m.weekly_hours), fmtHours(b.fond), fmtHours(b.worked), b.morning,
-                b.afternoon, b.full_day, b.weekend, fmtHours(b.weekend_hours), this.absenceText(m), fmtHours(b.saldo)].map(q).join(";"));
+                b.afternoon, b.full_day, b.night, b.weekend, fmtHours(b.weekend_hours), this.absenceText(m), fmtHours(b.saldo)].map(q).join(";"));
         }
         lines.push("");
         lines.push([_t("Requests"), ...data.days.map((d) => d.day)].map(q).join(";"));

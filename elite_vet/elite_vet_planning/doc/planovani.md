@@ -250,9 +250,10 @@ Tabulka pod plánem, jeden řádek na člověka:
 | **Úvazek** | Hodiny za týden z Personálu. |
 | **Fond** | Pracovní dny měsíce (po–pá bez státních svátků) × úvazek / 5. |
 | **Odpracováno** | Hodiny směn + D a L v pracovní den (každý den úvazek / 5). Překryv směn v jeden den se počítá jednou: 8–16 a 12–20 je 12 hodin. Bublina ukáže rozpad. |
-| **Ranní** | Všední dny pod 12 hodin se začátkem před polednem. |
-| **Odpolední** | Všední dny pod 12 hodin se začátkem od poledne. |
-| **Celodenní (12 h)** | Všední dny s 12 a více hodinami. |
+| **Ranní** | Všední dny pod 12 hodin se začátkem před polednem. Noční se do nich nepočítá. |
+| **Odpolední** | Všední dny pod 12 hodin se začátkem od poledne. Noční se do nich nepočítá. |
+| **Celodenní (12 h)** | Všední dny s 12 a více hodinami denních směn. Noční se do nich nepočítá. |
+| **Noční** | Dny se směnou přes půlnoc, i o víkendu. Ranní a noční v jeden den je 1 ranní a 1 noční. |
 | **Víkendy** | Odsloužené soboty a neděle, v závorce hodiny. |
 | **Absence** | Počty D, NV, L, PN a Š. |
 | **Saldo** | Odpracováno − fond. Plus je zeleně, minus červeně. |

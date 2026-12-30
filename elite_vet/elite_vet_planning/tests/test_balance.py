@@ -24,7 +24,24 @@ class TestBalance(TransactionCase):
                           date(2026, 11, 1), date(2026, 11, 30))[member.id]
         self.assertEqual(b["shift_hours"], 48, "also the night that ends in the next month")
         self.assertEqual(b["weekend_hours"], 12)
-        self.assertEqual((b["full_day"], b["morning"], b["afternoon"], b["weekend"]), (0, 0, 3, 1))
+        self.assertEqual((b["full_day"], b["morning"], b["afternoon"], b["weekend"]), (0, 0, 0, 1))
+        self.assertEqual(b["night"], 4, "nights have their own column, weekend nights included")
+
+    def test_day_shift_and_night_on_one_day(self):
+        """Request 30. 12.: morning + night on one day is 1 morning and 1 night, not a full day."""
+        Type = self.env["elite.vet.shift.type"]
+        night = Type.create({"name": "T Noc 2", "time_from": 19.5, "time_to": 7.5})
+        morning = Type.create({"name": "T Ranní 2", "time_from": 8, "time_to": 16})
+        member = self.env["elite.vet.doctor"].create({"name": "Sestra Den a noc", "weekly_hours": 40})
+        shifts = self.env["elite.vet.shift"].create([
+            {"date": "2026-11-02", "doctor_id": member.id, "type_id": morning.id},
+            {"date": "2026-11-02", "doctor_id": member.id, "type_id": night.id},
+            {"date": "2026-11-03", "doctor_id": member.id, "type_id": night.id},
+        ])
+        b = month_balance(member, shifts, self.env["elite.vet.staff.request"],
+                          date(2026, 11, 1), date(2026, 11, 30))[member.id]
+        self.assertEqual(b["shift_hours"], 8 + 12 + 12)
+        self.assertEqual((b["full_day"], b["morning"], b["afternoon"], b["night"]), (0, 1, 0, 2))
 
     def test_november_2026_has_20_working_days(self):
         # 17. 11. 2026 is a Tuesday holiday.

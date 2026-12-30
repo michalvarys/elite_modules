@@ -119,7 +119,7 @@
                         <thead>
                             <tr>
                                 <th>Full name</th><th>Contract</th><th>Fund</th><th>Worked</th><th>Morning</th>
-                                <th>Afternoon</th><th>Full day (12 h)</th><th>Weekends</th><th>Absence</th><th>Balance</th>
+                                <th>Afternoon</th><th>Full day (12 h)</th><th>Night</th><th>Weekends</th><th>Absence</th><th>Balance</th>
                             </tr>
                         </thead>
                         <tbody>
@@ -133,6 +133,7 @@
                                     <td t-esc="b.morning"/>
                                     <td t-esc="b.afternoon"/>
                                     <td t-esc="b.full_day"/>
+                                    <td t-esc="b.night"/>
                                     <td><t t-esc="b.weekend"/> <small class="text-muted" t-if="b.weekend">(<t t-esc="fmt(b.weekend_hours)"/> h)</small></td>
                                     <td t-esc="absenceText(m)"/>
                                     <td t-attf-class="evp-saldo #{b.saldo &gt; 0.05 ? 'evp-plus' : (b.saldo &lt; -0.05 ? 'evp-minus' : '')}">
