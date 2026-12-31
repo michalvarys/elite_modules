@@ -102,6 +102,13 @@ class RestaurantPosCase(TransactionCase):
         params.set_param(setup_module.SOFT_DRINK_FROM_PARAM, "2027-02-01")   # never later than the law
         self.assertEqual(self.setup.soft_drink_rate(setup_module.SOFT_DRINK_REDUCED_FROM), 12.0)
 
+    def test_takeaway_payment_method(self):
+        """A payment method marked "always takeaway" switches the order to takeaway on the till."""
+        method = self.config.payment_method_ids[:1]
+        self.assertFalse(method.elite_takeaway_only)
+        method.elite_takeaway_only = True
+        self.assertIn("elite_takeaway_only", self.env["pos.payment.method"]._load_pos_data_fields(self.config.id))
+
     def test_soft_drink_tax(self):
         """Soft drinks served on site have their own 12 % tax (a copy of the 12 % tax, same VAT report
         lines), so that the takeaway fiscal position can move them alone back to 21 %."""

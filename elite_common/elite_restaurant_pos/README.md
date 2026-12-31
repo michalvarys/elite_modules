@@ -81,3 +81,11 @@ poznámky pro kuchyň se jmenuje krátce **Poznámka**.
 Účtenka píše v hlavičce „Stůl JACK 5, hosté: 4“. Ve Varyshop image dřív stálo „Tabulka“, protože slovo
 „Table“ překládá i textový editor Odoo a jeho překlad vyhrál. Úprava funguje ve Varyshop image
 i v oficiálním Odoo 18.
+
+## S sebou / na místě
+
+Na hlavní liště restaurační pokladny (vedle tlačítka Chod) je přepínač, který ukazuje, jak je objednávka
+vedená: **Na místě**, nebo **S sebou** (oranžově). Klepnutím se přepne; v Akcích zůstává jen na malých
+displejích. Způsob platby se zaškrtnutým **Vždy s sebou** (Pokladna → Konfigurace → Způsoby platby, např.
+Jídlo pod nos) přepne objednávku na s sebou sám, když ji obsluha nepřepnula; částka zůstává, mění se jen DPH
+nealka. Zaškrtnout jde i při otevřené směně, pokladna to uvidí po obnovení.

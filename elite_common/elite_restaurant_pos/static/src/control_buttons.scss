@@ -1,0 +1,8 @@
+// Restaurant main bar: bill, note, course, dine in / takeaway and actions on one line of a tablet's left
+// pane (about 480 px); without this the labels wrap into two lines.
+.pos .control-buttons:not(.control-buttons-modal) > button.btn-lg {
+    white-space: nowrap;
+    padding-left: 0.5rem;
+    padding-right: 0.5rem;
+    font-size: 1.05rem;
+}
