@@ -31,3 +31,41 @@ msgstr "Poznámka"
 #: code:addons/elite_restaurant_pos/static/src/navbar.js:0
 msgid "Table tab"
 msgstr "Stůl"
+
+#. module: elite_restaurant_pos
+#. odoo-javascript
+#: code:addons/elite_restaurant_pos/static/src/takeaway.js:0
+msgid "Till mode: takeaway"
+msgstr "S sebou"
+
+#. module: elite_restaurant_pos
+#. odoo-javascript
+#: code:addons/elite_restaurant_pos/static/src/takeaway.js:0
+msgid "Till mode: dine in"
+msgstr "Na místě"
+
+#. module: elite_restaurant_pos
+#. odoo-javascript
+#: code:addons/elite_restaurant_pos/static/src/takeaway.js:0
+msgid "The order was switched to takeaway for this payment."
+msgstr "Objednávka se pro tuto platbu přepnula na „S sebou“."
+
+#. module: elite_restaurant_pos
+#: model:ir.model.fields,field_description:elite_restaurant_pos.field_pos_payment_method__elite_takeaway_only
+msgid "Always takeaway"
+msgstr "Vždy s sebou"
+
+#. module: elite_restaurant_pos
+#: model:ir.model.fields,help:elite_restaurant_pos.field_pos_payment_method__elite_takeaway_only
+msgid ""
+"Choosing this payment on a restaurant till switches the order to takeaway "
+"(its fiscal position) when the waiter has not done it, e.g. for a delivery "
+"service."
+msgstr ""
+"Když obsluha na restaurační pokladně zvolí tuto platbu a objednávka není "
+"přepnutá na „S sebou“, pokladna ji přepne sama (např. rozvozová služba)."
+
+#. module: elite_restaurant_pos
+#: model:ir.model,name:elite_restaurant_pos.model_pos_payment_method
+msgid "Point of Sale Payment Methods"
+msgstr "Platební metody prodejního místa"

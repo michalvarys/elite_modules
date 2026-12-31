@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!--
+        Dine in / takeaway switch on the main bar of a restaurant till (before "Actions", i.e. next to
+        the course button), showing the current mode, so the waiter sees it on every order. In the
+        Actions dialog it stays only on small screens, where the main bar has no room.
+    -->
+    <t t-inherit="point_of_sale.ControlButtons" t-inherit-mode="extension">
+        <xpath expr="//button[@t-on-click='clickTakeAway']" position="attributes">
+            <attribute name="t-if">pos.config.takeaway and (ui.isSmall or !pos.config.module_pos_restaurant)</attribute>
+        </xpath>
+        <xpath expr="//button[@t-on-click='props.onClickMore']" position="before">
+            <button t-if="!props.showRemainingButtons and !ui.isSmall and pos.config.module_pos_restaurant and pos.config.takeaway and currentOrder"
+                    class="o_elite_takeaway_button"
+                    t-att-class="buttonClass + (currentOrder.takeaway ? ' text-bg-warning' : '')"
+                    t-on-click="() => this.clickTakeAway()">
+                <i t-attf-class="fa {{ currentOrder.takeaway ? 'fa-car' : 'fa-cutlery' }} me-1" role="img"/>
+                <t t-esc="eliteTakeawayLabel"/>
+            </button>
+        </xpath>
+    </t>
+</templates>

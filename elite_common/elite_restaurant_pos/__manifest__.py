@@ -1,6 +1,6 @@
 {
     "name": "Elite - restaurační pokladna (základ)",
-    "version": "18.0.1.7.0",
+    "version": "18.0.1.8.0",
     "category": "Sales/Point of Sale",
     "summary": "Společný základ restauračních pokladen: firma, sklad, česká účetní osnova, DPH, pokladna se sálem a stoly.",
     "description": """
@@ -24,6 +24,7 @@ sálem a stoly. Restaurace samotné jsou datové moduly (elite_imi_pos, elite_ja
     "data": [
         "data/data.xml",
         "views/restaurant_floor_views.xml",
+        "views/pos_payment_method_views.xml",
     ],
     "assets": {
         "point_of_sale._assets_pos": [
