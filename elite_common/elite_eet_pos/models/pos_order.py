@@ -76,8 +76,8 @@ class PosOrder(models.Model):
             or order.eet_sale_ids
         ):
             return self.env["elite.eet.sale"]
-        payments = order.payment_ids.filtered(lambda p: p.payment_method_id.eet_register)
-        if not payments:
+        amounts = order._eet_refund_amounts() if order.lines.refunded_orderline_id else order._eet_sale_amounts()
+        if not amounts:
             return self.env["elite.eet.sale"]
         sale = self.env["elite.eet.sale"].sudo().create({
             "device_id": device.id,
@@ -85,12 +85,61 @@ class PosOrder(models.Model):
             "source_ref": order.name,
             "porad_cis": order._eet_porad_cis(),
             "dat_trzby": order.date_order,
-            "celk_trzba": sum(payments.mapped("amount")),
-            "cerp_zuct": sum(payments.filtered(lambda p: p.payment_method_id.eet_voucher_redemption).mapped("amount")),
-            "urceno_cerp_zuct": sum(
-                order.lines.filtered(lambda line: line.product_id.eet_prepaid_voucher).mapped("price_subtotal_incl")
-            ),
+            **amounts,
         })
         first_send = fields.Datetime.now() - order.date_order <= LATE_SYNC
         sale._eet_send_after_commit(first_send=first_send)
         return sale
+
+    def _eet_sale_amounts(self):
+        """EET amounts of a sale: the payments by methods registered in EET."""
+        self.ensure_one()
+        payments = self.payment_ids.filtered(lambda p: p.payment_method_id.eet_register)
+        if not payments:
+            return {}
+        return {
+            "celk_trzba": sum(payments.mapped("amount")),
+            "cerp_zuct": sum(payments.filtered(lambda p: p.payment_method_id.eet_voucher_redemption).mapped("amount")),
+            "urceno_cerp_zuct": sum(
+                self.lines.filtered(lambda line: line.product_id.eet_prepaid_voucher).mapped("price_subtotal_incl")
+            ),
+        }
+
+    def _eet_refund_amounts(self):
+        """EET amounts of a refund, taken from the refunded orders, not from how the money goes back.
+
+        A refund goes to EET only for the part that the refunded order registered in EET: refunding
+        an order paid by a non-registered method never reaches EET, whatever method pays the money
+        back, and refunding a registered order always does. A refunded order paid partly by a
+        non-registered method gives back its registered share. Lines added to the refund that refund
+        nothing count as a sale when the order has a payment registered in EET."""
+        self.ensure_one()
+        currency = self.currency_id
+        celk = cerp = urceno = 0.0
+        refund_lines = self.lines.filtered("refunded_orderline_id")
+        for original in refund_lines.refunded_orderline_id.order_id:
+            sale = original.eet_sale_ids[:1]
+            if not sale or currency.is_zero(original.amount_total):
+                continue
+            lines = refund_lines.filtered(lambda line: line.refunded_orderline_id.order_id == original)
+            share = sum(lines.mapped("price_subtotal_incl")) / original.amount_total
+            celk += sale.celk_trzba * share
+            cerp += sale.cerp_zuct * share
+            vouchers = original.lines.filtered(lambda line: line.product_id.eet_prepaid_voucher)
+            voucher_total = sum(vouchers.mapped("price_subtotal_incl"))
+            if not currency.is_zero(voucher_total):
+                refunded = sum(lines.filtered(lambda line: line.product_id.eet_prepaid_voucher)
+                               .mapped("price_subtotal_incl"))
+                urceno += sale.urceno_cerp_zuct * refunded / voucher_total
+        other_lines = self.lines - refund_lines
+        if other_lines and self.payment_ids.filtered(lambda p: p.payment_method_id.eet_register):
+            celk += sum(other_lines.mapped("price_subtotal_incl"))
+            urceno += sum(other_lines.filtered(lambda line: line.product_id.eet_prepaid_voucher)
+                          .mapped("price_subtotal_incl"))
+        if currency.is_zero(celk):
+            return {}
+        return {
+            "celk_trzba": currency.round(celk),
+            "cerp_zuct": currency.round(cerp),
+            "urceno_cerp_zuct": currency.round(urceno),
+        }

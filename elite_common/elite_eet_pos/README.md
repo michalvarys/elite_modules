@@ -23,7 +23,10 @@ Pokladna bez zapnutého nastavení EET se chová jako dřív. Modul u ní nic ne
 - **Interní záznamy** (za které se nic neplatí, ale částka má být v systému) se markují způsobem platby,
   který má „Evidovat v EET“ vypnuté. Objednávka zaplacená jen takto do EET nejde. Smíšená objednávka pošle
   jen evidovanou část.
-- **Vratka** z pokladny je samostatná záporná tržba s časem vrácení.
+- **Vratka** z pokladny je samostatná záporná tržba s časem vrácení. Do EET jde podle vrácené objednávky,
+  ne podle způsobu, jakým se peníze vracejí: vratka objednávky, která v EET není (zaplacené nefiskálně),
+  do EET nejde nikdy, vratka objednávky evidované v EET jde vždy. U objednávky zaplacené zčásti
+  nefiskálně jde do EET jen evidovaný podíl.
 - **Pořadové číslo tržby** je číslo objednávky bez diakritiky a za `#` interní číslo objednávky, například
   `Pokladna Bar c. 1/0001#57`. Odoo dává všem vratkám jedné objednávky stejný název a dlouhý název pokladny
   by jinak usekl číslování; takhle je číslo vždy jedinečné.

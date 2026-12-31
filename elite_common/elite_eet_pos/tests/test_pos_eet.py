@@ -167,8 +167,8 @@ class TestPosEet(TestPoSCommon):
 
     # --- final review fixes -------------------------------------------------
 
-    def refund(self, order, qty, amount):
-        data = self.create_ui_order_data([(self.beer, qty)], payments=[(self.cash_pm1, amount)])
+    def refund(self, order, qty, amount, method=None):
+        data = self.create_ui_order_data([(self.beer, qty)], payments=[(method or self.cash_pm1, amount)])
         data["lines"][0][2]["refunded_orderline_id"] = order.lines[0].id
         result = self.env["pos.order"].sync_from_ui([data])
         return self.env["pos.order"].browse(result["pos.order"][0]["id"])
@@ -206,3 +206,43 @@ class TestPosEet(TestPoSCommon):
         self.assertEqual(order.state, "paid")
         self.assertFalse(order.eet_sale_id)
         self.assertTrue(self.device.activity_ids.filtered(lambda a: "nevznikla" in (a.summary or "")))
+
+    # --- refunds follow the refunded order, not the refund payment ------------
+
+    def test_refund_of_unregistered_order_paid_back_by_registered_method(self):
+        order = self.sync([(self.beer, 1)], [(self.internal_pm, 250)])
+        refund = self.refund(order, -1, -250, self.cash_pm1)
+        self.assertEqual(refund.state, "paid")
+        self.assertFalse(refund.eet_sale_id)
+        self.assertFalse(self.sent)
+
+    def test_refund_of_registered_order_paid_back_by_unregistered_method(self):
+        order = self.sync([(self.beer, 1)], [(self.cash_pm1, 250)])
+        refund = self.refund(order, -1, -250, self.internal_pm)
+        self.assertEqual(refund.eet_sale_id.celk_trzba, -250)
+        self.assertEqual(len(self.sent), 2)
+
+    def test_refund_of_mixed_order_gives_back_registered_share(self):
+        order = self.sync([(self.beer, 2)], [(self.cash_pm1, 100), (self.internal_pm, 400)])
+        self.assertEqual(order.eet_sale_id.celk_trzba, 100)
+        refund = self.refund(order, -1, -250, self.internal_pm)
+        self.assertEqual(refund.eet_sale_id.celk_trzba, -50)
+
+    def test_refunds_never_exceed_registered_sale(self):
+        order = self.sync([(self.beer, 2)], [(self.cash_pm1, 500)])
+        first = self.refund(order, -1, -250, self.internal_pm)
+        second = self.refund(order, -1, -250, self.cash_pm1)
+        self.assertEqual(first.eet_sale_id.celk_trzba + second.eet_sale_id.celk_trzba, -500)
+
+    def test_refund_of_voucher_redemption(self):
+        order = self.sync([(self.beer, 2)], [(self.redeem_pm, 200), (self.cash_pm1, 300)])
+        refund = self.refund(order, -1, -250)
+        self.assertEqual(refund.eet_sale_id.celk_trzba, -250)
+        self.assertEqual(refund.eet_sale_id.cerp_zuct, -100)
+
+    def test_refund_of_order_before_eet_start(self):
+        order = self.sync([(self.beer, 1)], [(self.cash_pm1, 250)],
+                          date_order=self.device.start_datetime - timedelta(hours=1))
+        self.assertFalse(order.eet_sale_id)
+        refund = self.refund(order, -1, -250)
+        self.assertFalse(refund.eet_sale_id)
