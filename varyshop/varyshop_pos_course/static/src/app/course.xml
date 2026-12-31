@@ -8,7 +8,7 @@
                     t-att-class="buttonClass"
                     t-on-click="() => this.clickCourse()">
                 <i class="fa fa-cutlery me-1" role="img"/>
-                Course <t t-esc="currentOrder.currentCourse"/>
+                <t t-esc="courseLabel(currentOrder.currentCourse)"/>
             </button>
         </xpath>
     </t>
@@ -20,7 +20,7 @@
                   class="o_varyshop_course_badge badge rounded-pill ms-2"
                   t-att-class="line.isSentToPreparation ? 'text-bg-secondary' : 'text-bg-warning'"
                   t-on-click.stop="() => this.clickLineCourse(line)">
-                Course <t t-esc="line.course || 1"/>
+                <t t-esc="courseLabel(line.course || 1)"/>
             </span>
         </xpath>
     </t>

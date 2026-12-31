@@ -205,6 +205,10 @@ async function chooseCourse(component, order, title, current) {
 }
 
 patch(ControlButtons.prototype, {
+    /** "Course 2" through its own msgid: the bare word "Course" is translated as „Kurz“ by other apps. */
+    courseLabel(course) {
+        return _t("Course %s", course);
+    },
     /** Course for the next items; lines already in the order keep theirs. */
     async clickCourse() {
         const order = this.pos.get_order();
@@ -219,6 +223,10 @@ patch(ControlButtons.prototype, {
 });
 
 patch(OrderSummary.prototype, {
+    /** "Course 2" through its own msgid: the bare word "Course" is translated as „Kurz“ by other apps. */
+    courseLabel(course) {
+        return _t("Course %s", course);
+    },
     /** Tap on a line's course badge: move the line (not yet sent to the kitchen) to another course. */
     async clickLineCourse(line) {
         const order = this.currentOrder;
