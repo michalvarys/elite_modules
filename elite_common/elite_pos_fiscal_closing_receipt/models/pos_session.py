@@ -56,8 +56,8 @@ class PosSession(models.Model):
         return action
 
     def get_elite_fiscal_closing(self):
-        """The closing receipt of the session with fiscal payments only: an order paid partly by a
-        non-fiscal method counts with the fiscal share of its payments, as in the monthly report."""
+        """The closing receipt of the session with fiscal payments only, as in the monthly report
+        (pos.order._elite_fiscal_payments): with EET exactly the sales registered in EET."""
         self.ensure_one()
         self.check_access("read")
         session = self.sudo()
@@ -69,9 +69,10 @@ class PosSession(models.Model):
         methods = defaultdict(float)
         for payment in orders.payment_ids:
             paid[payment.pos_order_id.id] += payment.amount
-            if payment.payment_method_id.fiscal_report:
-                fiscal[payment.pos_order_id.id] += payment.amount
-                methods[payment.payment_method_id] += payment.amount
+        for order in orders:
+            for method, amount in order._elite_fiscal_payments().items():
+                fiscal[order.id] += amount
+                methods[method] += amount
 
         Config = self.env["pos.config"]
         rates = defaultdict(lambda: {"base": 0.0, "tax": 0.0})

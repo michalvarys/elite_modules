@@ -77,7 +77,8 @@ class PosConfig(models.Model):
     def _elite_fiscal_report(self, company, year, month, daily=False):
         """Fiscal payments of a company in a calendar month with the VAT breakdown.
 
-        Only payments by methods marked Fiscal count. An order paid partly by a non-fiscal method
+        The fiscal part of each order comes from pos.order._elite_fiscal_payments (with EET: exactly
+        the sale registered in EET). An order paid partly by a non-fiscal method
         counts with the fiscal share of its payments, so the VAT of its lines is prorated by that
         share. Refunds are negative orders and lower the month they were made in. The difference
         between the fiscal payments and the VAT breakdown (cash rounding) is reported separately.
@@ -104,13 +105,13 @@ class PosConfig(models.Model):
         order_methods = defaultdict(lambda: defaultdict(float))
         tills = defaultdict(float)
         for payment in orders.payment_ids:
-            order = payment.pos_order_id
-            paid[order.id] += payment.amount
-            if payment.payment_method_id.fiscal_report:
-                fiscal[order.id] += payment.amount
-                methods[payment.payment_method_id.name] += payment.amount
-                order_methods[order.id][payment.payment_method_id.name] += payment.amount
-                tills[order.config_id.name] += payment.amount
+            paid[payment.pos_order_id.id] += payment.amount
+        for order in orders:
+            for method, amount in order._elite_fiscal_payments().items():
+                fiscal[order.id] += amount
+                methods[method.name] += amount
+                order_methods[order.id][method.name] += amount
+                tills[order.config_id.name] += amount
 
         rates = defaultdict(lambda: {"base": 0.0, "tax": 0.0})
         day_rates = defaultdict(lambda: defaultdict(lambda: {"base": 0.0, "tax": 0.0}))

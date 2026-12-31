@@ -13,8 +13,8 @@ class PosSession(models.Model):
             ("session_id", "=", session.id),
             ("pos_order_id.state", "in", ("paid", "done", "invoiced")),
         ])
-        fiscal = sum(payments.filtered(lambda p: p.payment_method_id.fiscal_report).mapped("amount"))
-        nonfiscal = sum(payments.filtered(lambda p: not p.payment_method_id.fiscal_report).mapped("amount"))
+        fiscal = sum(order._elite_fiscal_total() for order in payments.pos_order_id)
+        nonfiscal = sum(payments.mapped("amount")) - fiscal
         currency = session.currency_id
         return {"fiscal": currency.round(fiscal), "nonfiscal": currency.round(nonfiscal)}
 
