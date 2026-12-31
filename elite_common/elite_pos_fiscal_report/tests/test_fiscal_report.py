@@ -236,3 +236,57 @@ class TestFiscalReport(TestPoSCommon):
         from odoo.addons.elite_pos_fiscal_report.models.ir_actions_report import czech_labels
         self.assertEqual(czech_labels("Company ID: 1 VAT: CZ1 Page <span class=\"page\"/> Czech Republic"),
                          "IČO: 1 DIČ: CZ1 Strana <span class=\"page\"/> Česká republika")
+
+
+@tagged("post_install", "-at_install")
+class TestFiscalRefunds(TestPoSCommon):
+    """A refund is fiscal by the order it refunds, not by how the money goes back."""
+
+    def setUp(self):
+        super().setUp()
+        self.config = self.basic_config
+        self.drink = self.create_product("Drink", self.categ_basic, 121.0, tax_ids=self.taxes["tax21"].ids)
+        vals = {
+            "name": "Hotovost interní",
+            "fiscal_report": False,
+            "journal_id": self.company_data["default_journal_bank"].id,
+            "receivable_account_id": self.pos_receivable_bank.id,
+            "outstanding_account_id": self.outstanding_bank.id,
+            "company_id": self.env.company.id,
+        }
+        if "eet_register" in self.env["pos.payment.method"]._fields:
+            vals["eet_register"] = False
+        self.internal = self.env["pos.payment.method"].create(vals)
+        self.config.payment_method_ids = [(4, self.internal.id)]
+        self.open_new_session()
+
+    def order(self, qty, payments, refunded=None):
+        data = self.create_ui_order_data([(self.drink, qty)], payments=payments)
+        if refunded:
+            data["lines"][0][2]["refunded_orderline_id"] = refunded.lines[0].id
+        result = self.env["pos.order"].sync_from_ui([data])
+        return self.env["pos.order"].browse(result["pos.order"][0]["id"])
+
+    def total(self):
+        day = fields.Date.context_today(self.config)
+        return self.config.get_elite_fiscal_report(day.year, day.month)["total"]
+
+    def test_refund_of_non_fiscal_order_paid_back_fiscally(self):
+        sale = self.order(1, [(self.internal, 121)])
+        refund = self.order(-1, [(self.cash_pm1, -121)], sale)
+        self.assertEqual(refund._elite_fiscal_payments(), {})
+        self.assertEqual(self.total(), 0)
+
+    def test_refund_of_fiscal_order_paid_back_non_fiscally(self):
+        sale = self.order(1, [(self.cash_pm1, 121)])
+        refund = self.order(-1, [(self.internal, -121)], sale)
+        self.assertEqual(refund._elite_fiscal_payments(), {self.cash_pm1: -121})
+        self.assertEqual(self.total(), 0)
+        ratio = self.env["pos.session"].get_elite_fiscal_ratio(self.config.current_session_id.id)
+        self.assertEqual(ratio, {"fiscal": 0.0, "nonfiscal": 0.0})
+
+    def test_refund_of_mixed_order(self):
+        sale = self.order(2, [(self.cash_pm1, 60.5), (self.internal, 181.5)])
+        refund = self.order(-1, [(self.internal, -121)], sale)
+        self.assertAlmostEqual(refund._elite_fiscal_total(), -30.25)
+        self.assertAlmostEqual(self.total(), 30.25)

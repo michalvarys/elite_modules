@@ -26,6 +26,10 @@ Je-li nainstalovaný `elite_eet_pos`, nainstaluje se sám i `elite_eet_pos_fisca
 se zapnutým **Evidovat v EET** má pak vždy zapnuté Fiskální a nejde ho vypnout, aby report seděl
 s evidencí v EET. Nefiskální alternativa proto musí mít vypnuté i Evidovat v EET.
 
+Od spuštění EET na pokladně je fiskální část objednávky **přesně její tržba v EET**. Objednávka bez
+tržby v EET (zaplacená nefiskálně nebo způsobem, který se v EET neeviduje) ve fiskálním reportu ani
+ve fiskální uzávěrce není.
+
 ## Přepínač na obrazovce platby
 
 Má-li některý způsob platby pokladny nefiskální alternativu, je nad způsoby platby přepínač Fiskální (bez popisku).
@@ -89,7 +93,9 @@ Jak se počítá:
   (čas Europe/Prague, případně podle časového pásma uživatele).
 - **Jen platby fiskálními způsoby.** Objednávka zaplacená zčásti nefiskálně se započítá poměrem:
   DPH jejích položek se vynásobí podílem fiskálních plateb na celé platbě.
-- **Vratky** jsou záporné objednávky a snižují měsíc, ve kterém se vrátilo.
+- **Vratky** jsou záporné objednávky a snižují měsíc, ve kterém se vrátilo. Fiskální jsou podle vrácené
+  objednávky, ne podle způsobu, jakým se peníze vracejí: vratka nefiskální objednávky není fiskální nikdy,
+  vratka fiskální objednávky vždy (jde na fiskální způsob platby vrácené objednávky).
 - **Zaokrouhlení** je rozdíl mezi fiskálními platbami a součtem rozpisu DPH (zaokrouhlení hotovosti).
   Celkem s daní je tak vždy součet fiskálních plateb.
 

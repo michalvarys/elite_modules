@@ -1,6 +1,6 @@
 {
     "name": "Elite - fiskální uzávěrka pokladny",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.2.0",
     "category": "Sales/Point of Sale",
     "summary": "Uzávěrka jen s fiskálními platbami v menu pokladny; uzávěrka při zavírání sčítá spárované platby.",
     "description": """
