@@ -106,22 +106,31 @@ patch(PosStore.prototype, {
     },
 
     /**
-     * Odoo starts printChanges() without waiting for it and right after rewrites the order's
-     * last_order_preparation_change, which printChanges() still reads for the next printers. With
-     * the server round trip of the queue that race shows (later printers got a different ticket),
-     * so here the printing is awaited. Same body as Odoo's, plus the await.
+     * Older Odoo 18 builds start printChanges() without waiting for it and right after rewrite the
+     * order's last_order_preparation_change, which printChanges() still reads for the next printers.
+     * With the server round trip of the queue that race shows (later printers got a different
+     * ticket), so here the printing is awaited.
+     *
+     * Newer builds mark the order as sent inside this method (updateLastOrderChange + sync) instead of
+     * in its caller, so that is done here too; without it the "Order" button stayed blue and every tap
+     * sent the whole order to the kitchen again. On older builds the caller repeats it harmlessly.
      */
     async sendOrderInPreparation(order, cancelled = false) {
         if (!this.hasQueuePrinters) {
             return super.sendOrderInPreparation(...arguments);
         }
+        let isPrinted = false;
         if (this.printers_category_ids_set.size) {
             try {
                 const orderChange = changesToOrder(order, false, this.orderPreparationCategories, cancelled);
-                await this.printChanges(order, orderChange);
+                isPrinted = await this.printChanges(order, orderChange);
             } catch (e) {
                 console.info("Failed in printing the changes in the order", e);
             }
+        }
+        order.updateLastOrderChange();
+        if (isPrinted && !this.config["<-pos_preparation_display.display.pos_config_ids"]?.length) {
+            await this.syncAllOrders({ orders: [order] });
         }
     },
 
