@@ -67,8 +67,10 @@ class TestLoketPos(RestaurantPosCase):
 
     def test_kitchen_notes(self):
         notes = self.config.note_ids.sorted(lambda n: (n.sequence, n.id))
-        self.assertEqual(notes.mapped("name"), ["Bez česneku", "Bez bylinek", "Bez cibule", "1. chod", "2. chod",
+        self.assertEqual(notes.mapped("name"), ["Bez česneku", "Bez bylinek", "Bez cibule",
                                                 "Rajčatová", "Česneková", "Hořčičná", "Kečup", "Majonéza"])
+        # courses are set with the till's Course button, not with notes (a note does not say which item)
+        self.assertFalse(self.env["pos.note"].search([("name", "in", ["1. chod", "2. chod"])]))
 
     def test_side_choice(self):
         side = self.env.ref("elite_loket_pos.attribute_priloha")

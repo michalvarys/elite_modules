@@ -1,6 +1,6 @@
 {
     "name": "Staroslovanská kuchyně Loket - pokladna",
-    "version": "18.0.1.2.0",
+    "version": "18.0.1.3.0",
     "category": "Sales/Point of Sale",
     "summary": "Pokladna Staroslovanské kuchyně v Lokti v režimu restaurace: lístek (Menu 2026), sklad, česká účetní osnova a DPH.",
     "description": """

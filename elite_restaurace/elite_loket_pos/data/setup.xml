@@ -20,7 +20,7 @@
             'pos_name': 'Staroslovanská kuchyně',
             'code': 'LOKET',
             'floors': True,
-            'notes': ['Bez česneku', 'Bez bylinek', 'Bez cibule', '1. chod', '2. chod',
+            'notes': ['Bez česneku', 'Bez bylinek', 'Bez cibule',
                       'Rajčatová', 'Česneková', 'Hořčičná', 'Kečup', 'Majonéza'],
             'till': {'product_order': 'sequence'},
         }"/>
