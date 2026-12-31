@@ -38,6 +38,8 @@ Má-li některý způsob platby pokladny nefiskální alternativu, je nad způso
   nefiskálních alternativ.
 - **Vypnutý**: nabízí nefiskální alternativy a ostatní nefiskální způsoby
   platby, které nejsou alternativou (např. účet zákazníka) – ty se nabízejí v obou režimech.
+  Nabízí i fiskální způsoby platby, které na pokladně nefiskální alternativu nemají (např. jediný
+  platební terminál). Platba jimi je vždy fiskální a jde do EET, i když je přepínač vypnutý.
 
 Už zadané platby se při přepnutí převedou na protějšek (Kartou ↔ Kartou interní). Platby odeslané
 do platebního terminálu zůstávají, jak jsou.
