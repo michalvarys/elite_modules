@@ -4,6 +4,7 @@
 // (extended in models/patient_card.py with group, visit_stage, arrived_time, waiting_minutes).
 // Ruling R5: opening the card on today's waiting record calls the patient in (once).
 import { onWillUnmount, useState } from "@odoo/owl";
+import { coalesce } from "@elite_vet_reservation/live/coalesce";
 import { useService } from "@web/core/utils/hooks";
 import { patch } from "@web/core/utils/patch";
 import { PatientCard } from "@elite_vet_clinic/patient_card/patient_card";
@@ -30,7 +31,8 @@ patch(PatientCard.prototype, {
         this.calledRecords = new Set();   // R5: call_patient at most once per record
         this.callState = useState({ key: null });   // row whose Zavolat is in flight
         this.busService = useService("bus_service");
-        this.onReceptionChange = () => this.refreshToday();
+        this.refreshTodaySoon = coalesce(() => this.loadToday());   // one reload for a burst of messages
+        this.onReceptionChange = () => this.refreshTodaySoon();
         this.busService.subscribe(BUS_MESSAGE, this.onReceptionChange);
         this.busService.start();
         // fallback when the websocket is down: poll while the start screen is visible
@@ -39,6 +41,7 @@ patch(PatientCard.prototype, {
         }, POLL_MS);
         onWillUnmount(() => {
             clearInterval(this.todayTimer);
+            this.refreshTodaySoon.cancel();
             this.busService.unsubscribe(BUS_MESSAGE, this.onReceptionChange);
         });
     },

@@ -7,6 +7,7 @@ import { laneStyle } from "@elite_vet_reservation/move_dialog/lanes";
 import { CancelDialog } from "@elite_vet_reservation/cancel_dialog/cancel_dialog";
 import { setSoundOn, playChime, isSoundOn } from "@elite_vet_reservation/sound/sound";
 import { Component, useRef, useState, onWillStart, onWillUnmount } from "@odoo/owl";
+import { coalesce } from "@elite_vet_reservation/live/coalesce";
 
 const PX_PER_MIN = 1.6;   // 15 min = 24 px
 const BAND_W = 16;        // width of the doctor shift band on the left of a column
@@ -97,22 +98,25 @@ export class ReservationBoard extends Component {
         // Live updates: after every reservation / schedule change the server notifies the Reception
         // group (see models/live.py) and the board silently reloads right away.
         this.busService = useService("bus_service");
+        // One reload for a burst of messages (see ../live/coalesce.js).
+        this.reloadSoon = coalesce(() => this.load(true));
         this.onBusChange = (payload) => this.onLiveChange(payload);
         this.busService.subscribe("elite_vet_reservation/changed", this.onBusChange);
         this.busService.start();
         // Polling is only a fallback (dropped websocket); the bus delivers new requests immediately.
         // A failed reload (expired session, server down) must not raise an unhandled rejection.
-        this.timer = setInterval(() => this.load(true).catch(() => {}), 60000);
+        this.timer = setInterval(() => { if (!document.hidden) this.load(true).catch(() => {}); }, 60000);
         onWillUnmount(() => {
             clearInterval(this.timer);
             clearTimeout(this.hoverTimer);
+            this.reloadSoon.cancel();
             this.busService.unsubscribe("elite_vet_reservation/changed", this.onBusChange);
         });
     }
 
     onLiveChange() {
         // The "new web request" notification and sound are handled by the ../sound service (Odoo-wide).
-        this.load(true).catch(() => {});
+        this.reloadSoon();
     }
 
     // ---------- data ----------

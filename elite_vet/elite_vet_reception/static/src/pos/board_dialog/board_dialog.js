@@ -6,6 +6,7 @@
  * can be dragged to another time / room (`move_reservation` → the board's `board_move`).
  */
 import { Component, onMounted, onPatched, onWillStart, onWillUnmount, useRef, useState } from "@odoo/owl";
+import { coalesce } from "@elite_vet_reservation/live/coalesce";
 import { Dialog } from "@web/core/dialog/dialog";
 import { MoveConfirmDialog, shortDayLabel } from "@elite_vet_reservation/move_dialog/move_dialog";
 import { laneStyle } from "@elite_vet_reservation/move_dialog/lanes";
@@ -83,7 +84,8 @@ export class BoardDialog extends Component {
             now: clinicNowMinute(),
             sourceFilter: loadSourceFilter(),
         });
-        this.onBusChange = () => this.load();
+        this.loadSoon = coalesce(() => this.load());   // one reload for a burst of messages
+        this.onBusChange = () => this.loadSoon();
         onWillStart(() => this.load());
         onMounted(() => {
             this.pos.bus?.subscribe(BUS_MESSAGE, this.onBusChange);
@@ -104,6 +106,7 @@ export class BoardDialog extends Component {
         onWillUnmount(() => {
             this.pos.bus?.unsubscribe(BUS_MESSAGE, this.onBusChange);
             clearInterval(this.timer);
+            this.loadSoon.cancel();
         });
     }
 

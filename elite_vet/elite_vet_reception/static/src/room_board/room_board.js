@@ -16,6 +16,7 @@ import { DropdownItem } from "@web/core/dropdown/dropdown_item";
 import { useService } from "@web/core/utils/hooks";
 import { useSetupAction } from "@web/search/action_hook";
 import { Component, onWillStart, onWillUnmount, useState } from "@odoo/owl";
+import { coalesce } from "@elite_vet_reservation/live/coalesce";
 import { plural, visitTile } from "@elite_vet_clinic/clinic_ui/clinic_ui";
 import { CardIndexDialog } from "@elite_vet_reception/pos/card_index_dialog/card_index_dialog";
 
@@ -109,13 +110,16 @@ export class RoomBoard extends Component {
             this.state.loading = false;
         });
         this.busService = useService("bus_service");
-        this.onBusChange = () => this.refresh();
+        // one reload for a burst of messages; not while the user drags or an action runs
+        this.refreshSoon = coalesce(() => (this.state.drag || this.state.busy ? null : this.load()));
+        this.onBusChange = () => this.refreshSoon();
         this.busService.subscribe(BUS_MESSAGE, this.onBusChange);
         this.busService.start();
         // fallback when the websocket is down
         this.timer = setInterval(() => { if (!document.hidden) this.refresh(); }, POLL_MS);
         onWillUnmount(() => {
             clearInterval(this.timer);
+            this.refreshSoon.cancel();
             this.busService.unsubscribe(BUS_MESSAGE, this.onBusChange);
         });
     }

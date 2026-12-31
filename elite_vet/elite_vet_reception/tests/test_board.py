@@ -300,7 +300,9 @@ class TestBoard(ReceptionCase):
             api.no_show_reservation(future.id)
         # not before the start, even on the same day
         now = fields.Datetime.now().replace(second=0, microsecond=0)
-        later = self.board_res(9, 0, pet=self.new_pet("Pozdější T23"),
+        # its own room and no doctor: "now + 30 min" must not clash with the fixed times below
+        # (run at 11:05 it took the 11:30 of room 1)
+        later = self.board_res(9, 0, pet=self.new_pet("Pozdější T23"), room_id=self.room3.id, doctor_id=False,
                                start=now + timedelta(minutes=30), stop=now + timedelta(minutes=50))
         self.assertFalse(api.board_reservation(later.id)["can_no_show"])
         with self.assertRaises(UserError):
