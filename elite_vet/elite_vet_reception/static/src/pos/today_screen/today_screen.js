@@ -1,5 +1,6 @@
 /** Dnes: arriving reservations, waiting room / consulting rooms and bills to pay. */
 import { Component, onMounted, onWillStart, onWillUnmount, useState } from "@odoo/owl";
+import { coalesce } from "@elite_vet_reservation/live/coalesce";
 import { registry } from "@web/core/registry";
 import { useService } from "@web/core/utils/hooks";
 import { ConfirmationDialog } from "@web/core/confirmation_dialog/confirmation_dialog";
@@ -36,7 +37,8 @@ export class ReceptionTodayScreen extends Component {
             loading: false,
             busy: {}, // key -> true while an action of the row runs
         });
-        this.onBusChange = () => this.load();
+        this.loadSoon = coalesce(() => this.load());   // one reload for a burst of messages
+        this.onBusChange = () => this.loadSoon();
         onWillStart(() => this.load());
         onMounted(() => {
             // as the product screen does: a new session asks for the opening cash first
@@ -51,6 +53,7 @@ export class ReceptionTodayScreen extends Component {
         onWillUnmount(() => {
             this.pos.bus?.unsubscribe(BUS_MESSAGE, this.onBusChange);
             clearInterval(this.timer);
+            this.loadSoon.cancel();
         });
     }
 

@@ -1,6 +1,6 @@
 {
     "name": "Elite Vet - Recepce",
-    "version": "18.0.1.26.0",
+    "version": "18.0.1.26.1",
     "category": "Sales/Point of Sale",
     "summary": "Recepce v pokladně: dnešní příchody, čekárna, účty k zaplacení a stavy návštěvy.",
     "description": """
@@ -38,6 +38,7 @@ Pracoviště recepce v pokladně Odoo: přijetí objednaných i neobjednaných k
         "point_of_sale._assets_pos": [
             # task 25: the move dialog of the boards (date, time, room, e-mail checkbox)
             "elite_vet_reservation/static/src/move_dialog/*",
+            "elite_vet_reservation/static/src/live/coalesce.js",   # one reload for a burst of bus messages
             "elite_vet_reception/static/src/pos/**/*",
         ],
     },
