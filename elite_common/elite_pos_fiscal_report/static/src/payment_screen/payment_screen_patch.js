@@ -54,8 +54,9 @@ patch(PaymentScreen.prototype, {
 
     /**
      * Fiscal: every method except the non-fiscal alternatives.
-     * Non-fiscal: the alternatives and the other non-fiscal methods (e.g. customer account),
-     * which are offered in both modes.
+     * Non-fiscal: the alternatives, the other non-fiscal methods (e.g. customer account), and the
+     * fiscal methods without an alternative on the till (e.g. the only card terminal): those are
+     * offered in both modes and a payment by them is always fiscal (and registered in EET).
      */
     get elitePaymentMethods() {
         const alternatives = this.eliteAlternativeIds;
@@ -63,8 +64,14 @@ patch(PaymentScreen.prototype, {
             if (alternatives.has(method.id)) {
                 return !this.eliteFiscal.on;
             }
-            return this.eliteFiscal.on || !method.fiscal_report;
+            return this.eliteFiscal.on || !method.fiscal_report || !this.eliteHasAlternative(method);
         });
+    },
+
+    /** Whether the till offers a non-fiscal alternative of this method. */
+    eliteHasAlternative(method) {
+        const alternative = method.nonfiscal_method_id;
+        return Boolean(alternative && this.pos.config.payment_method_ids.includes(alternative));
     },
 
     eliteCounterpart(method) {

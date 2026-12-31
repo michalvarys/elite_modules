@@ -1,6 +1,6 @@
 {
     "name": "Elite - fiskální platby a měsíční report pro účetní",
-    "version": "18.0.1.1.0",
+    "version": "18.0.1.1.1",
     "category": "Sales/Point of Sale",
     "summary": "Fiskální a nefiskální způsoby platby, přepínač na obrazovce platby a tisk měsíčního reportu "
                "fiskálních plateb s rozpisem DPH z pokladny.",
