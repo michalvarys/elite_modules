@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <!--
+        Top bar tab of the current table: the whole name ("ZAHRADA 21" was cut to "ZAHRADA" by
+        slice(0, 7)), and without an order our own label, because the bare word "Table" is translated
+        as „Tabulka“ by the text editor's terms.
+    -->
+    <t t-inherit="point_of_sale.Navbar" t-inherit-mode="extension">
+        <xpath expr="//button[hasclass('table-free-order-label')]/span[@t-if]" position="replace">
+            <span t-if="pos.get_order()" t-esc="pos.get_order().getName()"/>
+        </xpath>
+        <xpath expr="//button[hasclass('table-free-order-label')]/span[@t-elif]" position="replace">
+            <span t-elif="!ui.isSmall" t-esc="eliteTableTabLabel"/>
+        </xpath>
+    </t>
+</templates>

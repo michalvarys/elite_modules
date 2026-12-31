@@ -11,7 +11,7 @@ Courses for restaurant tills:
 * every preparation printer gets only the items of its categories, also on the first ticket of an
   order (older Odoo 18 builds printed the whole order to every printer there).
 """,
-    "version": "18.0.1.0.0",
+    "version": "18.0.1.0.1",
     "category": "Sales/Point of Sale",
     "author": "Varyshop",
     "website": "https://www.varyshop.eu",

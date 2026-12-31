@@ -25,3 +25,9 @@ msgstr "Stůl %(number)s, hosté: %(count)s"
 #: code:addons/elite_restaurant_pos/static/src/control_buttons.js:0
 msgid "Note"
 msgstr "Poznámka"
+
+#. module: elite_restaurant_pos
+#. odoo-javascript
+#: code:addons/elite_restaurant_pos/static/src/navbar.js:0
+msgid "Table tab"
+msgstr "Stůl"
